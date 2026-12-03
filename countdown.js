@@ -59,7 +59,7 @@
     },
     it: {
       forest: ['Una ghianda da raccogliere.', '{n} ghiande da raccogliere.'],
-      autumn: ['Ancora una foglia. Che foglia di arrivare!\n(L’albero non la sta prendendo bene).', 'Ancora {n} foglie. Che foglia di arrivare!\n(L’albero non la sta prendendo bene).'],
+      autumn: ['Ancora una foglia. Che foglia di arrivare!\n(L’albero non la sta gestendo bene).', 'Ancora {n} foglie. Che foglia di arrivare!\n(L’albero non la sta gestendo bene).'],
       winter: ['Ancora un giorno di mani fredde.', 'Ancora {n} giorni di mani fredde.'],
       night: ['Ancora una notte fino alla Montagna.', 'Ancora {n} notti fino alla Montagna.']
     }
