@@ -12,8 +12,10 @@ test('stays at zero at and after the target', () => {
   for (const d of [at(27, 19), at(31, 0), new Date(2027, 5, 1)]) assert.deepStrictEqual(C.remaining(d), {days: 0, hours: 0});
 });
 test('scene by hour, start included, end excluded', () => {
-  const want = {0: 'night', 4: 'night', 5: 'forest', 11: 'forest', 12: 'winter', 16: 'winter', 17: 'autumn', 20: 'autumn', 21: 'night', 23: 'night'};
+  const want = {0: 'night', 4: 'night', 5: 'forest', 11: 'forest', 12: 'forest', 16: 'forest', 17: 'autumn', 20: 'autumn', 21: 'night', 23: 'night'};
   for (const [h, s] of Object.entries(want)) assert.strictEqual(C.sceneFor(at(5, +h)), s, h);
+  assert.strictEqual(C.sceneFor(at(5, 16, 49)), 'forest');
+  assert.strictEqual(C.sceneFor(at(5, 16, 50)), 'winter');
 });
 test('number words', () => {
   const w = (l, n) => C.word(l, n);

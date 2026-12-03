@@ -4,8 +4,8 @@ A phone-first countdown to **27 December 2026, 19:00** (the visitor's local time
 
 | Local time | Scene |
 |---|---|
-| 05:00–12:00 | Green forest |
-| 12:00–17:00 | Winter |
+| 05:00–16:50 | Green forest |
+| 16:50–17:00 | Winter |
 | 17:00–21:00 | Autumn |
 | 21:00–05:00 | Mountain at night |
 
