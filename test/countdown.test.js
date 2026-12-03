@@ -25,10 +25,12 @@ test('number words', () => {
   assert.strictEqual(w('en', 120), '120');
 });
 test('lines use correct singular and attributive forms', () => {
-  assert.strictEqual(C.line('en', 'autumn', 1), 'One leaf left to fall.');
+  assert.strictEqual(C.line('en', 'autumn', 1), 'One leaf left. Unbe-leaf-able.\n(The tree is not handling it well).');
+  assert.strictEqual(C.line('en', 'winter', 1), 'One more day of cold hands.');
+  assert.strictEqual(C.line('en', 'night', 24), 'Twenty-four nights to the Mountain.');
   assert.strictEqual(C.line('en', 'forest', 24), 'Twenty-four acorns left to gather.');
-  assert.strictEqual(C.line('it', 'night', 1), 'Ancora una notte fino alla vetta.');
-  assert.strictEqual(C.line('hu', 'winter', 22), 'Még huszonkét havas reggel van hátra.');
+  assert.strictEqual(C.line('it', 'night', 1), 'Ancora una notte fino alla Montagna.');
+  assert.strictEqual(C.line('hu', 'winter', 22), 'Még huszonkét napig fázik a kezünk.');
 });
 test('end time from settings is read as local time; bad values are rejected', () => {
   assert.deepStrictEqual(C.parseTarget('2027-01-02T08:30'), new Date(2027, 0, 2, 8, 30));

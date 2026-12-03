@@ -49,19 +49,19 @@
   const LINES = {
     en: {
       forest: ['{n} acorn left to gather.', '{n} acorns left to gather.'],
-      autumn: ['{n} leaf left to fall.', '{n} leaves left to fall.'],
-      winter: ['{n} snowy morning to go.', '{n} snowy mornings to go.'],
-      night: ['{n} night to the summit.', '{n} nights to the summit.']
+      autumn: ['{n} leaf left. Unbe-leaf-able.\n(The tree is not handling it well).', '{n} leaves left. Unbe-leaf-able.\n(The tree is not handling it well).'],
+      winter: ['{n} more day of cold hands.', '{n} more days of cold hands.'],
+      night: ['{n} night to the Mountain.', '{n} nights to the Mountain.']
     },
     hu: {
-      forest: 'Még {n} makkot kell összegyűjteni.', autumn: 'Még {n} levél hullik le.',
-      winter: 'Még {n} havas reggel van hátra.', night: 'Még {n} éjszaka a csúcsig.'
+      forest: 'Még {n} makkot kell összegyűjteni.', autumn: 'Még {n} levél van hátra. Fa-ntasztikus.\n(A fa nehezen viseli).',
+      winter: 'Még {n} napig fázik a kezünk.', night: 'Még {n} éjszaka a Hegyig.'
     },
     it: {
       forest: ['Ancora una ghianda da raccogliere.', 'Ancora {n} ghiande da raccogliere.'],
-      autumn: ['Ancora una foglia da veder cadere.', 'Ancora {n} foglie da veder cadere.'],
-      winter: ['Ancora una mattina di neve.', 'Ancora {n} mattine di neve.'],
-      night: ['Ancora una notte fino alla vetta.', 'Ancora {n} notti fino alla vetta.']
+      autumn: ['Ancora una foglia. Che foglia di arrivare!\n(L’albero non la sta prendendo bene).', 'Ancora {n} foglie. Che foglia di arrivare!\n(L’albero non la sta prendendo bene).'],
+      winter: ['Ancora un giorno di mani fredde.', 'Ancora {n} giorni di mani fredde.'],
+      night: ['Ancora una notte fino alla Montagna.', 'Ancora {n} notti fino alla Montagna.']
     }
   };
 
