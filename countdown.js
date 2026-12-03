@@ -58,7 +58,7 @@
       winter: 'Még {n} napig fázik a kezünk.', night: 'Még {n} éjszaka a Hegyig.'
     },
     it: {
-      forest: ['Ancora una ghianda da raccogliere.', 'Ancora {n} ghiande da raccogliere.'],
+      forest: ['Una ghianda da raccogliere.', '{n} ghiande da raccogliere.'],
       autumn: ['Ancora una foglia. Che foglia di arrivare!\n(L’albero non la sta prendendo bene).', 'Ancora {n} foglie. Che foglia di arrivare!\n(L’albero non la sta prendendo bene).'],
       winter: ['Ancora un giorno di mani fredde.', 'Ancora {n} giorni di mani fredde.'],
       night: ['Ancora una notte fino alla Montagna.', 'Ancora {n} notti fino alla Montagna.']
@@ -77,7 +77,7 @@
   const UI = {
     en: {title: 'Countdown', days: n => n === 1 ? 'DAY' : 'DAYS', hours: n => n === 1 ? 'HOUR' : 'HOURS', wish: 'BIG WISH'},
     hu: {title: 'Visszaszámlálás', days: () => 'NAP', hours: () => 'ÓRA', wish: 'NAGY KÍVÁNSÁG'},
-    it: {title: 'Conto alla rovescia', days: n => n === 1 ? 'GIORNO' : 'GIORNI', hours: n => n === 1 ? 'ORA' : 'ORE', wish: 'GRANDE DESIDERIO'}
+    it: {title: 'Conto alla rovescia', days: n => n === 1 ? 'GIORNO' : 'GIORNI', hours: n => n === 1 ? 'ORA' : 'ORE', wish: 'IO VOGLIO'}
   };
 
   const api = {TARGET, parseTarget, remaining, sceneFor, word, line, UI};
