@@ -10,6 +10,14 @@
   label{display:block;margin:20px 0 6px}
   input,button{font:inherit;width:100%;box-sizing:border-box;padding:10px}
   button{margin-top:20px;cursor:pointer}
+  #result{box-sizing:border-box;position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:24px;color:#fff;text-align:center}
+  #result[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+  #result.ok{background:#0a7d2c}
+  #result.fail{background:#c40000}
+  #mark{font-size:min(60vw,45vh);line-height:1;font-weight:900}
+  #headline{font-size:44px;font-weight:900}
+  #status{font-size:20px}
+  #result button{max-width:260px;background:#fff;color:#000;border:0;border-radius:10px;font-weight:700}
 </style>
 </head>
 <body>
@@ -21,22 +29,35 @@
   <input id="key" type="password" autocomplete="current-password" required>
   <button>Save</button>
 </form>
-<p id="status" role="status"></p>
-<script src="countdown.js"></script>
+<dialog id="result" aria-labelledby="headline" aria-describedby="status">
+  <div id="mark" aria-hidden="true"></div>
+  <div id="headline"></div>
+  <p id="status"></p>
+  <form method="dialog"><button>OK</button></form>
+</dialog>
+<script src="countdown.js?v=2"></script>
 <script>
   const URL_ = 'https://api.github.com/repos/OodDev/CountdownDaysAndi/contents/config.json';
   const $ = id => document.getElementById(id);
-  const say = text => { $('status').textContent = text; };
+  // full-screen verdict: green tick or red cross
+  const show = (ok, text) => {
+    $('result').className = ok ? 'ok' : 'fail';
+    $('mark').textContent = ok ? '✔' : '✖';
+    $('headline').textContent = ok ? 'SAVED' : 'NOT SAVED';
+    $('status').textContent = text;
+    $('result').showModal();
+  };
 
   fetch('config.json', {cache: 'no-store'}).then(r => r.json()).then(c => { $('target').value ||= c.target; }).catch(() => {});
 
   $('form').addEventListener('submit', async event => {
     event.preventDefault();
     const target = $('target').value.slice(0, 16);
-    if (!window.Countdown.parseTarget(target)) return say('Please choose a valid date and time.');
+    if (!window.Countdown?.parseTarget) return show(false, 'The page is out of date. Reload it and try again.');
+    if (!window.Countdown.parseTarget(target)) return show(false, 'Please choose a valid date and time.');
     const button = event.target.querySelector('button');
     button.disabled = true;
-    say('Saving…');
+    button.textContent = 'Saving…';
     const headers = {Authorization: `Bearer ${$('key').value.trim()}`, Accept: 'application/vnd.github+json'};
     try {
       const current = await fetch(URL_, {headers, cache: 'no-store'});
@@ -46,11 +67,12 @@
         message: `Set countdown end to ${target}`, sha, content: btoa(JSON.stringify({target}, null, 2) + '\n')
       })});
       if (!saved.ok) throw saved.status;
-      say('Saved. The site updates in about a minute.');
+      show(true, 'The site updates in about a minute.');
     } catch (status) {
-      say([401, 403, 404].includes(status) ? 'Not saved: check the access key and its permission.' : 'Not saved: could not reach GitHub. Try again.');
+      show(false, [401, 403, 404].includes(status) ? 'Check the access key and its permission.' : 'Could not reach GitHub. Try again.');
     }
     button.disabled = false;
+    button.textContent = 'Save';
   });
 </script>
 </body>
