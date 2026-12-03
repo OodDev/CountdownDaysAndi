@@ -69,9 +69,9 @@ const autumn = () => '<g class="windy">' + season({sky: 'autumn', glow: 'ember',
   .replace('url(#autumn)', 'url(#sunset)')
   .replace(/<circle cx="190" cy="120" r="230"[^>]*\/>/, glow => glow + sunset) // behind trunks and squirrel
   + gusts + '</g>';
-const winter = () => season({sky: 'frost', glow: 'sunbeam', '#16382c': '#5d7590', '#05120d': '#182638', '#071a13': '#31465f', '#4f7a35': '#f4f8fc',
-    '#0f3020': '#243752', '#1b4a2c': '#36506e', '#0a2217': '#192a42', '#a9541f': '#8d5a45', '#b8602a': '#9a6650', '#bf672e': '#a56e56'},
-  scarf + falling(60, i => dot(0, 0, 1 + rnd(i) * 2.6, '#fff')));
+const winter = () => season({sky: 'frost', glow: 'sunbeam', '#16382c': '#6489b0', '#05120d': '#1a314c', '#071a13': '#33557a', '#4f7a35': '#f4f8fc',
+    '#0f3020': '#25456a', '#1b4a2c': '#37648c', '#0a2217': '#183454', '#a9541f': '#9b5d41', '#b8602a': '#ac6947', '#bf672e': '#b7734d'},
+  scarf.replace('#c8323c', '#d6323c') + rect(0, 440, 360, 200, 'url(#shade)') + falling(60, i => dot(0, 0, 1 + rnd(i) * 2.6, '#fff')));
 const moonlit = () => season({sky: 'dusk', glow: 'moonglow', '#16382c': '#232a63', '#05120d': '#070a1f', '#071a13': '#0b0f2b', '#4f7a35': '#3c5a78',
     '#0f3020': '#141a45', '#1b4a2c': '#202a60', '#0a2217': '#0c1030', '#e4ffe9': '#cdd8ff', '#eaffd9': '#ffe27a'},
   p('M256 92a34 34 0 1 0 30 52a28 28 0 1 1-30-52Z', '#ffeab0') + motes(26, 360, 470, '#ffd75e', 140));
@@ -108,7 +108,8 @@ document.body.insertAdjacentHTML('afterbegin', `<svg width="0" height="0" style=
   ${grad('sunset', [[0, '#5b3a6e'], [.28, '#b4536a'], [.5, '#f08a4b'], [.72, '#a4401c'], [1, '#2e1108']])}
   ${grad('halo', [[0, '#ffd08a', .95], [1, '#ff8a4a', 0]], '', 'radialGradient')}
   ${grad('ember', [[0, '#fff0c4', .95], [1, '#fff0c4', 0]], '', 'radialGradient')}
-  ${grad('frost', [[0, '#a9c2da'], [.6, '#6c87a6'], [1, '#2c3f58']])}
+  ${grad('frost', [[0, '#9cc8ea'], [.45, '#daeef8'], [1, '#40668f']])}
+  ${grad('shade', [[0, '#0c1c33', 0], [.4, '#0c1c33', .42], [1, '#0c1c33', .5]])}
   ${grad('dusk', [[0, '#3b4393'], [.6, '#1a1f52'], [1, '#080a22']])}
   ${grad('moonglow', [[0, '#b9c4ff', .55], [1, '#b9c4ff', 0]], '', 'radialGradient')}
   ${grad('deep', [[0, '#1f5c3c'], [.28, '#6fae74'], [.46, '#8fbf8a'], [.65, '#145433'], [1, '#031208']])}
