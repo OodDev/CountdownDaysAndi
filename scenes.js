@@ -44,9 +44,15 @@ const season = (map, extra) => {
 };
 const falling = (n, shape) => r(n, i => `<g transform="translate(${rnd(i + 5) * 360} 0)"><g class="fall" style="animation-delay:${-rnd(i) * 9}s;animation-duration:${6 + rnd(i + 2) * 5}s">${shape(i)}</g></g>`);
 const scarf = p('M146 337Q166 350 187 332L190 343Q168 362 145 348Z', '#c8323c') + p('M178 345Q192 365 188 388L176 385Q180 366 170 352Z', '#a92631');
-const autumn = () => season({sky: 'autumn', glow: 'ember', '#16382c': '#7a3a18', '#05120d': '#2a1208', '#071a13': '#3a190a', '#4f7a35': '#a8762a',
+// windy sunset: a low sun sinking behind the trunks, leaves blown sideways, a faster tail
+const sunset = '<g class="set"><circle class="breathe" cx="112" cy="290" r="90" fill="url(#halo)"/>' + dot(112, 290, 23, '#ffd9a0') + '</g>';
+const gusts = r(26, i => `<g transform="translate(${(i * 53) % 200 - 60} ${(i * 97) % 600})"><path class="gust" style="animation-duration:${3 + i % 5 * .7}s;animation-delay:${-i * .41}s" d="M-8 0Q0 -6 8 0Q0 6 -8 0Z" fill="${['#e8862a', '#c9431f', '#f0b73c'][i % 3]}"/></g>`);
+const autumn = () => '<g class="windy">' + season({sky: 'autumn', glow: 'ember', '#16382c': '#7a3a18', '#05120d': '#2a1208', '#071a13': '#3a190a', '#4f7a35': '#a8762a',
     '#0f3020': '#8a3a14', '#1b4a2c': '#c4691d', '#0a2217': '#5e2410', '#e4ffe9': '#ffe9c2', '#eaffd9': '#ffe3a0'},
-  falling(22, i => leaf(0, 0, 11 + rnd(i) * 9, rnd(i + 1) * 360, ['#e8862a', '#c9431f', '#f0b73c'][i % 3])));
+  falling(22, i => leaf(0, 0, 11 + rnd(i) * 9, rnd(i + 1) * 360, ['#e8862a', '#c9431f', '#f0b73c'][i % 3])))
+  .replace('url(#autumn)', 'url(#sunset)')
+  .replace(/<circle cx="190" cy="120" r="230"[^>]*\/>/, glow => glow + sunset) // behind trunks and squirrel
+  + gusts + '</g>';
 const winter = () => season({sky: 'frost', glow: 'sunbeam', '#16382c': '#5d7590', '#05120d': '#182638', '#071a13': '#31465f', '#4f7a35': '#f4f8fc',
     '#0f3020': '#243752', '#1b4a2c': '#36506e', '#0a2217': '#192a42', '#a9541f': '#8d5a45', '#b8602a': '#9a6650', '#bf672e': '#a56e56'},
   scarf + falling(60, i => dot(0, 0, 1 + rnd(i) * 2.6, '#fff')));
@@ -83,7 +89,8 @@ const nightPeak = () => {
 };
 
 document.body.insertAdjacentHTML('afterbegin', `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-  ${grad('autumn', [[0, '#f2a94a'], [.6, '#a4481c'], [1, '#3a170a']])}
+  ${grad('sunset', [[0, '#5b3a6e'], [.28, '#b4536a'], [.5, '#f08a4b'], [.72, '#a4401c'], [1, '#2e1108']])}
+  ${grad('halo', [[0, '#ffd08a', .95], [1, '#ff8a4a', 0]], '', 'radialGradient')}
   ${grad('ember', [[0, '#fff0c4', .95], [1, '#fff0c4', 0]], '', 'radialGradient')}
   ${grad('frost', [[0, '#a9c2da'], [.6, '#6c87a6'], [1, '#2c3f58']])}
   ${grad('dusk', [[0, '#3b4393'], [.6, '#1a1f52'], [1, '#080a22']])}

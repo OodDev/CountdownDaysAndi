@@ -33,3 +33,7 @@ dt{font-size:max(10px,min(2.6cqw,1.5cqh));letter-spacing:.06em}
 .twinkle{animation:tw 3s ease-in-out infinite}@keyframes tw{50%{opacity:.2}}
 .sway{transform-origin:215px 398px;animation:sway 3.5s ease-in-out infinite}@keyframes sway{50%{rotate:5deg}}
 .fall{animation:fall linear infinite}@keyframes fall{from{translate:0 -30px;rotate:0deg}to{translate:24px 670px;rotate:200deg}}
+.set{animation:set 14s ease-out both}@keyframes set{from{translate:0 -70px}}
+.breathe{animation:breathe 6s ease-in-out infinite}@keyframes breathe{50%{opacity:.55}}
+.gust{animation:gust linear infinite}@keyframes gust{from{translate:-40px 0;rotate:0deg}50%{translate:200px 40px}to{translate:420px -10px;rotate:540deg}}
+.windy .sway{animation-duration:1.4s}
