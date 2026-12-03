@@ -36,6 +36,22 @@ const squirrel = () => rect(0, 0, 360, 640, 'url(#wood)') + dot(190, 120, 230, '
   + motes(55, 360, 540, '#eaffd9', 71)
   + '';
 
+// morning forest: darker greens, a pale sunrise, light that swells and fades, two birds on the branch
+const dawn = '<g class="rise"><circle class="breathe" cx="110" cy="265" r="130" fill="url(#blushhalo)"/>' + dot(110, 265, 28, '#fbeee9', 'opacity=".85"') + '</g>'
+  + rect(0, 0, 360, 640, '#021208', 'class="shade" opacity="0"');
+const bird = (x, y, flip, body, wing, move, delay) => `<g transform="translate(${x} ${y}) scale(${flip * .9} .9)"><g class="${move}" style="animation-delay:${delay}s">`
+  + p('M-3 7v8M4 7v8', 'none', 'stroke="#4a3020" stroke-width="1.6"') + p('M8-2L24-7 21 4Z', wing) + `<ellipse rx="12" ry="9" fill="${body}"/>` + dot(-9, -7, 7, body)
+  + p('M-15-8l-7 3 7 2Z', '#c99a5a') + dot(-11, -9, 1.5, '#10160f') + p('M-3-2Q8-7 14 2Q4 6-3-2Z', wing) + '</g></g>';
+const forest = () => {
+  const map = {'#16382c': '#0e3d22', '#4f7a35': '#3f7a22', '#1b4a2c': '#14502a', '#0f3020': '#0a2c18', '#0a2217': '#06180d'};
+  let beam = 0;
+  return squirrel().replace(/#[0-9a-f]{6}/g, c => map[c] || c)
+    .replace('url(#wood)', 'url(#deep)')
+    .replace(/opacity="\.08" class="twinkle" style="animation-delay:[^"]*"/g, () => `opacity=".2" class="ray" style="animation-delay:${-beam++ * 1.9}s"`)
+    .replace(/<circle cx="190" cy="120" r="230"[^>]*\/>/, glow => glow + dawn) // behind trunks and squirrel
+    + bird(76, 412, -1, '#d9a7a0', '#9c6f72', 'peck', 0) + bird(318, 398, 1, '#a9bfd0', '#6d869c', 'hop', -2);
+};
+
 // seasonal variations: recolour the squirrel card, then add weather and props
 const season = (map, extra) => {
   let out = squirrel().replace(/#[0-9a-f]{6}/g, c => map[c] || c).replace('url(#wood)', `url(#${map.sky})`)
@@ -95,8 +111,10 @@ document.body.insertAdjacentHTML('afterbegin', `<svg width="0" height="0" style=
   ${grad('frost', [[0, '#a9c2da'], [.6, '#6c87a6'], [1, '#2c3f58']])}
   ${grad('dusk', [[0, '#3b4393'], [.6, '#1a1f52'], [1, '#080a22']])}
   ${grad('moonglow', [[0, '#b9c4ff', .55], [1, '#b9c4ff', 0]], '', 'radialGradient')}
+  ${grad('deep', [[0, '#1f5c3c'], [.28, '#6fae74'], [.46, '#8fbf8a'], [.65, '#145433'], [1, '#031208']])}
+  ${grad('blushhalo', [[0, '#f6e1dc', .8], [1, '#e8c4c4', 0]], '', 'radialGradient')}
   ${grad('wood', [[0, '#3f7a63'], [.6, '#1b4536'], [1, '#071a12']])}
   ${grad('sunbeam', [[0, '#f2fff0', .95], [1, '#f2fff0', 0]], '', 'radialGradient')}
 </defs></svg>`);
-window.SCENES = {forest: squirrel, winter, autumn, night: nightPeak};
+window.SCENES = {forest, winter, autumn, night: nightPeak};
 })();

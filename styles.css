@@ -37,3 +37,8 @@ dt{font-size:max(10px,min(2.6cqw,1.5cqh));letter-spacing:.06em}
 .breathe{animation:breathe 6s ease-in-out infinite}@keyframes breathe{50%{opacity:.55}}
 .gust{animation:gust linear infinite}@keyframes gust{from{translate:-40px 0;rotate:0deg}50%{translate:200px 40px}to{translate:420px -10px;rotate:540deg}}
 .windy .sway{animation-duration:1.4s}
+.rise{animation:rise 14s ease-out both}@keyframes rise{from{translate:0 90px;opacity:.4}}
+.ray{animation:ray 7s ease-in-out infinite}@keyframes ray{0%,100%{opacity:.03}50%{opacity:.42}}
+.shade{animation:shade 11s ease-in-out infinite}@keyframes shade{50%{opacity:.5}}
+.peck{animation:peck 5s ease-in-out infinite;transform-box:fill-box;transform-origin:70% 100%}@keyframes peck{0%,60%,80%,100%{rotate:0deg}66%,74%{rotate:-24deg}70%{rotate:-8deg}}
+.hop{animation:hop 7s ease-in-out infinite}@keyframes hop{0%,40%,100%{translate:0 0}45%{translate:6px -9px}50%,90%{translate:10px 0}}
