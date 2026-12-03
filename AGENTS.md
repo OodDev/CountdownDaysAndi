@@ -23,7 +23,7 @@ Scripts are classic (not modules) and load in order: `countdown.js`, `scenes.js`
 - Change logic in `countdown.js` test-first.
 - Every user-visible string exists in `en`, `hu` and `it`. English is the default.
 - Hungarian nouns stay singular after numbers, and "kettő" becomes "két" before a noun. English and Italian need singular and plural forms.
-- Time is the visitor's local time. Days are full 24-hour periods; hours are total whole hours.
+- Time is the visitor's local time. Days are calendar days to the target date (the day before reads 1, the day itself 0); hours are total whole hours.
 - The art is cropped on tall or wide screens, so text stays in HTML and never inside the SVG.
 - Phone first. Check 375×812 and a desktop width, all four scenes, and the longest words in all three languages.
 - Respect `prefers-reduced-motion`.

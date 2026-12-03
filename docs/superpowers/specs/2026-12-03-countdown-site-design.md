@@ -13,7 +13,7 @@
 The scene switches by itself, with a soft fade, if the page stays open.
 
 ## Numbers
-- Days = full 24-hour periods left. Big text is that number as a word ("twenty-four.").
+- Days = calendar days to the target date (the day before reads 1, the day itself 0). Big text is that number as a word ("twenty-four.").
 - Circles: DAYS (same number), HOURS (total whole hours left), "1 BIG WISH".
 - Under each scene, its current line with the number updating.
 - At and after the target everything stays at zero.

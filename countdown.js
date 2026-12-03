@@ -13,7 +13,9 @@
 
   function remaining(now, target = TARGET) {
     const ms = Math.max(0, target - now);
-    return {days: Math.floor(ms / 864e5), hours: Math.floor(ms / 36e5)};
+    // calendar days, so the day before the target always reads 1; UTC keeps clock changes out
+    const day = d => Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
+    return {days: Math.max(0, (day(target) - day(now)) / 864e5), hours: Math.floor(ms / 36e5)};
   }
 
   function sceneFor(date) {

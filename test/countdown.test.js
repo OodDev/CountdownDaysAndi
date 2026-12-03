@@ -3,10 +3,13 @@ const assert = require('node:assert');
 const C = require('../countdown.js');
 const at = (d, h, m = 0, s = 0) => new Date(2026, 11, d, h, m, s);
 
-test('days are full 24h periods, hours are total whole hours', () => {
+test('days are calendar days to the target date, hours are total whole hours', () => {
   assert.deepStrictEqual(C.remaining(at(3, 19)), {days: 24, hours: 576});
-  assert.deepStrictEqual(C.remaining(at(3, 19, 0, 1)), {days: 23, hours: 575});
-  assert.deepStrictEqual(C.remaining(at(27, 18)), {days: 0, hours: 1});
+  assert.deepStrictEqual(C.remaining(at(3, 23, 59)), {days: 24, hours: 571});
+  assert.deepStrictEqual(C.remaining(at(26, 20)), {days: 1, hours: 23});
+  assert.deepStrictEqual(C.remaining(at(27, 0)), {days: 0, hours: 19});
+  // across a clock change the day count stays whole
+  assert.strictEqual(C.remaining(new Date(2026, 9, 24, 12)).days, 64);
 });
 test('stays at zero at and after the target', () => {
   for (const d of [at(27, 19), at(31, 0), new Date(2027, 5, 1)]) assert.deepStrictEqual(C.remaining(d), {days: 0, hours: 0});
