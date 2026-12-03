@@ -23,6 +23,16 @@ python3 -m http.server 4180
 
 Then open http://localhost:4180.
 
+## Change the end time
+Open `/admin.html` on the live site, pick the date and time, paste your access key and press **Save**. The change is committed to this repository and goes live in about a minute.
+
+Create the key once at [github.com/settings/personal-access-tokens/new](https://github.com/settings/personal-access-tokens/new):
+- Repository access: **Only select repositories** → `CountdownDaysAndi`
+- Permissions → Repository → **Contents: Read and write**
+- Set an expiry date
+
+The key is not stored by the page. Keep it private. The time is read on each visitor's own clock.
+
 ## Preview another moment
 Add `?now=` with a local date and time:
 
@@ -38,7 +48,7 @@ node --test
 ## Change things
 | What | Where |
 |---|---|
-| Target date | `TARGET` in `countdown.js` (also update the tests and this file) |
+| End date and time | the admin page below, or `config.json` |
 | Scene hours | `sceneFor` in `countdown.js` |
 | Wording and translations | `LINES` and `UI` in `countdown.js` |
 | Artwork | `scenes.js` |

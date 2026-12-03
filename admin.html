@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Countdown admin</title>
+<style>
+  body{font:16px system-ui,sans-serif;max-width:340px;margin:40px auto;padding:0 20px;color-scheme:light dark}
+  label{display:block;margin:20px 0 6px}
+  input,button{font:inherit;width:100%;box-sizing:border-box;padding:10px}
+  button{margin-top:20px;cursor:pointer}
+</style>
+</head>
+<body>
+<h1>Countdown end</h1>
+<form id="form">
+  <label for="target">Date and time</label>
+  <input id="target" type="datetime-local" required>
+  <label for="key">GitHub access key</label>
+  <input id="key" type="password" autocomplete="current-password" required>
+  <button>Save</button>
+</form>
+<p id="status" role="status"></p>
+<script src="countdown.js"></script>
+<script>
+  const URL_ = 'https://api.github.com/repos/OodDev/CountdownDaysAndi/contents/config.json';
+  const $ = id => document.getElementById(id);
+  const say = text => { $('status').textContent = text; };
+
+  fetch('config.json', {cache: 'no-store'}).then(r => r.json()).then(c => { $('target').value ||= c.target; }).catch(() => {});
+
+  $('form').addEventListener('submit', async event => {
+    event.preventDefault();
+    const target = $('target').value.slice(0, 16);
+    if (!window.Countdown.parseTarget(target)) return say('Please choose a valid date and time.');
+    const button = event.target.querySelector('button');
+    button.disabled = true;
+    say('Saving…');
+    const headers = {Authorization: `Bearer ${$('key').value.trim()}`, Accept: 'application/vnd.github+json'};
+    try {
+      const current = await fetch(URL_, {headers, cache: 'no-store'});
+      if (!current.ok) throw current.status;
+      const {sha} = await current.json();
+      const saved = await fetch(URL_, {method: 'PUT', headers, body: JSON.stringify({
+        message: `Set countdown end to ${target}`, sha, content: btoa(JSON.stringify({target}, null, 2) + '\n')
+      })});
+      if (!saved.ok) throw saved.status;
+      say('Saved. The site updates in about a minute.');
+    } catch (status) {
+      say([401, 403, 404].includes(status) ? 'Not saved: check the access key and its permission.' : 'Not saved: could not reach GitHub. Try again.');
+    }
+    button.disabled = false;
+  });
+</script>
+</body>
+</html>

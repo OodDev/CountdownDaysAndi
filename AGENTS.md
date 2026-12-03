@@ -12,6 +12,8 @@ Static one-page countdown. Plain HTML, CSS and JavaScript: no framework, bundler
 - `scenes.js`: SVG art, viewBox `0 0 360 640`, exposed as `window.SCENES`. Art only, no text.
 - `app.js`: DOM, language switch, one-second tick, scene cross-fade.
 - `index.html`, `styles.css`: markup and layout.
+- `config.json`: the end time (`YYYY-MM-DDTHH:MM`, local). `TARGET` in `countdown.js` is only the fallback.
+- `admin.html`: saves `config.json` through the GitHub contents API. Never store or commit an access key.
 - `test/`: `node:test` tests for `countdown.js`.
 - `docs/superpowers/specs/`: the approved design.
 

@@ -1,9 +1,18 @@
 // Pure countdown and language logic, shared by the page and the tests.
 (function (root) {
-  const TARGET = new Date(2026, 11, 27, 19, 0, 0); // the visitor's local time
+  const TARGET = new Date(2026, 11, 27, 19, 0, 0); // fallback if config.json cannot be read
 
-  function remaining(now) {
-    const ms = Math.max(0, TARGET - now);
+  // "2026-12-27T19:00" (no time zone, so it means the visitor's local time); null if invalid
+  function parseTarget(text) {
+    const m = /^(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d)$/.exec(text);
+    if (!m) return null;
+    const [, y, mo, d, h, min] = m.map(Number);
+    const date = new Date(y, mo - 1, d, h, min);
+    return date.getMonth() === mo - 1 && date.getDate() === d && h < 24 && min < 60 ? date : null;
+  }
+
+  function remaining(now, target = TARGET) {
+    const ms = Math.max(0, target - now);
     return {days: Math.floor(ms / 864e5), hours: Math.floor(ms / 36e5)};
   }
 
@@ -71,7 +80,7 @@
     it: {title: 'Conto alla rovescia', days: n => n === 1 ? 'GIORNO' : 'GIORNI', hours: n => n === 1 ? 'ORA' : 'ORE', wish: 'GRANDE DESIDERIO'}
   };
 
-  const api = {TARGET, remaining, sceneFor, word, line, UI};
+  const api = {TARGET, parseTarget, remaining, sceneFor, word, line, UI};
   if (typeof module !== 'undefined') module.exports = api;
   else root.Countdown = api;
 })(this);

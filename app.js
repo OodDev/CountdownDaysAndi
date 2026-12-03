@@ -7,7 +7,7 @@
   const offset = Number.isNaN(preview) ? 0 : preview - Date.now();
   const now = () => new Date(Date.now() + offset);
 
-  let lang = 'en', scene = null, shown = '';
+  let lang = 'en', scene = null, shown = '', target = C.TARGET;
   try { const saved = localStorage.getItem('lang'); if (C.UI[saved]) lang = saved; } catch {}
 
   function paint(name) {
@@ -32,7 +32,7 @@
   }
 
   function render() {
-    const date = now(), {days, hours} = C.remaining(date), name = C.sceneFor(date);
+    const date = now(), {days, hours} = C.remaining(date, target), name = C.sceneFor(date);
     if (name !== scene) paint(scene = name);
     const key = [lang, name, days, hours].join();
     if (key === shown) return;
@@ -59,8 +59,15 @@
     render();
   });
   addEventListener('resize', fit);
-  document.addEventListener('visibilitychange', render);
+  document.addEventListener('visibilitychange', () => ready && render());
   document.fonts?.ready.then(fit);
-  setInterval(render, 1000);
-  render();
+  let ready = false;
+  setInterval(() => ready && render(), 1000);
+
+  // the end time lives in config.json (edited through admin.html); wait for it to avoid a flash of the wrong number
+  fetch('config.json', {cache: 'no-store'})
+    .then(res => res.json())
+    .then(config => { target = C.parseTarget(config.target) || target; })
+    .catch(() => {})
+    .finally(() => { ready = true; render(); });
 })();

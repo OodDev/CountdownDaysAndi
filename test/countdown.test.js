@@ -28,3 +28,10 @@ test('lines use correct singular and attributive forms', () => {
   assert.strictEqual(C.line('it', 'night', 1), 'Ancora una notte fino alla vetta.');
   assert.strictEqual(C.line('hu', 'winter', 22), 'Még huszonkét havas reggel van hátra.');
 });
+test('end time from settings is read as local time; bad values are rejected', () => {
+  assert.deepStrictEqual(C.parseTarget('2027-01-02T08:30'), new Date(2027, 0, 2, 8, 30));
+  for (const bad of [undefined, '', 'soon', '2027-13-40T99:99', '2027-01-02T08:30Z']) assert.strictEqual(C.parseTarget(bad), null, String(bad));
+});
+test('remaining accepts a different end time', () => {
+  assert.deepStrictEqual(C.remaining(at(3, 19), at(5, 20)), {days: 2, hours: 49});
+});
