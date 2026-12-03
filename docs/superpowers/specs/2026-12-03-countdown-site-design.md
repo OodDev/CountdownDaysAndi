@@ -23,7 +23,7 @@ English (default), Magyar, Italiano. Small EN HU IT links top right; choice reme
 Number words and lines are written for 0 to the largest possible day count, with correct singular forms. Translations need a native check.
 
 ## Header and layout
-"☰ Countdown" kept as on the cards (the icon is decorative).
+No title or menu icon; only the language links (changed after the first release).
 Phone: the scene fills the screen (cropped at the edges, text always inside). Computer: centred vertical card on a matching background. Reduced-motion is respected.
 
 ## Approaches

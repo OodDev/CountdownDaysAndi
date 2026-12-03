@@ -40,7 +40,6 @@
     const ui = C.UI[lang];
     document.documentElement.lang = lang;
     document.title = `${days} · ${ui.title}`;
-    $('title').textContent = ui.title;
     $('big').textContent = C.word(lang, days) + '.';
     $('line').textContent = C.line(lang, name, days);
     $('days').textContent = days;
