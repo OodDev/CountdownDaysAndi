@@ -1,0 +1,30 @@
+# AGENTS.md
+
+Static one-page countdown. Plain HTML, CSS and JavaScript: no framework, bundler or package.json. Keep it that way unless asked.
+
+## Commands
+- Test: `node --test`
+- Serve: `python3 -m http.server 4180`
+- Preview a moment: `/?now=2026-12-20T22:00`
+
+## Layout
+- `countdown.js`: pure logic (target, remaining time, scene by hour, number words, translations). No DOM; loaded by both the browser and the tests.
+- `scenes.js`: SVG art, viewBox `0 0 360 640`, exposed as `window.SCENES`. Art only, no text.
+- `app.js`: DOM, language switch, one-second tick, scene cross-fade.
+- `index.html`, `styles.css`: markup and layout.
+- `test/`: `node:test` tests for `countdown.js`.
+- `docs/superpowers/specs/`: the approved design.
+
+Scripts are classic (not modules) and load in order: `countdown.js`, `scenes.js`, `app.js`.
+
+## Rules
+- Change logic in `countdown.js` test-first.
+- Every user-visible string exists in `en`, `hu` and `it`. English is the default.
+- Hungarian nouns stay singular after numbers, and "kettő" becomes "két" before a noun. English and Italian need singular and plural forms.
+- Time is the visitor's local time. Days are full 24-hour periods; hours are total whole hours.
+- The art is cropped on tall or wide screens, so text stays in HTML and never inside the SVG.
+- Phone first. Check 375×812 and a desktop width, all four scenes, and the longest words in all three languages.
+- Respect `prefers-reduced-motion`.
+- Use relative paths (GitHub Pages serves from a subfolder).
+- `prototypes/` is a local, git-ignored design archive. Do not ship or edit it.
+- Do not commit or push unless asked.
