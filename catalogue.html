@@ -51,7 +51,7 @@ input[type=range]{width:100%;accent-color:var(--fg)}
 .view button[data-view=favourites][aria-pressed=true]{background:var(--star);color:#1c1603}
 :focus-visible{outline:2px solid var(--fg);outline-offset:3px}
 main{padding:8px 24px 64px}
-.hint{padding:20px 24px 0;color:var(--soft)}
+.hint{margin:-4px 0 16px;color:var(--soft)}
 h2{font-weight:300;font-size:26px;margin:36px 0 14px}
 h2 small{font-size:14px;color:var(--soft);margin-left:8px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(var(--w),100%),1fr));gap:16px}
@@ -76,19 +76,17 @@ figcaption b{color:var(--fg);font-weight:500;margin-right:6px}
 #full .star{display:none}
 #close{position:absolute;top:12px;right:16px;font-size:28px;line-height:1;padding:8px}
 .empty{margin-top:48px;color:var(--soft)}
-/* computer: hint line above the heading, arrow level with the heading */
-@media (min-width:701px){.hint{padding-top:14px}#toggle,#toggle[aria-expanded=false]{margin-top:83px}}
-/* wide enough: heading, arrow and hint share one row */
-@media (min-width:1280px){.content{position:relative}.hint{position:absolute;right:0;top:39px;padding:0 24px}#list>section:first-child h2{margin-top:24px}#toggle,#toggle[aria-expanded=false]{margin-top:36px}}
-@media (max-width:700px){header{position:static}nav{margin-left:-10px}.brand,nav,h1{width:100%}header{position:relative}.tools{position:absolute;top:12px;right:7px}main,header,.hint{padding-inline:16px}
+/* computer: arrow level with the first heading */
+@media (min-width:701px){#list>section:first-child h2{margin-top:24px}#toggle,#toggle[aria-expanded=false]{margin-top:36px}}
+@media (max-width:700px){header{position:static}nav{margin-left:-10px}.brand,nav,h1{width:100%}header{position:relative}.tools{position:absolute;top:12px;right:7px}main,header{padding-inline:16px}
 .layout{display:flex;flex-direction:column;align-items:stretch}
 /* phone: a solid, centred button with words */
 #toggle,#toggle[aria-expanded=false]{order:-1;position:static;align-self:center;width:auto;height:auto;margin:16px 0 0;padding:10px 26px;border-radius:99px;background:var(--fg);color:var(--bg);border:0;font-weight:500}
 #toggle i{display:none}#toggle span{position:static;width:auto;height:auto;clip-path:none}
 #toggle[aria-expanded=false] ~ .content{padding-left:0}
 aside{position:static;width:auto;height:auto;padding:16px;gap:28px;border-right:0;border-bottom:1px solid var(--line)}}
-/* phone: hint under the first heading, same air above and below the button */
-@media (max-width:700px){#toggle,#toggle[aria-expanded=false]{margin-top:20px}main{padding-top:0}#list>section:first-child h2{margin-top:13px}.hint{padding:0;margin:-4px 0 16px}.empty{margin-top:20px}}
+/* phone: same air above and below the button */
+@media (max-width:700px){#toggle,#toggle[aria-expanded=false]{margin-top:20px}main{padding-top:0}#list>section:first-child h2{margin-top:13px}.empty{margin-top:20px}}
 @media (prefers-reduced-motion:reduce){.card,#motion i::after{transition:none}}
 </style>
 </head>
@@ -202,13 +200,12 @@ const store = (key, value) => { try {
   // the panel starts where the header ends, however tall the header is
   new ResizeObserver(([entry]) => document.documentElement.style.setProperty('--top', entry.target.offsetHeight + 'px')).observe(document.querySelector('header'));
 
-  // computer: the hint stays above the list; phone: it follows the first heading
-  const hint = document.querySelector('.hint'), phone = matchMedia('(max-width:700px)');
+  // the hint follows the first heading
+  const hint = document.querySelector('.hint');
   const placeHint = () => {
-    const heading = phone.matches && list.querySelector('h2');
+    const heading = list.querySelector('h2');
     heading ? heading.after(hint) : list.before(hint);
   };
-  phone.onchange = placeHint;
 
   function draw() {
     const anchored = new Set();
