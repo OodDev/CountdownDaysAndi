@@ -32,7 +32,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #toggle span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 aside[hidden]{display:none}
 .layout{display:flex;align-items:flex-start}
-aside{position:sticky;top:var(--top,62px);flex:none;width:248px;height:calc(100dvh - var(--top,62px));overflow:auto;padding:24px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:28px}
+aside{position:sticky;top:var(--top,62px);flex:none;width:248px;height:calc(100dvh - var(--top,62px));overflow:auto;padding:24px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:44px}
 .content{flex:1;min-width:0}
 aside h2{font-weight:400;font-size:14px;color:var(--soft);margin:0 0 10px}
 input[type=range]{width:100%;accent-color:var(--fg)}
@@ -76,13 +76,13 @@ figcaption b{color:var(--fg);font-weight:500;margin-right:6px}
 #full .star{display:none}
 #close{position:absolute;top:12px;right:16px;font-size:28px;line-height:1;padding:8px}
 .empty{margin-top:48px;color:var(--soft)}
-@media (max-width:700px){header{position:static}nav{margin-left:-10px}.brand,nav,h1,.tools{width:100%}.lang{margin-left:-9px}main,header,.hint{padding-inline:16px}
+@media (max-width:700px){header{position:static}nav{margin-left:-10px}.brand,nav,h1{width:100%}header{position:relative}.tools{position:absolute;top:12px;right:7px}main,header,.hint{padding-inline:16px}
 .layout{display:flex;flex-direction:column;align-items:stretch}
 /* phone: a solid, centred button with words */
 #toggle,#toggle[aria-expanded=false]{order:-1;position:static;align-self:center;width:auto;height:auto;margin:16px 0 0;padding:10px 26px;border-radius:99px;background:var(--fg);color:var(--bg);border:0;font-weight:500}
 #toggle i{display:none}#toggle span{position:static;width:auto;height:auto;clip-path:none}
 #toggle[aria-expanded=false] ~ .content{padding-left:0}
-aside{position:static;width:auto;height:auto;padding:16px;gap:16px;border-right:0;border-bottom:1px solid var(--line)}}
+aside{position:static;width:auto;height:auto;padding:16px;gap:28px;border-right:0;border-bottom:1px solid var(--line)}}
 @media (prefers-reduced-motion:reduce){.card,#motion i::after{transition:none}}
 </style>
 </head>
