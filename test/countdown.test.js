@@ -61,7 +61,7 @@ test('fillLine fills the number word and picks singular or plural', () => {
   assert.strictEqual(C.fillLine('hu', 'Még {n} éjszaka.', 2), 'Még két éjszaka.');
 });
 
-// cards.js is the local copy that lets catalogue.html open with a double-click
+// cards.js is the copy that lets catalogue.html open with a double-click
 const fs = require('node:fs'), path = require('node:path');
 const copy = path.join(__dirname, '../cards/cards.js');
 test('cards.js matches cards.json', {skip: !fs.existsSync(copy) && 'no local copy'}, () => {

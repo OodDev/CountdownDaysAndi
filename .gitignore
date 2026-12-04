@@ -2,8 +2,3 @@ prototypes/
 .claude/
 .DS_Store
 Prompt Per chiedere*.txt
-
-# local until scheduled
-catalogue.html
-cards/*.svg
-cards/cards.js

@@ -14,8 +14,8 @@ Static one-page countdown. Plain HTML, CSS and JavaScript: no framework, bundler
 - `index.html`, `styles.css`: markup and layout.
 - `config.json`: the end time (`YYYY-MM-DDTHH:MM`, local). `TARGET` in `countdown.js` is only the fallback.
 - `schedule.json`: days left to card numbers, in the order forest, winter, autumn, night (`{"10": [61, 62, 63, 64]}`). The 10-minute winter slot is a deliberate easter egg.
-- `cards/`: `cards.json` (number, subject, name, phrases) and one self-contained SVG per card. SVGs are git-ignored: `git add -f` the scheduled ones before publishing. Card numbers are never reused.
-- `catalogue.html`: local reference page for all cards, opened by double-click. It reads `cards/cards.js` (git-ignored copy of `cards.json`); after editing `cards.json`, regenerate it: `{ printf 'window.CARDS = '; cat cards/cards.json | sed '$ s/$/;/'; } > cards/cards.js`.
+- `cards/`: `cards.json` (number, subject, name, phrases) and one self-contained SVG per card. All are published. Card numbers are never reused.
+- `catalogue.html`: published reference page for all cards, opened by double-click. It reads `cards/cards.js` (copy of `cards.json`); after editing `cards.json`, regenerate it: `{ printf 'window.CARDS = '; cat cards/cards.json | sed '$ s/$/;/'; } > cards/cards.js`.
 - `admin.html`: saves `config.json` through the GitHub contents API. Never store or commit an access key.
 - `test/`: `node:test` tests for `countdown.js`.
 - `docs/superpowers/specs/`: the approved design.
