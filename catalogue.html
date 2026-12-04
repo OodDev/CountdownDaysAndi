@@ -87,6 +87,8 @@ figcaption b{color:var(--fg);font-weight:500;margin-right:6px}
 #toggle i{display:none}#toggle span{position:static;width:auto;height:auto;clip-path:none}
 #toggle[aria-expanded=false] ~ .content{padding-left:0}
 aside{position:static;width:auto;height:auto;padding:16px;gap:28px;border-right:0;border-bottom:1px solid var(--line)}}
+/* phone: hint under the first heading, same air above and below the button */
+@media (max-width:700px){#toggle,#toggle[aria-expanded=false]{margin-top:20px}main{padding-top:0}#list>section:first-child h2{margin-top:15px}.hint{padding:0;margin:-4px 0 16px}.empty{margin-top:20px}}
 @media (prefers-reduced-motion:reduce){.card,#motion i::after{transition:none}}
 </style>
 </head>
@@ -109,7 +111,7 @@ aside{position:static;width:auto;height:auto;padding:16px;gap:28px;border-right:
 </aside>
 <button id="toggle" aria-controls="panel" aria-expanded="true"><i aria-hidden="true"></i><span>Hide controls</span></button>
 <div class="content">
-<p class="hint">Click a card to star it. Double click to see it large, click or scroll to close. More tools int he control panel.</p>
+<p class="hint">Click a card to star it. Double click to see it large, click or scroll to close. More tools in the control panel.</p>
 <main id="list"></main>
 </div>
 </div>
@@ -200,6 +202,14 @@ const store = (key, value) => { try {
   // the panel starts where the header ends, however tall the header is
   new ResizeObserver(([entry]) => document.documentElement.style.setProperty('--top', entry.target.offsetHeight + 'px')).observe(document.querySelector('header'));
 
+  // computer: the hint stays above the list; phone: it follows the first heading
+  const hint = document.querySelector('.hint'), phone = matchMedia('(max-width:700px)');
+  const placeHint = () => {
+    const heading = phone.matches && list.querySelector('h2');
+    heading ? heading.after(hint) : list.before(hint);
+  };
+  phone.onchange = placeHint;
+
   function draw() {
     const anchored = new Set();
     list.innerHTML = sections.map(([subject, title, numbers]) => {
@@ -209,6 +219,7 @@ const store = (key, value) => { try {
       anchored.add(subject);
       return `<section ${id}><h2>${subject}${title ? ' · ' + title : ''}<small>${group.length}</small></h2><div class="grid">${group.map(figure).join('')}</div></section>`;
     }).join('') || '<p class="empty">No favourites yet. Click a card to star it.</p>';
+    placeHint();
     watch();
     count.textContent = cards.length;
     jump.innerHTML = [...anchored].map(s => `<a href="#${encodeURI(s)}">${s}</a>`).join('');
