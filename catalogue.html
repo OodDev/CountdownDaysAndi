@@ -51,6 +51,10 @@ input[type=range]{width:100%;accent-color:var(--fg)}
 .view button span{opacity:.65;margin-left:4px;font-size:14px}
 .view button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
 .view button[data-view=favourites][aria-pressed=true]{background:var(--star);color:#1c1603}
+/* invisible tap areas: 44px tall, as wide as possible without covering a neighbour */
+nav a,.lang button,.swatches button{position:relative}
+nav a::after,.lang button::after,.swatches button::after{content:'';position:absolute;left:50%;top:50%;translate:-50% -50%;width:100%;height:44px}
+.swatches button::after{width:32px}
 :focus-visible{outline:2px solid var(--fg);outline-offset:3px}
 main{padding:8px 24px 64px}
 .hint{margin:-4px 0 16px;color:var(--soft)}
@@ -80,7 +84,7 @@ figcaption b{color:var(--fg);font-weight:500;margin-right:6px}
 .empty{margin-top:48px;color:var(--soft)}
 /* computer: arrow, zoom slider and first heading share one line, panel open or closed */
 @media (min-width:701px){#list>section:first-child h2{margin-top:37px}#toggle,#toggle[aria-expanded=false]{margin-top:48px;top:calc(var(--top,62px) + 48px)}}
-@media (max-width:700px){header{position:static}nav{margin-left:-4px;flex-wrap:nowrap;justify-content:space-between;overflow-x:auto;font-size:14px}nav a{padding-inline:4px;white-space:nowrap}.brand,nav,h1{width:100%}header{position:relative}.tools{position:absolute;top:12px;right:7px}main,header{padding-inline:16px}
+@media (max-width:700px){header{position:static}nav{padding-block:6px;margin-block:-6px;margin-left:-4px;flex-wrap:nowrap;justify-content:space-between;overflow:auto hidden;scrollbar-width:none;font-size:14px}nav a{padding-inline:4px;white-space:nowrap}.brand,nav,h1{width:100%}header{position:relative}.tools{position:absolute;top:12px;right:7px}main,header{padding-inline:16px}
 .layout{display:flex;flex-direction:column;align-items:stretch}
 /* phone: a solid, centred button with words */
 #toggle,#toggle[aria-expanded=false]{order:-1;position:static;align-self:center;width:auto;height:auto;margin:16px 0 0;padding:10px 26px;border-radius:99px;background:var(--fg);color:var(--bg);border:0;font-weight:500;min-height:44px;box-shadow:0 0 6px #0003}
