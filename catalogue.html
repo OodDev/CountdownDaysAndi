@@ -76,6 +76,10 @@ figcaption b{color:var(--fg);font-weight:500;margin-right:6px}
 #full .star{display:none}
 #close{position:absolute;top:12px;right:16px;font-size:28px;line-height:1;padding:8px}
 .empty{margin-top:48px;color:var(--soft)}
+/* computer: hint line above the heading, arrow level with the heading */
+@media (min-width:701px){.hint{padding-top:14px}#toggle,#toggle[aria-expanded=false]{margin-top:83px}}
+/* wide enough: heading, arrow and hint share one row */
+@media (min-width:1280px){.content{position:relative}.hint{position:absolute;right:0;top:39px;padding:0 24px}#list>section:first-child h2{margin-top:24px}#toggle,#toggle[aria-expanded=false]{margin-top:36px}}
 @media (max-width:700px){header{position:static}nav{margin-left:-10px}.brand,nav,h1{width:100%}header{position:relative}.tools{position:absolute;top:12px;right:7px}main,header,.hint{padding-inline:16px}
 .layout{display:flex;flex-direction:column;align-items:stretch}
 /* phone: a solid, centred button with words */
@@ -105,7 +109,7 @@ aside{position:static;width:auto;height:auto;padding:16px;gap:28px;border-right:
 </aside>
 <button id="toggle" aria-controls="panel" aria-expanded="true"><i aria-hidden="true"></i><span>Hide controls</span></button>
 <div class="content">
-<p class="hint">Click a card to star it. Double click to see it large; click or scroll to close.</p>
+<p class="hint">Click a card to star it. Double click to see it large, click or scroll to close. More tools int he control panel.</p>
 <main id="list"></main>
 </div>
 </div>
