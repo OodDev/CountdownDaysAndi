@@ -82,8 +82,10 @@ figcaption b{color:var(--fg);font-weight:500;margin-right:6px}
 #full .star{display:none}
 #close{position:absolute;top:12px;right:16px;font-size:24px;line-height:1;padding:8px}
 /* small chevrons just outside the card, 44px to tap; on a narrow screen they sit on its edges */
-.step{position:absolute;top:50%;translate:0 -50%;width:44px;height:44px;display:grid;place-items:center;opacity:.55;cursor:pointer}
-.step:hover,.step:focus-visible{opacity:1}
+.step{position:absolute;top:50%;translate:0 -50%;width:44px;height:44px;display:grid;place-items:center;opacity:.55;cursor:pointer;transition:opacity .4s}
+/* out of the way after a moment; still there to click, and back under the mouse or keyboard */
+#full.quiet .step{opacity:0}
+.step:hover,.step:focus-visible,#full.quiet .step:hover,#full.quiet .step:focus-visible{opacity:1}
 .step::before{content:'';width:10px;height:10px;border:solid #fff;border-width:1.5px 1.5px 0 0;rotate:45deg;filter:drop-shadow(0 0 3px #000)}
 .step[data-step='-1']{left:max(0px,50% - min(47vw,85vh * 9 / 32) - 48px)}
 .step[data-step='-1']::before{rotate:225deg}
@@ -101,7 +103,7 @@ figcaption b{color:var(--fg);font-weight:500;margin-right:6px}
 aside{position:static;width:auto;height:auto;padding:16px;gap:28px;border-right:0;border-bottom:1px solid var(--line)}}
 /* phone: same air above and below the button */
 @media (max-width:700px){#toggle,#toggle[aria-expanded=false]{margin-top:20px}main{padding-top:0}#list>section:first-child h2{margin-top:13px}.empty{margin-top:20px}}
-@media (prefers-reduced-motion:reduce){.card,#motion i::after{transition:none}}
+@media (prefers-reduced-motion:reduce){.card,#motion i::after,.step{transition:none}}
 </style>
 </head>
 <body>
@@ -248,7 +250,7 @@ const store = (key, value) => { try {
     else star(card);
   };
   // the large view is a copy of a card in the list
-  let shown;
+  let shown, hide;
   const show = card => {
     shown = card;
     full.firstElementChild.innerHTML = card.innerHTML;
@@ -260,7 +262,11 @@ const store = (key, value) => { try {
     if (!card) return;
     clearTimeout(pending);
     if (!only) star(card); // undo the first click
+    clearTimeout(hide);
+    full.classList.remove('quiet');
     show(card);
+    // the countdown to hiding the arrows starts when the first picture is there
+    full.querySelector('img').onload = () => { hide = setTimeout(() => full.classList.add('quiet'), 1500); };
     full.showModal();
   };
   // click, scroll or Esc: fade away, then close
