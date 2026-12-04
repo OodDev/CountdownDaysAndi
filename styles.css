@@ -11,7 +11,8 @@ body[data-scene=night]{background:#05071a}
   #card{position:relative;inset:auto;height:min(92dvh,170vw);aspect-ratio:9/16;border-radius:20px;box-shadow:0 24px 60px #0006}
 }
 
-#art,#art svg{position:absolute;inset:0;width:100%;height:100%}
+#art img{object-fit:cover;transition:opacity 1.2s}
+#art,#art svg,#art img{position:absolute;inset:0;width:100%;height:100%}
 #art svg{transition:opacity 1.2s}
 
 header{position:absolute;top:calc(env(safe-area-inset-top) + 4cqw);right:4cqw;display:flex;text-shadow:0 1px 8px #0008}
@@ -20,7 +21,7 @@ nav button{font:500 14px Jost,system-ui,sans-serif;color:inherit;background:none
 nav button[aria-pressed=true]{opacity:1;text-decoration:underline;text-underline-offset:5px}
 nav button:focus-visible{outline:2px solid #fff;outline-offset:-4px;border-radius:6px}
 
-.count{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 2.2cqh);text-align:center;text-shadow:0 2px 12px #0007}
+.count{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 2.2cqh);text-align:center;text-shadow:0 2px 12px #0007;translate:0 0.5cqh}
 h1{font-weight:400;font-size:min(25cqw,13cqh);line-height:1.05;white-space:nowrap;display:inline-block}
 #line{white-space:pre-line;margin-top:1cqh;font-size:max(14px,min(4.3cqw,2.6cqh));padding:0 5cqw}
 dl{display:grid;grid-template-columns:repeat(3,1fr);margin-top:2.6cqh;padding:0 8cqw}

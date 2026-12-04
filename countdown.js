@@ -67,13 +67,26 @@
     }
   };
 
-  function line(lang, scene, n) {
-    const entry = LINES[lang][scene];
+  // days.json order: one card per time slot, repeating when a day lists fewer than four
+  const SLOTS = ['forest', 'winter', 'autumn', 'night'];
+  function cardFor(schedule, days, scene) {
+    const list = schedule?.[days];
+    const card = Array.isArray(list) ? list[SLOTS.indexOf(scene) % list.length] : null;
+    return Number.isInteger(card) && card > 0 ? card : null;
+  }
+
+  // card phrases: "{n}" is the number word, "[one|many]" follows the count
+  function fillLine(lang, text, n) {
     let w = word(lang, n);
     // Hungarian uses "két" rather than "kettő" before a noun
     if (lang === 'hu') w = w.replace(/kettő$/, 'két');
-    const text = (typeof entry === 'string' ? entry : entry[n === 1 ? 0 : 1]).replace('{n}', w);
-    return text[0].toUpperCase() + text.slice(1);
+    const out = text.replace(/\[([^|\]]*)\|([^\]]*)\]/g, (_, one, many) => n === 1 ? one : many).replaceAll('{n}', w);
+    return out[0].toUpperCase() + out.slice(1);
+  }
+
+  function line(lang, scene, n) {
+    const entry = LINES[lang][scene];
+    return fillLine(lang, typeof entry === 'string' ? entry : entry[n === 1 ? 0 : 1], n);
   }
 
   const UI = {
@@ -82,7 +95,7 @@
     it: {title: 'Conto alla rovescia', days: n => n === 1 ? 'GIORNO' : 'GIORNI', hours: n => n === 1 ? 'ORA' : 'ORE', wish: 'IO VOGLIO'}
   };
 
-  const api = {TARGET, parseTarget, remaining, sceneFor, word, line, UI};
+  const api = {TARGET, parseTarget, remaining, sceneFor, cardFor, fillLine, word, line, UI};
   if (typeof module !== 'undefined') module.exports = api;
   else root.Countdown = api;
 })(this);

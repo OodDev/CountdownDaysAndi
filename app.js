@@ -8,11 +8,17 @@
   const now = () => new Date(Date.now() + offset);
 
   let lang = 'en', scene = null, shown = '', target = C.TARGET;
+  let schedule = {}, cards = {};
+  const failed = new Set(); // card files that would not load
   try { const saved = localStorage.getItem('lang'); if (C.UI[saved]) lang = saved; } catch {}
 
-  function paint(name) {
+  const file = n => `cards/${String(n).padStart(3, '0')}.svg`;
+
+  function paint(name, card) {
     const art = $('art'), old = [...art.children];
-    art.insertAdjacentHTML('beforeend', `<svg viewBox="0 0 360 640" preserveAspectRatio="xMidYMid slice">${window.SCENES[name]()}</svg>`);
+    art.insertAdjacentHTML('beforeend', card
+      ? `<img src="${file(card.n)}" alt="">`
+      : `<svg viewBox="0 0 360 640" preserveAspectRatio="xMidYMid slice">${window.SCENES[name]()}</svg>`);
     const next = art.lastElementChild;
     if (old.length) {
       next.style.opacity = 0;
@@ -20,7 +26,6 @@
       next.style.opacity = 1;
       setTimeout(() => old.forEach(el => el.remove()), 1300);
     }
-    document.body.dataset.scene = name;
   }
 
   // shrink long words ("ventiquattro.") until they fit the card
@@ -33,15 +38,23 @@
 
   function render() {
     const date = now(), {days, hours} = C.remaining(date, target), name = C.sceneFor(date);
-    if (name !== scene) paint(scene = name);
-    const key = [lang, name, days, hours].join();
+    const number = C.cardFor(schedule, days, name);
+    const card = failed.has(number) ? null : cards[number];
+    const picture = card ? `card ${card.n}` : name;
+    if (picture !== scene) {
+      scene = picture;
+      paint(name, card);
+      if (card) $('art').lastElementChild.onerror = e => { failed.add(card.n); e.target.remove(); scene = null; shown = ''; render(); };
+      document.body.dataset.scene = name;
+    }
+    const key = [lang, picture, days, hours].join();
     if (key === shown) return;
     shown = key;
     const ui = C.UI[lang];
     document.documentElement.lang = lang;
     document.title = `${days} · ${ui.title}`;
     $('big').textContent = C.word(lang, days) + '.';
-    $('line').textContent = C.line(lang, name, days);
+    $('line').textContent = card?.phrases?.[lang] ? C.fillLine(lang, card.phrases[lang], days) : C.line(lang, name, days);
     $('days').textContent = days;
     $('hours').textContent = hours;
     $('days-label').textContent = ui.days(days);
@@ -65,9 +78,10 @@
   setInterval(() => ready && render(), 1000);
 
   // the end time lives in config.json (edited through admin.html); wait for it to avoid a flash of the wrong number
-  fetch('config.json', {cache: 'no-store'})
-    .then(res => res.json())
-    .then(config => { target = C.parseTarget(config.target) || target; })
-    .catch(() => {})
-    .finally(() => { ready = true; render(); });
+  const load = url => fetch(url, {cache: 'no-store'}).then(res => res.ok ? res.json() : Promise.reject());
+  Promise.allSettled([
+    load('config.json').then(config => { target = C.parseTarget(config.target) || target; }),
+    load('schedule.json').then(data => { schedule = data; }),
+    load('cards/cards.json').then(list => { cards = Object.fromEntries(list.map(c => [c.n, c])); })
+  ]).then(() => { ready = true; render(); });
 })();

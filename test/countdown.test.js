@@ -42,3 +42,21 @@ test('end time from settings is read as local time; bad values are rejected', ()
 test('remaining accepts a different end time', () => {
   assert.deepStrictEqual(C.remaining(at(3, 19), at(5, 20)), {days: 2, hours: 49});
 });
+
+test('cardFor picks the card for the days left and time slot', () => {
+  const s = {10: [61, 62, 63, 64], 6: [122, 123]};
+  assert.deepStrictEqual(['forest', 'winter', 'autumn', 'night'].map(x => C.cardFor(s, 10, x)), [61, 62, 63, 64]);
+  assert.deepStrictEqual(['forest', 'winter', 'autumn', 'night'].map(x => C.cardFor(s, 6, x)), [122, 123, 122, 123]);
+});
+
+test('cardFor returns null for missing or bad entries', () => {
+  for (const s of [null, {}, {5: []}, {5: 'x'}, {5: ['61']}, {5: [-1]}]) assert.strictEqual(C.cardFor(s, 5, 'forest'), null);
+});
+
+test('fillLine fills the number word and picks singular or plural', () => {
+  const en = '[{n} night|{n} nights] to go.';
+  assert.strictEqual(C.fillLine('en', en, 1), 'One night to go.');
+  assert.strictEqual(C.fillLine('en', en, 3), 'Three nights to go.');
+  assert.strictEqual(C.fillLine('it', '[Una notte|{n} notti].', 1), 'Una notte.');
+  assert.strictEqual(C.fillLine('hu', 'Még {n} éjszaka.', 2), 'Még két éjszaka.');
+});

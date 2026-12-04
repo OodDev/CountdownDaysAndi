@@ -13,6 +13,9 @@ Static one-page countdown. Plain HTML, CSS and JavaScript: no framework, bundler
 - `app.js`: DOM, language switch, one-second tick, scene cross-fade.
 - `index.html`, `styles.css`: markup and layout.
 - `config.json`: the end time (`YYYY-MM-DDTHH:MM`, local). `TARGET` in `countdown.js` is only the fallback.
+- `schedule.json`: days left to card numbers, in the order forest, winter, autumn, night (`{"10": [61, 62, 63, 64]}`). The 10-minute winter slot is a deliberate easter egg.
+- `cards/`: `cards.json` (number, subject, name, phrases) and one self-contained SVG per card. SVGs are git-ignored: `git add -f` the scheduled ones before publishing. Card numbers are never reused.
+- `catalogue.html`: local reference page for all cards.
 - `admin.html`: saves `config.json` through the GitHub contents API. Never store or commit an access key.
 - `test/`: `node:test` tests for `countdown.js`.
 - `docs/superpowers/specs/`: the approved design.
@@ -21,6 +24,7 @@ Scripts are classic (not modules) and load in order: `countdown.js`, `scenes.js`
 
 ## Rules
 - Change logic in `countdown.js` test-first.
+- Phrases are witty and funny, light on puns, some romantic or dreamy. In card phrases `{n}` is the day word and `[one|many]` follows the count.
 - Every user-visible string exists in `en`, `hu` and `it`. English is the default.
 - Hungarian nouns stay singular after numbers, and "kettő" becomes "két" before a noun. English and Italian need singular and plural forms.
 - Time is the visitor's local time. Days are calendar days to the target date (the day before reads 1, the day itself 0); hours are total whole hours.
