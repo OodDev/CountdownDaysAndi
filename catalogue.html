@@ -81,6 +81,13 @@ figcaption b{color:var(--fg);font-weight:500;margin-right:6px}
 #full .card{width:min(94vw,85vh * 9 / 16);translate:none;box-shadow:none;cursor:zoom-out}
 #full .star{display:none}
 #close{position:absolute;top:12px;right:16px;font-size:24px;line-height:1;padding:8px}
+/* small chevrons just outside the card, 44px to tap; on a narrow screen they sit on its edges */
+.step{position:absolute;top:50%;translate:0 -50%;width:44px;height:44px;display:grid;place-items:center;opacity:.55;cursor:pointer}
+.step:hover,.step:focus-visible{opacity:1}
+.step::before{content:'';width:10px;height:10px;border:solid #fff;border-width:1.5px 1.5px 0 0;rotate:45deg;filter:drop-shadow(0 0 3px #000)}
+.step[data-step='-1']{left:max(0px,50% - min(47vw,85vh * 9 / 32) - 48px)}
+.step[data-step='-1']::before{rotate:225deg}
+.step[data-step='1']{right:max(0px,50% - min(47vw,85vh * 9 / 32) - 48px)}
 .empty{margin-top:48px;color:var(--soft)}
 /* computer: arrow and zoom slider sit level with the gap between the first heading and the hint */
 @media (min-width:701px){#list>section:first-child h2{margin-top:37px}#toggle,#toggle[aria-expanded=false]{margin-top:66px;top:calc(var(--top,62px) + 66px)}aside{padding-top:42px}}
@@ -120,7 +127,7 @@ aside{position:static;width:auto;height:auto;padding:16px;gap:28px;border-right:
 <main id="list"></main>
 </div>
 </div>
-<dialog id="full" aria-label="Card, full screen"><div class="card"></div><button id="close" aria-label="Close">✕</button></dialog>
+<dialog id="full" aria-label="Card, full screen"><div class="card"></div><button class="step" data-step="-1" aria-label="Previous card"></button><button class="step" data-step="1" aria-label="Next card"></button><button id="close" aria-label="Close">✕</button></dialog>
 <script src="countdown.js"></script>
 <script src="cards/cards.js"></script>
 <script>
@@ -264,15 +271,23 @@ const store = (key, value) => { try {
     const fade = full.animate([{opacity: 1}, {opacity: 0}], {duration: 500, easing: 'ease-in-out', fill: 'forwards'});
     fade.onfinish = () => { full.close(); fade.cancel(); full.firstElementChild.innerHTML = ''; closing = false; };
   };
-  full.onclick = full.onwheel = full.ontouchmove = shut;
+  full.onwheel = full.ontouchmove = shut;
+  full.onclick = e => {
+    const arrow = e.target.closest('.step');
+    arrow ? turn(+arrow.dataset.step) : shut();
+  };
   full.oncancel = e => { e.preventDefault(); shut(); };
   // arrow keys step through the cards in the order on the page, round from the last to the first
-  full.onkeydown = e => {
-    const step = {ArrowLeft: -1, ArrowRight: 1}[e.key];
-    if (!step || closing || e.altKey || e.ctrlKey || e.metaKey) return;
-    e.preventDefault();
+  const turn = step => {
+    if (closing) return;
     const cards = [...list.querySelectorAll('.card')];
     show(cards.at((cards.indexOf(shown) + step) % cards.length));
+  };
+  full.onkeydown = e => {
+    const step = {ArrowLeft: -1, ArrowRight: 1}[e.key];
+    if (!step || e.altKey || e.ctrlKey || e.metaKey) return;
+    e.preventDefault();
+    turn(step);
   };
   function star(card) {
     const n = +card.dataset.n, on = !favourites.has(n);
