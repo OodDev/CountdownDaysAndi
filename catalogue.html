@@ -12,7 +12,7 @@
 :root[data-bg=white]{--bg:#fff;--fg:#151718;--soft:#5d6466;--line:#0000002b;--hover:#0000000f;color-scheme:light}
 html{scroll-padding-top:96px}
 body{background:var(--bg);color:var(--fg);font:400 15px/1.4 Jost,system-ui,sans-serif}
-header{position:sticky;top:0;z-index:2;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:12px 24px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px}
+header{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 24px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px}
 .brand{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 28px}
 h1{font-weight:400;font-size:24px}
 nav{display:flex;flex-wrap:wrap;gap:4px}
@@ -35,6 +35,7 @@ input[type=range]{width:140px;accent-color:var(--fg)}
 .view button[data-view=favourites][aria-pressed=true]{background:var(--star);color:#1c1603}
 :focus-visible{outline:2px solid var(--fg);outline-offset:3px}
 main{padding:8px 24px 64px}
+.hint{padding:20px 24px 0;color:var(--soft)}
 h2{font-weight:300;font-size:26px;margin:36px 0 14px}
 h2 small{font-size:14px;color:var(--soft);margin-left:8px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(var(--w),100%),1fr));gap:16px}
@@ -61,7 +62,7 @@ figcaption b{color:var(--fg);font-weight:500;margin-right:6px}
 .empty{margin-top:48px;color:var(--soft)}
 /* two rows: everything starts on the title's left edge, the switch ends on the cards' right edge */
 @media (max-width:1279px){.tools{width:100%;margin-left:0}.view{margin-left:auto}nav{margin-left:-10px}h1{margin-right:-4px}.lang{margin-left:-9px}}
-@media (max-width:700px){header{position:static}nav,h1{width:100%}.brand{width:100%}.view{margin-left:0}main,header{padding-inline:16px}}
+@media (max-width:700px){header{position:static}nav,h1{width:100%}.brand{width:100%}.view{margin-left:0}main,header,.hint{padding-inline:16px}}
 @media (prefers-reduced-motion:reduce){.card{transition:none}}
 </style>
 </head>
@@ -78,6 +79,7 @@ figcaption b{color:var(--fg);font-weight:500;margin-right:6px}
     <div class="view" role="group" aria-label="Which cards to show"><button data-view="all" aria-pressed="true">All<span id="count"></span></button><button data-view="favourites" aria-pressed="false">★ Favourites<span id="total"></span></button></div>
   </div>
 </header>
+<p class="hint">Click a card to star it. Double click to see it large; click or scroll to close.</p>
 <main id="list"></main>
 <dialog id="full" aria-label="Card, full screen"><div class="card"></div><button id="close" aria-label="Close">✕</button></dialog>
 <script src="countdown.js"></script>
@@ -115,14 +117,22 @@ const store = (key, value) => { try {
   const figure = c => {
     const ui = Countdown.UI[lang];
     return `<figure><button class="card" data-n="${c.n}" aria-pressed="${favourites.has(c.n)}" aria-label="Favourite card ${c.n}, ${c.name}" title="Click to star, double click to view">
-      <img loading="lazy" src="cards/${String(c.n).padStart(3, '0')}.svg" alt="">
       <span class="star">${favourites.has(c.n) ? '★' : '☆'}</span>
       <span class="count"><span class="big">${Countdown.word(lang, 1)}.</span><span class="phrase">${Countdown.fillLine(lang, c.phrases[lang], 1)}</span>
       <span class="circles"><span><b>1</b>${ui.days(1)}</span><span><b>24</b>${ui.hours(24)}</span><span><b>1</b>${ui.wish}</span></span></span>
     </button><figcaption><b>${c.n}</b>${c.name}</figcaption></figure>`;
   };
 
+  // every card on screen moves; pictures far off screen are removed to keep scrolling smooth
+  const live = n => Object.assign(new Image(), {src: `cards/${String(n).padStart(3, '0')}.svg`, alt: ''});
+  const seen = new IntersectionObserver(entries => entries.forEach(({target, isIntersecting}) => {
+    const img = target.querySelector('img');
+    if (!isIntersecting) img?.remove();
+    else if (!img) target.prepend(live(target.dataset.n));
+  }), {rootMargin: '200px'});
+
   function draw() {
+    seen.disconnect();
     const anchored = new Set();
     list.innerHTML = sections.map(([subject, title, numbers]) => {
       const group = numbers.map(n => byNumber[n]).filter(c => c && (!only || favourites.has(c.n)));
@@ -131,32 +141,42 @@ const store = (key, value) => { try {
       anchored.add(subject);
       return `<section ${id}><h2>${subject}${title ? ' · ' + title : ''}<small>${group.length}</small></h2><div class="grid">${group.map(figure).join('')}</div></section>`;
     }).join('') || '<p class="empty">No favourites yet. Click a card to star it.</p>';
+    list.querySelectorAll('.card').forEach(c => seen.observe(c));
     count.textContent = cards.length;
     jump.innerHTML = [...anchored].map(s => `<a href="#${encodeURI(s)}">${s}</a>`).join('');
     total.textContent = favourites.size;
     document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
   }
 
-  // a single click stars; wait a moment so that a double click can open the card instead
+  // a click stars at once and a double click takes that back. In Favourites the card would vanish
+  // from under the pointer, so there it waits to see if a second click is coming.
   let pending;
   list.onclick = e => {
     const card = e.target.closest('.card');
-    if (!card) return;
-    clearTimeout(pending);
-    if (e.detail === 0) star(card); // keyboard
-    else if (e.detail === 1) pending = setTimeout(star, 250, card);
+    if (!card || e.detail > 1) return clearTimeout(pending);
+    if (only && e.detail) pending = setTimeout(star, 250, card);
+    else star(card);
   };
   list.ondblclick = e => {
     const card = e.target.closest('.card');
     if (!card) return;
     clearTimeout(pending);
+    if (!only) star(card); // undo the first click
     full.firstElementChild.innerHTML = card.innerHTML;
-    full.firstElementChild.querySelector('img').loading = 'eager';
+    full.firstElementChild.querySelector('img')?.remove();
+    full.firstElementChild.prepend(live(card.dataset.n));
     full.showModal();
   };
-  full.onclick = () => full.close(); // Esc closes it too
-  // so does scrolling, by wheel, trackpad or finger
-  full.onwheel = full.ontouchmove = () => full.close();
+  // click, scroll or Esc: fade away, then close
+  let closing = false;
+  const shut = () => {
+    if (closing) return;
+    closing = true;
+    const fade = full.animate([{opacity: 1}, {opacity: 0}], {duration: 500, easing: 'ease-in-out', fill: 'forwards'});
+    fade.onfinish = () => { full.close(); fade.cancel(); full.firstElementChild.innerHTML = ''; closing = false; };
+  };
+  full.onclick = full.onwheel = full.ontouchmove = shut;
+  full.oncancel = e => { e.preventDefault(); shut(); };
   function star(card) {
     const n = +card.dataset.n, on = !favourites.has(n);
     on ? favourites.add(n) : favourites.delete(n);
