@@ -78,6 +78,8 @@ figcaption b{color:var(--fg);font-weight:500;margin-right:6px}
 .empty{margin-top:48px;color:var(--soft)}
 /* computer: arrow level with the first heading */
 @media (min-width:701px){#list>section:first-child h2{margin-top:24px}#toggle,#toggle[aria-expanded=false]{margin-top:36px}}
+/* computer, panel open: arrow level with the zoom slider, also while scrolling */
+@media (min-width:701px){#toggle[aria-expanded=true]{margin-top:48px;top:calc(var(--top,62px) + 48px)}}
 @media (max-width:700px){header{position:static}nav{margin-left:-10px}.brand,nav,h1{width:100%}header{position:relative}.tools{position:absolute;top:12px;right:7px}main,header{padding-inline:16px}
 .layout{display:flex;flex-direction:column;align-items:stretch}
 /* phone: a solid, centred button with words */
