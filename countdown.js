@@ -67,11 +67,15 @@
     }
   };
 
-  // schedule.json order: one card per time slot; slots a day doesn't list take the default
+  // schedule.json order: one card per time slot; a listed card stays for the following days until changed, else the default
   const SLOTS = ['forest', 'winter', 'autumn', 'night'];
   function cardFor(schedule, days, scene) {
-    const slot = SLOTS.indexOf(scene), list = schedule?.[days];
-    const card = list?.[slot] === undefined ? schedule?.default?.[slot] : Array.isArray(list) ? list[slot] : null;
+    const slot = SLOTS.indexOf(scene);
+    // days count down, so the latest switch is the lowest listed number not below today
+    const from = Object.keys(schedule ?? {}).map(Number)
+      .filter(d => d >= days && schedule[d]?.[slot] !== undefined).sort((a, b) => a - b)[0];
+    const list = from === undefined ? schedule?.default : schedule[from];
+    const card = Array.isArray(list) ? list[slot] : null;
     return Number.isInteger(card) && card > 0 ? card : null;
   }
 
