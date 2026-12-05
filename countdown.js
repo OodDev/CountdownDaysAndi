@@ -67,10 +67,10 @@
     }
   };
 
-  // days.json order: one card per time slot, repeating when a day lists fewer than four
+  // schedule.json order: one card per time slot, repeating when a day lists fewer than four
   const SLOTS = ['forest', 'winter', 'autumn', 'night'];
   function cardFor(schedule, days, scene) {
-    const list = schedule?.[days];
+    const list = schedule?.[days] ?? schedule?.default;
     const card = Array.isArray(list) ? list[SLOTS.indexOf(scene) % list.length] : null;
     return Number.isInteger(card) && card > 0 ? card : null;
   }

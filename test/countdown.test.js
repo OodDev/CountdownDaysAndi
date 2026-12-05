@@ -49,6 +49,12 @@ test('cardFor picks the card for the days left and time slot', () => {
   assert.deepStrictEqual(['forest', 'winter', 'autumn', 'night'].map(x => C.cardFor(s, 6, x)), [122, 123, 122, 123]);
 });
 
+test('cardFor uses the "default" entry for days without numbers', () => {
+  const s = {default: [133, 134, 135, 136], 22: [86]};
+  assert.strictEqual(C.cardFor(s, 21, 'autumn'), 135);
+  assert.strictEqual(C.cardFor(s, 22, 'autumn'), 86);
+});
+
 test('cardFor returns null for missing or bad entries', () => {
   for (const s of [null, {}, {5: []}, {5: 'x'}, {5: ['61']}, {5: [-1]}]) assert.strictEqual(C.cardFor(s, 5, 'forest'), null);
 });
