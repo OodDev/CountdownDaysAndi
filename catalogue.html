@@ -76,11 +76,11 @@ h2 small{font-size:14px;color:var(--soft);margin-left:8px}
 [aria-pressed=true] .star{color:var(--star);opacity:1}
 figcaption{margin-top:8px;font-size:14px;color:var(--soft)}
 figcaption b{color:var(--fg);font-weight:500;margin-right:6px}
-#full{width:100vw;height:100dvh;max-width:none;max-height:none;border:0;background:#000e;color:#fff;cursor:zoom-out}
-#full[open]{display:grid;place-items:center;align-content:center;gap:16px}
-#full .card{width:min(94vw,85vh * 9 / 16);translate:none;box-shadow:none;cursor:zoom-out}
+#full{--h:min(85vh,100dvh - 108px,94vw * 16 / 9);width:100vw;height:100dvh;max-width:none;max-height:none;border:0;background:#000e;color:#fff;cursor:zoom-out}
+#full[open]{display:grid;place-items:center}
+#full .card{width:calc(var(--h) * 9 / 16);translate:none;box-shadow:none;cursor:zoom-out}
 #full .star{display:none}
-#full p{padding:0 16px;font-size:16px;text-align:center}
+#full p{position:absolute;left:0;right:0;top:calc(50% + var(--h) / 2 + 16px);padding:0 16px;font-size:16px;text-align:center}
 #close{position:absolute;top:12px;right:16px;font-size:24px;line-height:1;padding:8px}
 /* small chevrons just outside the card, 44px to tap; on a narrow screen they sit on its edges */
 .step{position:absolute;top:50%;translate:0 -50%;width:44px;height:44px;display:grid;place-items:center;opacity:.55;cursor:pointer;transition:opacity 5s}
@@ -88,9 +88,9 @@ figcaption b{color:var(--fg);font-weight:500;margin-right:6px}
 #full.quiet .step{opacity:0}
 .step:hover,.step:focus-visible,#full.quiet .step:hover,#full.quiet .step:focus-visible{opacity:1}
 .step::before{content:'';width:10px;height:10px;border:solid #fff;border-width:1.5px 1.5px 0 0;rotate:45deg;filter:drop-shadow(0 0 3px #000)}
-.step[data-step='-1']{left:max(0px,50% - min(47vw,85vh * 9 / 32) - 48px)}
+.step[data-step='-1']{left:max(0px,50% - calc(var(--h) * 9 / 32) - 48px)}
 .step[data-step='-1']::before{rotate:225deg}
-.step[data-step='1']{right:max(0px,50% - min(47vw,85vh * 9 / 32) - 48px)}
+.step[data-step='1']{right:max(0px,50% - calc(var(--h) * 9 / 32) - 48px)}
 .empty{margin-top:48px;color:var(--soft)}
 /* computer: arrow and zoom slider sit level with the gap between the first heading and the hint */
 @media (min-width:701px){#list>section:first-child h2{margin-top:37px}#toggle,#toggle[aria-expanded=false]{margin-top:66px;top:calc(var(--top,62px) + 66px)}aside{padding-top:42px}}
