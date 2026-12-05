@@ -77,9 +77,10 @@ h2 small{font-size:14px;color:var(--soft);margin-left:8px}
 figcaption{margin-top:8px;font-size:14px;color:var(--soft)}
 figcaption b{color:var(--fg);font-weight:500;margin-right:6px}
 #full{width:100vw;height:100dvh;max-width:none;max-height:none;border:0;background:#000e;color:#fff;cursor:zoom-out}
-#full[open]{display:grid;place-items:center}
+#full[open]{display:grid;place-items:center;align-content:center;gap:12px}
 #full .card{width:min(94vw,85vh * 9 / 16);translate:none;box-shadow:none;cursor:zoom-out}
 #full .star{display:none}
+#full p{padding:0 16px;font-size:16px;text-align:center}
 #close{position:absolute;top:12px;right:16px;font-size:24px;line-height:1;padding:8px}
 /* small chevrons just outside the card, 44px to tap; on a narrow screen they sit on its edges */
 .step{position:absolute;top:50%;translate:0 -50%;width:44px;height:44px;display:grid;place-items:center;opacity:.55;cursor:pointer;transition:opacity 5s}
@@ -129,7 +130,7 @@ aside{position:static;width:auto;height:auto;padding:16px;gap:28px;border-right:
 <main id="list"></main>
 </div>
 </div>
-<dialog id="full" aria-label="Card, full screen"><div class="card"></div><button class="step" data-step="-1" aria-label="Previous card"></button><button class="step" data-step="1" aria-label="Next card"></button><button id="close" aria-label="Close">✕</button></dialog>
+<dialog id="full" aria-label="Card, full screen"><div class="card"></div><p></p><button class="step" data-step="-1" aria-label="Previous card"></button><button class="step" data-step="1" aria-label="Next card"></button><button id="close" aria-label="Close">✕</button></dialog>
 <script src="countdown.js"></script>
 <script src="cards/cards.js"></script>
 <script>
@@ -256,6 +257,7 @@ const store = (key, value) => { try {
     full.firstElementChild.innerHTML = card.innerHTML;
     clear(full.firstElementChild);
     full.firstElementChild.prepend(live(card.dataset.n));
+    full.querySelector('p').textContent = `${card.dataset.n} · ${byNumber[card.dataset.n].name}`;
   };
   list.ondblclick = e => {
     const card = e.target.closest('.card');
