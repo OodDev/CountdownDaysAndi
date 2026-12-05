@@ -81,6 +81,7 @@ figcaption b{color:var(--fg);font-weight:500;margin-right:6px}
 #full .card{width:calc(var(--h) * 9 / 16);translate:none;box-shadow:none;cursor:zoom-out}
 #full .star{display:none}
 #full p{position:absolute;left:0;right:0;top:calc(50% + var(--h) / 2);bottom:0;display:grid;place-content:center;padding:0 16px;font-size:16px;text-align:center}
+#full .lang{position:absolute;top:16px;left:7px}
 #close{position:absolute;top:12px;right:16px;font-size:24px;line-height:1;padding:8px}
 /* small chevrons just outside the card, 44px to tap; on a narrow screen they sit on its edges */
 .step{position:absolute;top:50%;translate:0 -50%;width:44px;height:44px;display:grid;place-items:center;opacity:.55;cursor:pointer;transition:opacity 5s}
@@ -130,7 +131,7 @@ aside{position:static;width:auto;height:auto;padding:16px;gap:28px;border-right:
 <main id="list"></main>
 </div>
 </div>
-<dialog id="full" aria-label="Card, full screen"><div class="card"></div><p></p><button class="step" data-step="-1" aria-label="Previous card"></button><button class="step" data-step="1" aria-label="Next card"></button><button id="close" aria-label="Close">✕</button></dialog>
+<dialog id="full" aria-label="Card, full screen"><div class="card"></div><p></p><button class="step" data-step="-1" aria-label="Previous card"></button><button class="step" data-step="1" aria-label="Next card"></button><div class="lang" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="hu">HU</button><button data-lang="it">IT</button></div><button id="close" aria-label="Close">✕</button></dialog>
 <script src="countdown.js"></script>
 <script src="cards/cards.js"></script>
 <script>
@@ -281,6 +282,7 @@ const store = (key, value) => { try {
   };
   full.onwheel = full.ontouchmove = shut;
   full.onclick = e => {
+    if (e.target.closest('.lang')) return speak(e.target.dataset.lang);
     const arrow = e.target.closest('.step');
     arrow ? turn(+arrow.dataset.step) : shut();
   };
@@ -315,11 +317,15 @@ const store = (key, value) => { try {
     draw();
     scrollTo(0, 0);
   };
-  document.querySelector('.lang').onclick = e => {
-    if (!e.target.dataset.lang) return;
-    store('lang', lang = e.target.dataset.lang);
+  const speak = to => {
+    if (!to) return;
+    store('lang', lang = to);
     draw();
+    if (!full.open) return;
+    shown = list.querySelector(`.card[data-n="${shown.dataset.n}"]`);
+    full.querySelector('.count').innerHTML = shown.querySelector('.count').innerHTML;
   };
+  document.querySelector('.lang').onclick = e => speak(e.target.dataset.lang);
   const paint = name => {
     document.documentElement.dataset.bg = name;
     document.querySelectorAll('[data-theme]').forEach(b => b.setAttribute('aria-pressed', b.dataset.theme === name));
