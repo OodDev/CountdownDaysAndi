@@ -21,6 +21,8 @@
 
 .gust{animation:gust linear infinite}@keyframes gust{from{translate:-40px 0}to{translate:420px -24px}}
 .wave{animation:wave ease-in-out infinite}@keyframes wave{50%{translate:0 -18px;rotate:200deg}}
+.slide{animation:slide ease-in-out infinite}@keyframes slide{0%,100%{translate:0 0}25%{translate:0 -14px}75%{translate:0 12px}}
+.gustl{animation:gustl linear infinite}@keyframes gustl{from{translate:420px 0}to{translate:-40px -24px}}
 .flapw{animation:flapw .9s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes flapw{50%{scale:1 .45}}
 .wing{animation:wing .45s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes wing{50%{scale:.3 1}}
 
