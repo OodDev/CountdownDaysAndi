@@ -89,7 +89,7 @@ figcaption b{color:var(--fg);font-weight:500;margin-right:6px}
 #full.quiet .step{opacity:0}
 .step:hover,.step:focus-visible,#full.quiet .step:hover,#full.quiet .step:focus-visible{opacity:1}
 .step::before{content:'';width:10px;height:10px;border:solid #fff;border-width:1.5px 1.5px 0 0;rotate:45deg;filter:drop-shadow(0 0 3px #000)}
-@keyframes breathe{0%,100%{scale:1;opacity:.7}50%{scale:1.5;opacity:1}}
+@keyframes breathe{0%,100%{scale:1}50%{scale:1.5}}
 .step::before{animation:breathe 3.2s ease-in-out infinite}
 .step[data-step='-1']{left:max(0px,50% - calc(var(--h) * 9 / 32) - 48px)}
 .step[data-step='-1']::before{rotate:225deg}
