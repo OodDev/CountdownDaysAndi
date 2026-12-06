@@ -76,7 +76,7 @@ h2 small{font-size:14px;color:var(--soft);margin-left:8px}
 [aria-pressed=true] .star{color:var(--star);opacity:1}
 figcaption{margin-top:8px;font-size:14px;color:var(--soft)}
 figcaption b{color:var(--fg);font-weight:500;margin-right:6px}
-#full{--h:min(85vh,100dvh - 108px,94vw * 16 / 9);width:100vw;height:100dvh;max-width:none;max-height:none;border:0;background:#000e;color:#fff;cursor:zoom-out}
+#full{--h:min(85vh,100dvh - 108px,94vw * 16 / 9);width:100vw;height:100dvh;max-width:none;max-height:none;border:0;background:#000e;color:#fff;cursor:zoom-out;touch-action:none}
 #full[open]{display:grid;place-items:center}
 #full .card{width:calc(var(--h) * 9 / 16);translate:none;box-shadow:none;cursor:zoom-out}
 #full .star{display:none}
@@ -127,7 +127,7 @@ aside{position:static;width:auto;height:auto;padding:16px;gap:28px;border-right:
 </aside>
 <button id="toggle" aria-controls="panel" aria-expanded="true"><i aria-hidden="true"></i><span>Hide controls</span></button>
 <div class="content">
-<p class="hint">Click a card to star it. Double click to see it large, click or scroll to close. More tools int he control panel.</p>
+<p class="hint">Click a card to star it. Double click to see it large, click or scroll up or down to close, scroll or swipe sideways for the next card. More tools int he control panel.</p>
 <main id="list"></main>
 </div>
 </div>
@@ -287,7 +287,22 @@ const store = (key, value) => { try {
     const fade = full.animate([{opacity: 1}, {opacity: 0}], {duration: 500, easing: 'ease-in-out', fill: 'forwards'});
     fade.onfinish = () => { full.close(); fade.cancel(); full.firstElementChild.innerHTML = ''; closing = false; };
   };
-  full.onwheel = full.ontouchmove = shut;
+  // sideways swipe or scroll: next / previous card; up or down: close
+  let spent = 0, from, done;
+  full.onwheel = e => {
+    if (Math.abs(e.deltaY) >= Math.abs(e.deltaX)) return shut();
+    const now = Date.now(); // a trackpad sends a stream of events for one swipe
+    if (now - spent > 400 && Math.abs(e.deltaX) > 8) turn(Math.sign(e.deltaX));
+    spent = now;
+  };
+  full.ontouchstart = e => { from = e.touches[0]; done = false; };
+  full.ontouchmove = e => {
+    if (done || !from) return;
+    const dx = e.touches[0].clientX - from.clientX, dy = e.touches[0].clientY - from.clientY;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 12) return;
+    done = true;
+    Math.abs(dx) > Math.abs(dy) ? turn(dx < 0 ? 1 : -1) : shut();
+  };
   full.onclick = e => {
     if (e.target.closest('.lang')) return speak(e.target.dataset.lang);
     const arrow = e.target.closest('.step');
