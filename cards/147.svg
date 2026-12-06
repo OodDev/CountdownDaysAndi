@@ -4,7 +4,7 @@
 .peck{animation:peck 5s ease-in-out infinite;transform-origin:90px 190px}@keyframes peck{0%,60%,82%,100%{rotate:0deg}66%{rotate:5deg}70%{rotate:-4deg}74%{rotate:3deg}78%{rotate:-4deg}}
 .chip{opacity:0;animation:chip 5s ease-out infinite}@keyframes chip{0%,69%{opacity:0;translate:0 0}70%{opacity:1}100%{opacity:0;translate:var(--dx) var(--dy);rotate:240deg}}
 .bob{animation:bob 4s ease-in-out infinite;transform-origin:90px 190px}@keyframes bob{50%{rotate:1.6deg}}
-.zz{opacity:0;animation:zz 4s ease-out infinite}@keyframes zz{0%{opacity:0;translate:0 0}25%{opacity:1}100%{opacity:0;translate:12px -30px}}
+.zz{opacity:0;animation:zz 4s ease-out infinite}@keyframes zz{0%{opacity:0;translate:0 10px}15%{opacity:1}70%{opacity:1}100%{opacity:0;translate:10px -24px}}
 .rise{opacity:0;animation:rise 5s ease-out infinite}@keyframes rise{0%{opacity:0;translate:0 0}20%{opacity:.9}100%{opacity:0;translate:6px -50px}}
 .shiver{animation:shiver .3s linear infinite}@keyframes shiver{25%{translate:-.8px 0}75%{translate:.8px 0}}
 .orbit{animation:orbit 2.6s linear infinite;transform-origin:120px 86px}@keyframes orbit{to{rotate:360deg}}
