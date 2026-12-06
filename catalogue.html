@@ -89,6 +89,8 @@ figcaption b{color:var(--fg);font-weight:500;margin-right:6px}
 #full.quiet .step{opacity:0}
 .step:hover,.step:focus-visible,#full.quiet .step:hover,#full.quiet .step:focus-visible{opacity:1}
 .step::before{content:'';width:10px;height:10px;border:solid #fff;border-width:1.5px 1.5px 0 0;rotate:45deg;filter:drop-shadow(0 0 3px #000)}
+@keyframes breathe{0%,100%{scale:1;opacity:.7}50%{scale:1.5;opacity:1}}
+.step::before{animation:breathe 3.2s ease-in-out infinite}
 .step[data-step='-1']{left:max(0px,50% - calc(var(--h) * 9 / 32) - 48px)}
 .step[data-step='-1']::before{rotate:225deg}
 .step[data-step='1']{right:max(0px,50% - calc(var(--h) * 9 / 32) - 48px)}
@@ -105,7 +107,7 @@ figcaption b{color:var(--fg);font-weight:500;margin-right:6px}
 aside{position:static;width:auto;height:auto;padding:16px;gap:28px;border-right:0;border-bottom:1px solid var(--line)}}
 /* phone: same air above and below the button */
 @media (max-width:700px){.step[data-step='-1']{left:max(20px,50% - calc(var(--h) * 9 / 32) - 28px)}.step[data-step='1']{right:max(20px,50% - calc(var(--h) * 9 / 32) - 28px)}#toggle,#toggle[aria-expanded=false]{margin-top:20px}#full .lang{top:12px;right:7px}main{padding-top:0}#list>section:first-child h2{margin-top:13px}.empty{margin-top:20px}}
-@media (prefers-reduced-motion:reduce){.card,#motion i::after,.step{transition:none}}
+@media (prefers-reduced-motion:reduce){.step::before{animation:none}.card,#motion i::after,.step{transition:none}}
 </style>
 </head>
 <body>
