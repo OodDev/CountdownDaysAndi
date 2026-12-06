@@ -34,4 +34,4 @@ Scripts are classic (not modules) and load in order: `countdown.js`, `scenes.js`
 - Respect `prefers-reduced-motion`.
 - Use relative paths (GitHub Pages serves from a subfolder).
 - `prototypes/` is a local, git-ignored design archive. Do not ship or edit it.
-- Do not commit or push unless asked.
+- Commit each major change. Push only when asked explicitly.
