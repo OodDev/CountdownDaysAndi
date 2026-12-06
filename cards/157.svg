@@ -1,6 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 640" preserveAspectRatio="xMidYMid slice"><style>
 .tw{animation:tw 3s ease-in-out infinite}@keyframes tw{50%{opacity:.2}}
-.fall{animation:fall linear infinite}@keyframes fall{from{translate:0 -30px;rotate:0deg}to{translate:24px 670px;rotate:200deg}}
+.fall{animation:fall linear infinite}@keyframes fall{from{translate:0 -30px;rotate:0deg}to{translate:var(--dx,24px) 670px;rotate:var(--rt,200deg)}}
+.swaying{animation:swaying ease-in-out infinite alternate}@keyframes swaying{from{translate:-16px 0}to{translate:16px 0}}
 .peck{animation:peck 5s ease-in-out infinite;transform-origin:90px 190px}@keyframes peck{0%,60%,82%,100%{rotate:0deg}66%{rotate:5deg}70%{rotate:-4deg}74%{rotate:3deg}78%{rotate:-4deg}}
 .chip{opacity:0;animation:chip 5s ease-out infinite}@keyframes chip{0%,69%{opacity:0;translate:0 0}70%{opacity:1}100%{opacity:0;translate:var(--dx) var(--dy);rotate:240deg}}
 .bob{animation:bob 4s ease-in-out infinite;transform-origin:90px 190px}@keyframes bob{50%{rotate:1.6deg}}
