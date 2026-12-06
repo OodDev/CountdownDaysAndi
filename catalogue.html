@@ -262,9 +262,16 @@ const store = (key, value) => { try {
   let shown, hide;
   const show = card => {
     shown = card;
-    full.firstElementChild.innerHTML = card.innerHTML;
-    clear(full.firstElementChild);
-    full.firstElementChild.prepend(live(card.dataset.n));
+    const box = full.firstElementChild, old = box.querySelector('img');
+    box.innerHTML = card.innerHTML;
+    clear(box);
+    // keep the old picture until the new one has loaded, so there is no black flash
+    const next = live(card.dataset.n);
+    if (!old) box.prepend(next);
+    else {
+      box.prepend(old);
+      next.decode().catch(() => {}).then(() => { if (shown === card) old.replaceWith(next); });
+    }
     full.querySelector('p').textContent = `${card.dataset.n} · ${byNumber[card.dataset.n].name}`;
   };
   list.ondblclick = e => {
