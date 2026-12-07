@@ -54,7 +54,7 @@
     document.documentElement.lang = lang;
     document.title = `${days} · ${ui.title}`;
     $('big').textContent = C.word(lang, days) + '.';
-    // letters with tails (g j p q y) hang below the line: give the phrase the room they take
+    // words without tails (g j p q y) sit closer to the phrase, so the visible gap is the same
     $('big').classList.toggle('tail', /[gjpqy]/i.test($('big').textContent));
     $('line').textContent = card?.phrases?.[lang] ? C.fillLine(lang, card.phrases[lang], days) : C.line(lang, name, days);
     $('days').textContent = days;
