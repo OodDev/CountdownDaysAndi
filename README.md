@@ -4,8 +4,8 @@ A phone-first countdown to **27 December 2026, 19:00** (the visitor's local time
 
 | Local time | Scene |
 |---|---|
-| 05:00–16:50 | Green forest |
-| 16:50–17:00 | Winter |
+| 05:00–13:00 | Green forest |
+| 13:00–17:00 | Winter |
 | 17:00–21:00 | Autumn |
 | 21:00–05:00 | Mountain at night |
 
@@ -45,13 +45,28 @@ Needs Node 18 or newer.
 node --test
 ```
 
+## Cards
+Each scene is a numbered card: one self-contained SVG in `cards/` (`cards/NNN.svg`) with its subject, name and phrases in `cards/cards.json`. Phrases exist in English, Magyar and Italiano; `{n}` is the day word and `[one|many]` follows the count. Card numbers are never reused.
+
+`schedule.json` says which card fills each slot (forest, winter, autumn, night) as the days left go down, for example `{"10": [61, 62, 63, 64]}`. The `default` entry is where every slot starts, and a listed card stays in its slot until a later entry changes it.
+
+`catalogue.html` lists every card. Open it by double-click; it reads `cards/cards.js`. After editing `cards.json`, regenerate that file:
+
+```bash
+{ printf 'window.CARDS = '; cat cards/cards.json | sed '$ s/$/;/'; } > cards/cards.js
+```
+
+A new card needs its SVG, a `cards.json` entry with all three languages, a regenerated `cards.js`, and its number in the matching group of `SECTIONS` in `catalogue.html`.
+
 ## Change things
 | What | Where |
 |---|---|
-| End date and time | the admin page below, or `config.json` |
+| End date and time | the admin page above, or `config.json` |
 | Scene hours | `sceneFor` in `countdown.js` |
-| Wording and translations | `LINES` and `UI` in `countdown.js` |
-| Artwork | `scenes.js` |
+| Interface wording and translations | `UI` in `countdown.js` |
+| Card artwork and phrases | `cards/` |
+| Which card shows when | `schedule.json` |
+| Original scenes | `scenes.js` |
 | Layout and type | `styles.css` |
 
 ## Publish with GitHub Pages

@@ -19,8 +19,8 @@
   }
 
   function sceneFor(date) {
-    const h = date.getHours(), winter = h === 16 && date.getMinutes() >= 50;
-    return winter ? 'winter' : h >= 5 && h < 17 ? 'forest' : h >= 17 && h < 21 ? 'autumn' : 'night';
+    const h = date.getHours();
+    return h >= 13 && h < 17 ? 'winter' : h >= 5 && h < 13 ? 'forest' : h >= 17 && h < 21 ? 'autumn' : 'night';
   }
 
   const EN = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' ');
