@@ -24,7 +24,7 @@ nav button:focus-visible{outline:2px solid #fff;outline-offset:-4px;border-radiu
 .count{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 2.2cqh);text-align:center;text-shadow:0 2px 12px #0007;translate:0 0.5cqh}
 h1{font-weight:400;font-size:min(25cqw,13cqh);line-height:1.05;white-space:nowrap;display:inline-block}
 #line{white-space:pre-line;margin-top:1.5cqh;font-size:max(14px,min(4.3cqw,2.6cqh));padding:0 5cqw}
-dl{display:grid;grid-template-columns:repeat(3,1fr);margin-top:2cqh;padding:0 8cqw}
+dl{display:grid;grid-template-columns:repeat(3,1fr);margin-top:3cqh;padding:0 8cqw}
 dd{width:max(40px,min(12cqw,6.6cqh));aspect-ratio:1;margin:0 auto 5px;border:1px solid #fff;border-radius:50%;display:grid;place-items:center;font-size:max(13px,min(3.75cqw,2.2cqh));font-variant-numeric:tabular-nums}
 dt{font-size:max(11px,min(2.9cqw,1.7cqh));letter-spacing:.06em}
 
