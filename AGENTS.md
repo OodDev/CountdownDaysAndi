@@ -27,6 +27,7 @@ Scripts are classic (not modules) and load in order: `countdown.js`, `scenes.js`
 - Change logic in `countdown.js` test-first.
 - Phrases are witty and funny, light on puns, some romantic or dreamy. In card phrases `{n}` is the day word and `[one|many]` follows the count.
 - Every user-visible string exists in `en`, `hu` and `it`. English is the default.
+- A card phrase that wraps onto two lines in a language gets a manual `\n` there, after a full stop or comma (or where it reads best), balanced, and never one that adds a line. The count may stand alone on the first line when the rest then fits on one. Check the wrap in the catalogue (the text scales with the card, so it wraps the same at any size).
 - Hungarian nouns stay singular after numbers, and "kettő" becomes "két" before a noun. English and Italian need singular and plural forms.
 - Time is the visitor's local time. Days are calendar days to the target date (the day before reads 1, the day itself 0); hours are total whole hours.
 - The art is cropped on tall or wide screens, so text stays in HTML and never inside the SVG.
