@@ -8,7 +8,7 @@
 .drip{animation:drip 1.9s ease-in infinite}@keyframes drip{from{translate:0 0;opacity:.95}80%{opacity:.7}to{translate:-4px 48px;opacity:0}}
 .edge{animation:edge 1.4s ease-in infinite}@keyframes edge{from{translate:0 0;opacity:.9}to{translate:-3px 40px;opacity:0}}
 .bead{scale:1.95;fill:#a9d8ff;transform-box:fill-box;transform-origin:50% 0;animation:bead 4.8s linear infinite}
-@keyframes bead{0%{opacity:0;scale:.3;translate:0 0}40%{opacity:1;scale:1.95}58%{opacity:1;scale:1.95;translate:0 0;animation-timing-function:cubic-bezier(.895,.03,.685,.22)}80%{opacity:1}94%{opacity:0;scale:1.95;translate:-8px 240px}100%{opacity:0;scale:.3;translate:0 0}}
+@keyframes bead{0%{opacity:0;scale:.3;translate:0 0}40%{opacity:1;scale:1.95}58%{opacity:1;scale:1.95;translate:0 0;animation-timing-function:cubic-bezier(.55,.085,.68,.53)}80%{opacity:1}94%{opacity:0;scale:1.95;translate:-8px 240px}100%{opacity:0;scale:.3;translate:0 0}}
 .bead .tr{animation:tr 4.8s linear infinite;animation-delay:inherit}@keyframes tr{0%,58%{opacity:1}59%,100%{opacity:0}}
 .bead .rd{opacity:0;scale:.55;transform-box:fill-box;transform-origin:center;animation:rd 4.8s linear infinite;animation-delay:inherit}@keyframes rd{0%,58%{opacity:0}59%,94%{opacity:1}100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}</style><defs>
