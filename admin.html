@@ -147,7 +147,7 @@
 
   $('sched').addEventListener('submit', event => {
     event.preventDefault();
-    const entries = new Map(), uses = new Map();
+    const entries = new Map();
     for (const row of $('rows').querySelectorAll('.row')) {
       const [day, ...slots] = [...row.querySelectorAll('input')].map(i => Number(i.value));
       if (!Number.isInteger(day) || day < 0) return show(false, 'Days left must be a whole number, 0 or more. Even the woodpecker cannot knock on day minus three.');
@@ -155,10 +155,7 @@
       const bad = slots.find(n => !known.has(n));
       if (bad !== undefined) return show(false, `Card ${bad || '(empty)'} is not in the catalogue. The bee looked everywhere.`);
       entries.set(day, slots);
-      slots.forEach(n => uses.set(n, (uses.get(n) ?? 0) + 1));
     }
-    const tired = [...uses].find(([, count]) => count > 2);
-    if (tired) return show(false, `Card ${tired[0]} appears ${tired[1]} times. Even the squirrel gets bored of the same acorn. Twice at most.`);
     const lines = [...entries].sort((x, y) => y[0] - x[0]).map(([day, slots]) => `  "${day}": [${slots.join(', ')}]`);
     const text = `{\n  "default": [${defaults.join(', ')}],\n\n${lines.join(',\n')}\n}\n`;
     commit('schedule.json', text, 'Update daily cards', $('saveCards'));
