@@ -142,7 +142,7 @@ dialog input[type=password]{display:block;width:100%;min-height:44px;margin-top:
 </aside>
 <button id="toggle" aria-controls="panel" aria-expanded="true"><i aria-hidden="true"></i><span>Hide controls</span></button>
 <div class="content">
-<section class="intro"><h2>Instructions</h2><p class="hint">Every day and the four cards it shows. Type another card number under a card to change it. Changes save themselves in this browser; nothing goes to GitHub until you press Push.</p></section>
+<section class="intro"><h2>Instructions</h2><p class="hint">Every day and the four cards it shows. Type another card number under a card to change it. The menu under the number decides how far: only this day, or this day and the following days (towards day 0) that show the same card. It applies to that one change and then goes back to "This day only". Changes save themselves in this browser; nothing goes to GitHub until you press Push.</p></section>
 <main id="list"><p>Loading…</p></main>
 </div>
 </div>
@@ -197,7 +197,6 @@ const load = path => fetch(path, {cache: 'no-store'}).then(r => { if (!r.ok) thr
   let base = Countdown.dayGrid(schedule, lastDay);   // what is live on the site
   let work = base;                                  // what you are editing
   let lang = store('lang') in Countdown.UI ? store('lang') : 'en';
-  let scope = store('scope') === 'run' ? 'run' : 'day';
 
   const say = (text, warn) => { statusText.textContent = text; statusText.classList.toggle('warn', !!warn); };
   const changed = () => Countdown.changes(base, work);
@@ -215,7 +214,7 @@ const load = path => fetch(path, {cache: 'no-store'}).then(r => { if (!r.ok) thr
       <div class="card" data-n="${n}" role="img" aria-label="Card ${n}, ${c.name}">${cardInner(day, c)}</div>
       <figcaption><b>${SLOT_NAMES[i]}</b><span class="sub"><span class="nm">${c.name}</span><em class="was">${n !== was ? 'was ' + was : ''}</em></span></figcaption>
       <input class="num" type="number" min="1" step="1" inputmode="numeric" value="${n}" aria-label="Card number, ${day} days left, ${SLOT_NAMES[i]}">
-      <select class="scope" title="This day only, or this day and the following days (towards day 0) that show the same card" aria-label="What to change, ${day} days left, ${SLOT_NAMES[i]}"><option value="day"${scope === 'day' ? ' selected' : ''}>This day only</option><option value="run"${scope === 'run' ? ' selected' : ''}>And following days</option></select>
+      <select class="scope" title="This day only, or this day and the following days (towards day 0) that show the same card" aria-label="What to change, ${day} days left, ${SLOT_NAMES[i]}"><option value="day" selected>This day only</option><option value="run">This day and following</option></select>
     </figure>`;
   };
   // update a figure in place, so the field you are in keeps its focus
@@ -281,11 +280,7 @@ const load = path => fetch(path, {cache: 'no-store'}).then(r => { if (!r.ok) thr
 
   list.onchange = e => {
     const input = e.target.closest('.num'), pick = e.target.closest('.scope');
-    if (pick) {
-      store('scope', scope = pick.value);
-      list.querySelectorAll('.scope').forEach(s => { s.value = scope; });
-      return;
-    }
+    if (pick) return;   // the choice belongs to this card only and is used by its next edit
     if (!input) return;
     const fig = input.closest('figure'), day = +fig.dataset.day, i = +fig.dataset.slot, n = Number(input.value);
     if (!Number.isInteger(n) || !byNumber[n]) {
@@ -294,7 +289,9 @@ const load = path => fetch(path, {cache: 'no-store'}).then(r => { if (!r.ok) thr
       input.value = work[day][i];
       return;
     }
-    const next = Countdown.setCard(work, day, SLOTS[i], n, fig.querySelector('.scope').value === 'run');
+    const pickEl = fig.querySelector('.scope'), run = pickEl.value === 'run';
+    pickEl.value = 'day';   // one-shot: the next edit of this card starts as "this day only" again
+    const next = Countdown.setCard(work, day, SLOTS[i], n, run);
     const touched = Countdown.changes(work, next);
     work = next;
     touched.forEach(t => refresh(t.day, SLOTS.indexOf(t.slot)));
