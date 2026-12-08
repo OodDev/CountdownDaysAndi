@@ -118,7 +118,7 @@
   const addRow = (day, cards) => {
     const row = document.createElement('div');
     row.className = 'row';
-    row.innerHTML = '<input readonly tabindex="-1">' + SLOTS.map(name => `<input type="number" min="1" step="1" inputmode="numeric" required aria-label="${name}">`).join('');
+    row.innerHTML = '<input readonly tabindex="-1">' + SLOTS.map(name => `<input type="number" min="1" step="1" inputmode="numeric" placeholder="same" aria-label="${name}">`).join('');
     const inputs = row.querySelectorAll('input');
     inputs[0].value = day;
     inputs[0].setAttribute('aria-label', 'Days left');
@@ -144,7 +144,10 @@
     let previous = defaults;
     const lines = [];
     for (const row of $('rows').querySelectorAll('.row')) {
-      const [day, ...slots] = [...row.querySelectorAll('input')].map(i => Number(i.value));
+      const [dayInput, ...cells] = [...row.querySelectorAll('input')];
+      const day = Number(dayInput.value);
+      // an empty cell means "same as the previous day"
+      const slots = cells.map((input, i) => input.value.trim() === '' ? previous[i] : Number(input.value));
       const bad = slots.find(n => !known.has(n));
       if (bad !== undefined) return show(false, `Card ${bad || '(empty)'} is not in the catalogue. The bee looked everywhere.`);
       if (slots.some((n, i) => n !== previous[i])) lines.push(`  "${day}": [${slots.join(', ')}]`);
