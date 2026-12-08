@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-html{color-scheme:dark}
+html{color-scheme:dark;--gold:#f9b233}
 body{background:#050d0a;color:#fff;font:400 16px/1.4 Jost,system-ui,sans-serif}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :focus-visible{outline:2px solid #fff;outline-offset:3px}
@@ -23,14 +23,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #wind .du{width:var(--s);height:var(--s);border-radius:50%;background:#ffe9a8;box-shadow:0 0 6px #ffd75e99}
 #pickForm{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;padding:24px;text-shadow:0 1px 8px #0008}
 #pickForm label{font-weight:300;font-size:28px;line-height:1.25;margin-bottom:24px}
-#day{font:400 110px/1.1 Jost,system-ui,sans-serif;width:3ch;height:1.1em;text-align:center;color:#f9b233;background:none;border:0;outline:0;caret-color:#f9b233;-moz-appearance:textfield}
+#day{font:400 110px/1.1 Jost,system-ui,sans-serif;width:3ch;height:1.1em;text-align:center;color:var(--gold);background:none;border:0;outline:0;caret-color:var(--gold);-moz-appearance:textfield}
 #day::-webkit-inner-spin-button,#day::-webkit-outer-spin-button{-webkit-appearance:none}
 #day::placeholder{color:inherit;opacity:.3;font-size:54px}
 #day:placeholder-shown{padding-bottom:.35em}   /* the small hint sits level with the middle of the big number */
-#day::selection{background:#f9b23333;color:#f9b233}
+#day::selection{background:color-mix(in srgb,var(--gold) 20%,transparent);color:var(--gold)}
 #day.no{animation:no .35s}
 @keyframes no{20%,60%{translate:-8px 0}40%,80%{translate:8px 0}}
-#go{min-height:44px;margin-top:28px;padding:0 22px;border:1px solid #ffffff55;border-radius:22px;backdrop-filter:blur(4px);font-weight:500}
+#go{min-height:44px;margin-top:28px;padding:0 22px;border:1px solid var(--gold);border-radius:22px;backdrop-filter:blur(4px);font-weight:500}
 #go:hover{background:#ffffff17}
 .lang{display:flex}
 .lang button{min-width:44px;min-height:44px;font-size:14px;font-weight:500;opacity:.65}
