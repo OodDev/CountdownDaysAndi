@@ -1,4 +1,4 @@
-# Card style guide
+# Master card style
 
 How the cards look and speak, so new ones feel like part of the same set. It is drawn from the cards used most (the four defaults 133–136, plus 86, 98, 116, 137, 189, 193, 194, 199) and from the squirrel and woodpecker series.
 

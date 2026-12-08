@@ -15,7 +15,7 @@ Static one-page countdown. Plain HTML, CSS and JavaScript: no framework, bundler
 - `config.json`: the end time (`YYYY-MM-DDTHH:MM`, local). `TARGET` in `countdown.js` is only the fallback.
 - `schedule.json`: days left to card numbers, in the order forest, winter, autumn, night (`{"10": [61, 62, 63, 64]}`). The `default` entry (133–136, the four original scenes) is where each slot starts. A listed card stays in its slot on the following days until another entry changes it; to go back, list the default number again. The 10-minute winter slot is a deliberate easter egg.
 - `cards/`: `cards.json` (number, subject, name, phrases) and one self-contained SVG per card. All are published. Card numbers are never reused.
-- `docs/card-style.md`: how cards look and speak (drawing style, the squirrel and woodpecker characters, phrase voice). Read it before drawing a new card or writing its phrase.
+- `docs/master-card-style.md`: how cards look and speak (drawing style, the squirrel and woodpecker characters, phrase voice). Read it before drawing a new card or writing its phrase.
 - Every new card goes into the catalogue too: `cards/NNN.svg` (next free number), an entry in `cards.json` with phrases in all three languages, a regenerated `cards.js`, and its number in the matching group of `SECTIONS` in `catalogue.html`.
 - `catalogue.html`: published reference page for all cards, opened by double-click. It reads `cards/cards.js` (copy of `cards.json`); after editing `cards.json`, regenerate it: `{ printf 'window.CARDS = '; cat cards/cards.json | sed '$ s/$/;/'; } > cards/cards.js`.
 - `admin.html`: saves `config.json` through the GitHub contents API. Never store or commit an access key.
