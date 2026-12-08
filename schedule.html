@@ -82,6 +82,10 @@ aside{position:static;width:auto;height:auto;padding:16px;gap:28px;border-right:
 @media (prefers-reduced-motion:reduce){.card,#motion i::after{transition:none}}
 /* schedule page */
 .intro{padding:0 24px}
+.more{min-height:44px;margin-top:12px;padding:0 18px;border:1px solid var(--line);border-radius:22px}
+.detail{max-width:75ch;margin-top:12px;color:var(--soft)}
+.detail ul{list-style:none;display:flex;flex-direction:column;gap:12px}
+.detail b{color:var(--fg);font-weight:500}
 .hint{margin:0;max-width:75ch}
 h2{margin:28px 0 12px}
 figure{min-width:0}
@@ -142,7 +146,20 @@ dialog input[type=password]{display:block;width:100%;min-height:44px;margin-top:
 </aside>
 <button id="toggle" aria-controls="panel" aria-expanded="true"><i aria-hidden="true"></i><span>Hide controls</span></button>
 <div class="content">
-<section class="intro"><h2>Instructions</h2><p class="hint">Every day and the four cards it shows. Type another card number under a card to change it. The menu under the number decides how far: only this day, or this day and the following days (towards day 0) that show the same card. It applies to that one change and then goes back to "This day only". Changes save themselves in this browser; nothing goes to GitHub until you press Push.</p></section>
+<section class="intro"><h2>Instructions</h2>
+<p class="hint">Every day and the four cards it shows. Type another card number under a card to change it. Nothing goes to GitHub until you press Push.</p>
+<button id="more" class="more" aria-expanded="false" aria-controls="detail">Show more detailed explanation</button>
+<div id="detail" class="detail" hidden>
+<ul>
+<li><b>Change a card.</b> Type its number under the card and press Enter or leave the field. The numbers are in the catalogue. A number that does not exist is refused.</li>
+<li><b>How far.</b> The menu under the number says "This day only" or "This day and following". Following means the next days, towards day 0, that show the same card; it stops at the first day that already shows a different one. The choice counts for that one change, then goes back to "This day only".</li>
+<li><b>What changed.</b> A changed card gets an orange outline and a note "was 86" with the number it had on the site.</li>
+<li><b>Your work is kept.</b> Changes save themselves in this browser, so closing the tab loses nothing. Discard throws them away.</li>
+<li><b>Versions.</b> Save names the current state. Versions opens or deletes a saved one. Every push also keeps the file it replaced as "Before push".</li>
+<li><b>Download.</b> Gives you the schedule.json file with your changes.</li>
+<li><b>Push.</b> Lists every change, asks for your GitHub key (typed each time, never stored) and writes schedule.json to the site. If the file on GitHub changed since you opened this page, nothing is pushed, so you never overwrite someone else's change.</li>
+</ul>
+</div></section>
 <main id="list"><p>Loading…</p></main>
 </div>
 </div>
@@ -169,6 +186,14 @@ dialog input[type=password]{display:block;width:100%;min-height:44px;margin-top:
     <div class="row"><button type="button" id="pushCancel">Cancel</button><button id="pushGo" class="primary">Yes, push</button></div>
   </form>
 </dialog>
+<script>
+more.onclick = () => {
+  const open = detail.hidden;
+  detail.hidden = !open;
+  more.setAttribute('aria-expanded', open);
+  more.textContent = open ? 'Hide detailed explanation' : 'Show more detailed explanation';
+};
+</script>
 <script src="countdown.js?v=3"></script>
 <script src="cards/cards.js"></script>
 <script>
