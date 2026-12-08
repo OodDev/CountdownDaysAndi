@@ -81,8 +81,8 @@
 
   // schedule editor: the four cards of every day, day 0 first
   const dayGrid = (schedule, lastDay) => Array.from({length: lastDay + 1}, (_, day) => SLOTS.map(slot => cardFor(schedule, day, slot)));
-  // preview page: the last day to ask for is 99, or the highest day in the schedule if that is more
-  const lastDayOf = schedule => Math.max(99, ...Object.keys(schedule || {}).filter(k => k !== 'default').map(Number));
+  // preview page: the last day to ask for is 365, or the highest day in the schedule if that is more
+  const lastDayOf = schedule => Math.max(365, ...Object.keys(schedule || {}).filter(k => k !== 'default').map(Number));
   // the number typed there: a whole number from 0 to the last day, or null
   const parseDay = (text, lastDay) => {
     const t = typeof text === 'string' ? text.trim() : '';

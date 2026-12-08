@@ -22,14 +22,18 @@ test('parseDay refuses everything else', () => {
   for (const bad of ['', ' ', '-1', '100', '1.5', '1e1', '+3', 'abc', '3 4', null, undefined, NaN])
     assert.strictEqual(C.parseDay(bad, 99), null, String(bad));
 });
+test('parseDay takes any day up to 365', () => {
+  for (const day of [100, 199, 200, 300, 364, 365]) assert.strictEqual(C.parseDay(String(day), 365), day);
+  assert.strictEqual(C.parseDay('366', 365), null);
+});
 test('parseDay follows the last day it is given', () => {
   assert.strictEqual(C.parseDay('120', 150), 120);
   assert.strictEqual(C.parseDay('120', 99), null);
 });
-test('lastDayOf is 99, or the highest day in the schedule if that is more', () => {
-  assert.strictEqual(C.lastDayOf({default: [1, 2, 3, 4], 10: [5, 6, 7, 8]}), 99);
-  assert.strictEqual(C.lastDayOf({default: [1, 2, 3, 4], 130: [5, 6, 7, 8], 12: [1, 2, 3, 4]}), 130);
-  assert.strictEqual(C.lastDayOf({default: [1, 2, 3, 4]}), 99);
+test('lastDayOf is 365, or the highest day in the schedule if that is more', () => {
+  assert.strictEqual(C.lastDayOf({default: [1, 2, 3, 4], 10: [5, 6, 7, 8]}), 365);
+  assert.strictEqual(C.lastDayOf({default: [1, 2, 3, 4], 400: [5, 6, 7, 8], 12: [1, 2, 3, 4]}), 400);
+  assert.strictEqual(C.lastDayOf({default: [1, 2, 3, 4]}), 365);
 });
 test('turnSlot goes round the four times of the day, both ways', () => {
   assert.strictEqual(C.turnSlot(0, 1), 1);

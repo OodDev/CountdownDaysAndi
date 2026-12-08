@@ -26,6 +26,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #day{font:400 110px/1.1 Jost,system-ui,sans-serif;width:3ch;text-align:center;color:#ffd75e;background:none;border:0;outline:0;caret-color:#ffd75e;-moz-appearance:textfield}
 #day::-webkit-inner-spin-button,#day::-webkit-outer-spin-button{-webkit-appearance:none}
 #day::placeholder{color:inherit;opacity:.3}
+#day::selection{background:#ffd75e33;color:#ffd75e}
 #day.no{animation:no .35s}
 @keyframes no{20%,60%{translate:-8px 0}40%,80%{translate:8px 0}}
 #go{min-height:44px;margin-top:28px;padding:0 22px;border:1px solid #ffffff55;border-radius:22px;backdrop-filter:blur(4px);font-weight:500}
@@ -75,7 +76,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   <p id="fullText"></p>
   <div class="times" role="group" aria-label="Time of day"></div>
 </dialog>
-<script src="countdown.js?v=4"></script>
+<script src="countdown.js?v=5"></script>
 <script src="cards/cards.js"></script>
 <script>
 (() => {
