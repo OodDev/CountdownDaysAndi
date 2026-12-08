@@ -22,7 +22,13 @@
 </head>
 <body>
 <h1>Countdown end</h1>
-<form id="form">
+<form id="gate">
+  <label for="pass">Passphrase</label>
+  <input id="pass" type="password" autocomplete="off" required>
+  <button>Unlock</button>
+  <p id="gateError" role="alert" hidden>Wrong passphrase.</p>
+</form>
+<form id="form" hidden>
   <label for="target">Date and time</label>
   <input id="target" type="datetime-local" required>
   <label for="key">GitHub access key</label>
@@ -39,6 +45,16 @@
 <script>
   const URL_ = 'https://api.github.com/repos/OodDev/CountdownDaysAndi/contents/config.json';
   const $ = id => document.getElementById(id);
+  // convenience gate only: it keeps casual visitors out, the GitHub key is the real protection
+  const PASS_HASH = '24331cfabd23392716927a082ccbcc08d041681105cf5d4878db309669e7fc6a';
+  const sha256 = async text => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)))].map(b => b.toString(16).padStart(2, '0')).join('');
+  const unlock = () => { $('gate').hidden = true; $('form').hidden = false; };
+  if (sessionStorage.getItem('adminUnlocked') === PASS_HASH) unlock();
+  $('gate').addEventListener('submit', async event => {
+    event.preventDefault();
+    if (await sha256($('pass').value.trim()) === PASS_HASH) { sessionStorage.setItem('adminUnlocked', PASS_HASH); unlock(); }
+    else { $('gateError').hidden = false; $('pass').select(); }
+  });
   // full-screen verdict: green tick or red cross
   const show = (ok, text) => {
     $('result').className = ok ? 'ok' : 'fail';
