@@ -9,7 +9,7 @@ Static one-page countdown. Plain HTML, CSS and JavaScript: no framework, bundler
 
 ## Layout
 - `countdown.js`: pure logic (target, remaining time, scene by hour, number words, translations). No DOM; loaded by both the browser and the tests.
-- `scenes.js`: SVG art, viewBox `0 0 360 640`, exposed as `window.SCENES`. Art only, no text.
+- `fallback-scenes.js`: SVG art, viewBox `0 0 360 640`, exposed as `window.SCENES`. Art only, no text.
 - `app.js`: DOM, language switch, one-second tick, scene cross-fade.
 - `index.html`, `styles.css`: markup and layout.
 - `config.json`: the end time (`YYYY-MM-DDTHH:MM`, local). `TARGET` in `countdown.js` is only the fallback.
@@ -22,7 +22,7 @@ Static one-page countdown. Plain HTML, CSS and JavaScript: no framework, bundler
 - `test/`: `node:test` tests for `countdown.js`.
 - `docs/superpowers/specs/`: the approved design.
 
-Scripts are classic (not modules) and load in order: `countdown.js`, `scenes.js`, `app.js`.
+Scripts are classic (not modules) and load in order: `countdown.js`, `fallback-scenes.js`, `app.js`.
 
 ## Rules
 - Change logic in `countdown.js` test-first.

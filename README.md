@@ -66,7 +66,7 @@ A new card needs its SVG, a `cards.json` entry with all three languages, a regen
 | Interface wording and translations | `UI` in `countdown.js` |
 | Card artwork and phrases | `cards/` |
 | Which card shows when | `schedule.json` |
-| Original scenes | `scenes.js` |
+| Original scenes | `fallback-scenes.js` |
 | Layout and type | `styles.css` |
 
 ## Publish with GitHub Pages
