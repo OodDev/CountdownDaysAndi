@@ -105,7 +105,7 @@ figure.changed .card{box-shadow:0 0 0 3px #f8b400,0 0 28px 10px #f8b400c4}
 #list>section .dayhead h2{margin:0}
 .preview{min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:22px}
 /* full-screen preview of one day */
-#full{--h:min(100dvh - 140px,94vw * 16 / 9);width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#000;color:#fff}
+#full{--h:min(100dvh - 140px,94vw * 16 / 9);width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#000;color:#fff;touch-action:none}
 #full[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
 #full .card{width:calc(var(--h) * 9 / 16);box-shadow:none;flex:none}
 .times{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:min(100%,560px);padding:0 12px}
@@ -167,6 +167,7 @@ dialog input[type=password]{display:block;width:100%;min-height:44px;margin-top:
 <li><b>Change a card.</b> Type its number under the card and press Enter or leave the field. The numbers are in the catalogue. A number that does not exist is refused.</li>
 <li><b>How far.</b> The menu under the number says "This day only" or "This day and following". Following means the next days, towards day 0, that show the same card; it stops at the first day that already shows a different one. The choice counts for that one change, then goes back to "This day only".</li>
 <li><b>What changed.</b> A changed card gets an orange outline and a note "was 86" with the number it had on the site.</li>
+<li><b>Preview.</b> The Preview button next to a day, or a double click on a card, shows that day full screen. The four buttons below switch between Forest, Winter, Autumn and Night; scrolling or swiping sideways does the same. Scroll or swipe up or down, press Esc, or click the empty space to close.</li>
 <li><b>Your work is kept.</b> Changes save themselves in this browser, so closing the tab loses nothing. Discard throws them away.</li>
 <li><b>Versions.</b> Save names the current state. Versions opens or deletes a saved one. Every push also keeps the file it replaced as "Before push".</li>
 <li><b>Download.</b> Gives you the schedule.json file with your changes.</li>
@@ -412,17 +413,44 @@ const load = path => fetch(path, {cache: 'no-store'}).then(r => { if (!r.ok) thr
     const fig = e.target.closest('.card')?.closest('figure');
     if (fig) openView(+fig.dataset.day, +fig.dataset.slot);
   });
+  // click, scroll up or down, or Esc: fade away, then close (at once if animations are reduced)
+  let closing = false;
+  const shut = () => {
+    if (closing) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return full.close();
+    closing = true;
+    const fade = full.animate([{opacity: 1}, {opacity: 0}], {duration: 500, easing: 'ease-in-out', fill: 'forwards'});
+    fade.onfinish = () => { full.close(); fade.cancel(); closing = false; };
+  };
+  const turn = step => { if (!closing) showView(viewDay, (viewSlot + step + 4) % 4); };
   full.onclick = e => {
     const time = e.target.closest('.times button');
     if (time) showView(viewDay, +time.dataset.slot);
-    else if (!e.target.closest('.card')) full.close();   // the close button or the empty space around
+    else if (!e.target.closest('.card')) shut();   // the close button or the empty space around
   };
+  full.oncancel = e => { e.preventDefault(); shut(); };
   full.onkeydown = e => {
     const step = {ArrowLeft: -1, ArrowRight: 1}[e.key];
     if (!step || e.altKey || e.ctrlKey || e.metaKey) return;
     e.preventDefault();
-    showView(viewDay, (viewSlot + step + 4) % 4);
+    turn(step);
   };
+  // scroll or swipe sideways: next or previous time of day; up or down: close, as in the catalogue
+  let spent = 0, from, done;
+  full.onwheel = e => {
+    if (Math.abs(e.deltaY) >= Math.abs(e.deltaX)) return shut();
+    const now = Date.now(); // a trackpad sends a stream of events for one swipe
+    if (now - spent > 400 && Math.abs(e.deltaX) > 8) turn(Math.sign(e.deltaX));
+    spent = now;
+  };
+  full.addEventListener('touchstart', e => { from = e.touches[0]; done = false; }, {passive: true});
+  full.addEventListener('touchmove', e => {
+    if (done || !from) return;
+    const dx = e.touches[0].clientX - from.clientX, dy = e.touches[0].clientY - from.clientY;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 12) return;
+    done = true;
+    Math.abs(dx) > Math.abs(dy) ? turn(dx < 0 ? 1 : -1) : shut();
+  }, {passive: true});
   full.addEventListener('close', () => { fullCard.innerHTML = ''; });
 
   // ---- versions ----
