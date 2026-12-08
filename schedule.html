@@ -92,10 +92,12 @@ figcaption .nm{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;
 figcaption .was{flex:none}
 figcaption .was{font-style:normal;color:var(--mark)}
 figure.changed .card{box-shadow:0 0 0 3px var(--mark),0 0 6px 3px #0003}
-.num,.scope{display:block;width:100%;min-height:44px;margin-top:6px;padding:8px 10px;font:inherit;font-size:16px;color:var(--fg);background:transparent;border:1px solid var(--line);border-radius:10px}
+.num{display:block;width:100%;min-height:44px;margin-top:6px;padding:8px 10px;font:inherit;font-size:16px;color:var(--fg);background:transparent;border:1px solid var(--line);border-radius:10px}
 .num.bad{border-color:#e5484d}
-.scope{font-size:14px;color:var(--soft)}
-.scope option{color:#151718}
+.apply{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.apply button{min-height:44px;padding:0 6px;font-size:14px;border:1px solid var(--line);border-radius:10px;white-space:nowrap}
+.apply button:disabled{opacity:.4;cursor:default}
+.apply button:not(:disabled){background:var(--fg);color:var(--bg);border-color:var(--fg)}
 h2 .today{font-size:14px;color:var(--bg);background:var(--fg);border-radius:99px;padding:2px 10px;margin-left:10px;vertical-align:middle}
 main{padding-bottom:120px}
 #bar{position:fixed;left:0;right:0;bottom:0;z-index:3;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 24px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
@@ -142,7 +144,7 @@ dialog input[type=password]{display:block;width:100%;min-height:44px;margin-top:
 </aside>
 <button id="toggle" aria-controls="panel" aria-expanded="true"><i aria-hidden="true"></i><span>Hide controls</span></button>
 <div class="content">
-<section class="intro"><h2>Instructions</h2><p class="hint">Every day and the four cards it shows. Type another card number under a card to change it. The menu under the number decides how far: only this day, or this day and the following days (towards day 0) that show the same card. It applies to that one change and then goes back to "This day only". Changes save themselves in this browser; nothing goes to GitHub until you press Push.</p></section>
+<section class="intro"><h2>Instructions</h2><p class="hint">Every day and the four cards it shows. Type another card number under a card, then press "This day" (Enter does the same) or "+ following", which also changes the next days (towards day 0) that show the same card. Changes save themselves in this browser; nothing goes to GitHub until you press Push.</p></section>
 <main id="list"><p>Loading…</p></main>
 </div>
 </div>
@@ -214,7 +216,7 @@ const load = path => fetch(path, {cache: 'no-store'}).then(r => { if (!r.ok) thr
       <div class="card" data-n="${n}" role="img" aria-label="Card ${n}, ${c.name}">${cardInner(day, c)}</div>
       <figcaption><b>${SLOT_NAMES[i]}</b><span class="sub"><span class="nm">${c.name}</span><em class="was">${n !== was ? 'was ' + was : ''}</em></span></figcaption>
       <input class="num" type="number" min="1" step="1" inputmode="numeric" value="${n}" aria-label="Card number, ${day} days left, ${SLOT_NAMES[i]}">
-      <select class="scope" title="This day only, or this day and the following days (towards day 0) that show the same card" aria-label="What to change, ${day} days left, ${SLOT_NAMES[i]}"><option value="day" selected>This day only</option><option value="run">This day and following</option></select>
+      <div class="apply"><button type="button" class="one" disabled title="Change only this day" aria-label="Change only this day, ${day} days left, ${SLOT_NAMES[i]}">This day</button><button type="button" class="run" disabled title="Change this day and the following days (towards day 0) that show the same card" aria-label="Change this day and the following days with the same card, ${day} days left, ${SLOT_NAMES[i]}">+ following</button></div>
     </figure>`;
   };
   // update a figure in place, so the field you are in keeps its focus
@@ -231,6 +233,7 @@ const load = path => fetch(path, {cache: 'no-store'}).then(r => { if (!r.ok) thr
     const input = fig.querySelector('.num');
     if (document.activeElement !== input || +input.value !== n) input.value = n;
     input.classList.remove('bad');
+    fig.querySelectorAll('.apply button').forEach(b => { b.disabled = true; });
     seen.unobserve(card); card.querySelector('img,canvas')?.remove(); seen.observe(card);
   };
 
@@ -278,25 +281,37 @@ const load = path => fetch(path, {cache: 'no-store'}).then(r => { if (!r.ok) thr
   // the working copy saves itself after every change
   const keep = () => { store('draft', changed().length ? Countdown.gridToSchedule(work, defaults) : null); bar(); };
 
-  list.onchange = e => {
-    const input = e.target.closest('.num'), pick = e.target.closest('.scope');
-    if (pick) return;   // the choice belongs to this card only and is used by its next edit
+  // typing only prepares a change; one of the two buttons makes it (Enter = this day only)
+  const valid = input => { const n = Number(input.value); return input.value.trim() !== '' && Number.isInteger(n) && byNumber[n] ? n : null; };
+  list.oninput = e => {
+    const input = e.target.closest('.num');
     if (!input) return;
-    const fig = input.closest('figure'), day = +fig.dataset.day, i = +fig.dataset.slot, n = Number(input.value);
-    if (!Number.isInteger(n) || !byNumber[n]) {
+    const fig = input.closest('figure'), n = valid(input);
+    input.classList.toggle('bad', n === null && input.value.trim() !== '');
+    if (input.classList.contains('bad')) say(`Card ${input.value} is not in the catalogue. The bee looked everywhere.`, true);
+    else bar();
+    fig.querySelectorAll('.apply button').forEach(b => { b.disabled = n === null || n === work[+fig.dataset.day][+fig.dataset.slot]; });
+  };
+  list.onkeydown = e => {
+    if (e.key === 'Enter' && e.target.closest('.num')) e.target.closest('figure').querySelector('.one').click();
+  };
+  list.addEventListener('click', e => {
+    const button = e.target.closest('.apply button');
+    if (!button) return;
+    const fig = button.closest('figure'), input = fig.querySelector('.num'), day = +fig.dataset.day, i = +fig.dataset.slot, n = valid(input);
+    if (n === null) {
       input.classList.add('bad');
       say(`Card ${input.value || '(empty)'} is not in the catalogue. The bee looked everywhere.`, true);
       input.value = work[day][i];
+      fig.querySelectorAll('.apply button').forEach(b => { b.disabled = true; });
       return;
     }
-    const pickEl = fig.querySelector('.scope'), run = pickEl.value === 'run';
-    pickEl.value = 'day';   // one-shot: the next edit of this card starts as "this day only" again
-    const next = Countdown.setCard(work, day, SLOTS[i], n, run);
+    const next = Countdown.setCard(work, day, SLOTS[i], n, button.classList.contains('run'));
     const touched = Countdown.changes(work, next);
     work = next;
     touched.forEach(t => refresh(t.day, SLOTS.indexOf(t.slot)));
     keep();
-  };
+  });
 
   // ---- panel, as in the catalogue ----
   const showPanel = open => {
