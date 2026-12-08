@@ -81,6 +81,15 @@
 
   // schedule editor: the four cards of every day, day 0 first
   const dayGrid = (schedule, lastDay) => Array.from({length: lastDay + 1}, (_, day) => SLOTS.map(slot => cardFor(schedule, day, slot)));
+  // preview page: the last day to ask for is 99, or the highest day in the schedule if that is more
+  const lastDayOf = schedule => Math.max(99, ...Object.keys(schedule || {}).filter(k => k !== 'default').map(Number));
+  // the number typed there: a whole number from 0 to the last day, or null
+  const parseDay = (text, lastDay) => {
+    const t = typeof text === 'string' ? text.trim() : '';
+    return /^\d+$/.test(t) && +t <= lastDay ? +t : null;
+  };
+  // next or previous time of day, round the four
+  const turnSlot = (slot, step) => (slot + step + SLOTS.length) % SLOTS.length;
   // a run goes towards day 0 while the days show the same card as the first one did
   function setCard(grid, day, slot, card, run) {
     const i = SLOTS.indexOf(slot), was = grid[day][i], next = grid.map(row => [...row]);
@@ -123,7 +132,7 @@
     it: {title: 'Conto alla rovescia', days: n => n === 1 ? 'GIORNO' : 'GIORNI', hours: n => n === 1 ? 'ORA' : 'ORE', wish: 'IO VOGLIO'}
   };
 
-  const api = {TARGET, parseTarget, remaining, sceneFor, cardFor, dayGrid, setCard, gridToSchedule, scheduleText, changes, fillLine, word, line, UI};
+  const api = {TARGET, parseTarget, remaining, sceneFor, cardFor, dayGrid, lastDayOf, parseDay, turnSlot, setCard, gridToSchedule, scheduleText, changes, fillLine, word, line, UI};
   if (typeof module !== 'undefined') module.exports = api;
   else root.Countdown = api;
 })(this);

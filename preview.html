@@ -75,7 +75,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   <p id="fullText"></p>
   <div class="times" role="group" aria-label="Time of day"></div>
 </dialog>
-<script src="countdown.js?v=3"></script>
+<script src="countdown.js?v=4"></script>
 <script src="cards/cards.js"></script>
 <script>
 (() => {
@@ -95,7 +95,7 @@ const load = path => fetch(path, {cache: 'no-store'}).then(r => { if (!r.ok) thr
   .catch(() => fetch('https://raw.githubusercontent.com/OodDev/CountdownDaysAndi/main/' + path, {cache: 'no-store'}).then(r => r.json()));
 let grid, byNumber, lastDay = 99;
 const ready = load('schedule.json').then(schedule => {
-  lastDay = Math.max(99, ...Object.keys(schedule).filter(k => k !== 'default').map(Number));
+  lastDay = Countdown.lastDayOf(schedule);
   grid = Countdown.dayGrid(schedule, lastDay);
   byNumber = Object.fromEntries(window.CARDS.map(c => [c.n, c]));
 });
@@ -113,18 +113,17 @@ const words = () => {
 const setLang = to => { keep('lang', lang = to); words(); if (full.open) showView(viewDay, viewSlot); };
 document.querySelector('#pick > .lang').onclick = e => { const b = e.target.closest('[data-lang]'); if (b) setLang(b.dataset.lang); };
 words();
-const valid = text => /^\d+$/.test(text) && +text <= lastDay;
 pickForm.onsubmit = async e => {
   e.preventDefault();
   await ready.catch(() => {});
-  const text = day.value.trim();
-  if (!valid(text)) {
+  const n = Countdown.parseDay(day.value, lastDay);
+  if (n === null) {
     note.textContent = TEXT[lang].bad(lastDay);
     day.classList.remove('no'); void day.offsetWidth; day.classList.add('no');
     return;
   }
   note.textContent = '';
-  openView(+text, 0);   // always starts on the forest
+  openView(n, 0);   // always starts on the forest
 };
 
 // ---- the full-screen day ----
@@ -178,7 +177,7 @@ const shut = () => {
   fade.onfinish = end;
   setTimeout(end, 700);
 };
-const turn = step => { if (!closing) showView(viewDay, (viewSlot + step + 4) % 4); };
+const turn = step => { if (!closing) showView(viewDay, Countdown.turnSlot(viewSlot, step)); };
 full.onclick = e => {
   const time = e.target.closest('.times button'), to = e.target.closest('.lang button')?.dataset.lang;
   if (to) setLang(to);
@@ -218,7 +217,7 @@ document.fonts?.ready.then(fitWord);
 addEventListener('resize', fitWord);
 // a refresh (or a shared link) with ?day=19 opens that day at once
 const asked = new URLSearchParams(location.search).get('day');
-if (asked !== null) ready.then(() => { if (valid(asked)) { day.value = asked; openView(+asked, 0); } else history.replaceState(null, '', location.pathname); }).catch(() => {});
+if (asked !== null) ready.then(() => { const n = Countdown.parseDay(asked, lastDay); if (n !== null) { day.value = n; openView(n, 0); } else history.replaceState(null, '', location.pathname); }).catch(() => {});
 else day.focus();
 
 // ---- leaves and dust drifting on the wind; small whirls pop up here and there ----
