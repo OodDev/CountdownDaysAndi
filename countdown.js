@@ -79,6 +79,30 @@
     return Number.isInteger(card) && card > 0 ? card : null;
   }
 
+  // schedule editor: the four cards of every day, day 0 first
+  const dayGrid = (schedule, lastDay) => Array.from({length: lastDay + 1}, (_, day) => SLOTS.map(slot => cardFor(schedule, day, slot)));
+  // a run goes towards day 0 while the days show the same card as the first one did
+  function setCard(grid, day, slot, card, run) {
+    const i = SLOTS.indexOf(slot), was = grid[day][i], next = grid.map(row => [...row]);
+    for (let d = day; d >= 0 && (d === day || (run && grid[d][i] === was)); d--) next[d][i] = card;
+    return next;
+  }
+  // only the days where a card changes are written; a listed card stays until the next entry
+  function gridToSchedule(grid, defaults) {
+    const schedule = {default: [...defaults]};
+    let previous = defaults;
+    for (let day = grid.length - 1; day >= 0; day--) {
+      if (grid[day].some((n, i) => n !== previous[i])) schedule[day] = [...grid[day]];
+      previous = grid[day];
+    }
+    return schedule;
+  }
+  const scheduleText = schedule => {
+    const days = Object.keys(schedule).filter(k => k !== 'default').sort((a, b) => b - a).map(k => `  "${k}": [${schedule[k].join(', ')}]`);
+    return `{\n  "default": [${schedule.default.join(', ')}]${days.length ? ',\n\n' + days.join(',\n') : ''}\n}\n`;
+  };
+  const changes = (before, after) => after.flatMap((row, day) => row.flatMap((to, i) => to === before[day][i] ? [] : [{day, slot: SLOTS[i], from: before[day][i], to}]));
+
   // card phrases: "{n}" is the number word, "[one|many]" follows the count
   function fillLine(lang, text, n) {
     let w = word(lang, n);
@@ -99,7 +123,7 @@
     it: {title: 'Conto alla rovescia', days: n => n === 1 ? 'GIORNO' : 'GIORNI', hours: n => n === 1 ? 'ORA' : 'ORE', wish: 'IO VOGLIO'}
   };
 
-  const api = {TARGET, parseTarget, remaining, sceneFor, cardFor, fillLine, word, line, UI};
+  const api = {TARGET, parseTarget, remaining, sceneFor, cardFor, dayGrid, setCard, gridToSchedule, scheduleText, changes, fillLine, word, line, UI};
   if (typeof module !== 'undefined') module.exports = api;
   else root.Countdown = api;
 })(this);
