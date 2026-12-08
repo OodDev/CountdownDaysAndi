@@ -105,10 +105,9 @@ figure.changed .card{box-shadow:0 0 0 3px #f8b400,0 0 28px 10px #f8b400c4}
 #list>section .dayhead h2{margin:0}
 .preview{min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:22px}
 /* full-screen preview of one day */
-#full{--h:min(100dvh - 190px,94vw * 16 / 9);width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#000;color:#fff}
+#full{--h:min(100dvh - 140px,94vw * 16 / 9);width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#000;color:#fff}
 #full[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
 #full .card{width:calc(var(--h) * 9 / 16);box-shadow:none;flex:none}
-#full p{font-size:16px;text-align:center;padding:0 16px}
 .times{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:min(100%,560px);padding:0 12px}
 .times button{min-height:44px;padding:2px 4px;border:1px solid #ffffff55;border-radius:22px;color:#fff;font-size:14px;line-height:1.15}
 .times button small{display:block;font-size:12px;opacity:.7}
@@ -187,7 +186,6 @@ dialog input[type=password]{display:block;width:100%;min-height:44px;margin-top:
 </div>
 <dialog id="full" aria-label="Preview of a day">
   <div class="card" id="fullCard"></div>
-  <p id="fullText"></p>
   <div class="times" role="group" aria-label="Time of day"></div>
   <button id="fullClose" aria-label="Close preview">×</button>
 </dialog>
@@ -401,7 +399,7 @@ const load = path => fetch(path, {cache: 'no-store'}).then(r => { if (!r.ok) thr
       fullCard.prepend(old);
       next.decode().catch(() => {}).then(() => { if (viewDay === day && viewSlot === slot) old.replaceWith(next); });
     }
-    fullText.textContent = `${day} ${day === 1 ? 'day' : 'days'} left · ${SLOT_NAMES[slot]} · card ${n}, ${c.name}`;
+    full.setAttribute('aria-label', `${day} ${day === 1 ? 'day' : 'days'} left, ${SLOT_NAMES[slot]}: card ${n}, ${c.name}`);
     full.querySelectorAll('.times button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.slot === slot));
   };
   list.addEventListener('click', e => {
