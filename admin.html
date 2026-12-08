@@ -153,7 +153,7 @@
       if (!Number.isInteger(day) || day < 0) return show(false, 'Days left must be a whole number, 0 or more. Even the woodpecker cannot knock on day minus three.');
       if (entries.has(day)) return show(false, `Day ${day} is listed twice. The woodpecker can only knock on one door per day.`);
       const bad = slots.find(n => !known.has(n));
-      if (bad !== undefined) return show(false, `Card ${bad || '(empty)'} is not in the catalogue. The squirrel looked everywhere.`);
+      if (bad !== undefined) return show(false, `Card ${bad || '(empty)'} is not in the catalogue. The bee looked everywhere.`);
       entries.set(day, slots);
       slots.forEach(n => uses.set(n, (uses.get(n) ?? 0) + 1));
     }
