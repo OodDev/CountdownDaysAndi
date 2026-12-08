@@ -324,10 +324,21 @@ const load = path => fetch(path, {cache: 'no-store'}).then(r => { if (!r.ok) thr
   const fit = () => {
     if (innerWidth <= 700) return 150;
     const room = innerWidth - (panel.hidden ? 0 : panel.offsetWidth) - 48 - 3 * 16;
-    return Math.min(520, Math.max(150, Math.floor(room / 4 / 10) * 10));
+    return Math.max(150, Math.floor(room / 4 / 10) * 10);
   };
+  // until you move the slider yourself, the zoom follows the window and the panel
+  let auto = !store('zoom');
+  const refit = () => {
+    if (!auto) return;
+    zoom.max = Math.max(520, fit());
+    zoom.value = fit();
+    resize();
+  };
+  zoom.max = Math.max(520, fit());
   zoom.value = store('zoom') || fit();
-  zoom.oninput = () => { resize(); store('zoom', zoom.value); };
+  zoom.oninput = () => { auto = false; resize(); store('zoom', zoom.value); };
+  addEventListener('resize', refit);
+  toggle.addEventListener('click', refit);
   resize();
 
   // ---- versions ----
