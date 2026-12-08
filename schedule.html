@@ -320,7 +320,13 @@ const load = path => fetch(path, {cache: 'no-store'}).then(r => { if (!r.ok) thr
   document.querySelector('.swatches').onclick = e => { const name = e.target.dataset.theme; if (name) { store('bg', name); paint(name); } };
   paint(store('bg') || 'white');
   const resize = () => document.documentElement.style.setProperty('--w', zoom.value + 'px');
-  zoom.value = store('zoom') || 150;
+  // first visit on a computer: the four cards of a day fill the row; a phone keeps 2 x 2
+  const fit = () => {
+    if (innerWidth <= 700) return 150;
+    const room = innerWidth - (panel.hidden ? 0 : panel.offsetWidth) - 48 - 3 * 16;
+    return Math.min(520, Math.max(150, Math.floor(room / 4 / 10) * 10));
+  };
+  zoom.value = store('zoom') || fit();
   zoom.oninput = () => { resize(); store('zoom', zoom.value); };
   resize();
 
