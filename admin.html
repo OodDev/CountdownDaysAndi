@@ -15,7 +15,7 @@
   .row.head{margin-top:12px;font-size:12px}
   .row input{padding:10px 4px;text-align:center}
   .row input[readonly]{background:transparent;border-color:transparent;font-weight:700}
-  .default{margin-top:12px}
+  .default,.visual{margin-top:12px}
   #result{box-sizing:border-box;position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:24px;color:#fff;text-align:center}
   #result[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
   #result.ok{background:#0a7d2c}
@@ -43,6 +43,7 @@
     <button>Save</button>
   </form>
   <h2>Daily cards</h2>
+  <p class="visual">Prefer to look at the cards? The squirrel laid every single day out for you in <a href="schedule.html">the visual version of this tool →</a></p>
   <form id="sched">
     <p class="default" id="defaultRow"></p>
     <div class="row head" aria-hidden="true"><span>Days left</span><span>Forest</span><span>Winter</span><span>Autumn</span><span>Night</span></div>
