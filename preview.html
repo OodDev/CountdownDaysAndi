@@ -25,7 +25,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #pickForm label{font-weight:300;font-size:28px;line-height:1.25;margin-bottom:24px}
 #day{font:400 110px/1.1 Jost,system-ui,sans-serif;width:3ch;text-align:center;color:#ffd75e;background:none;border:0;outline:0;caret-color:#ffd75e;-moz-appearance:textfield}
 #day::-webkit-inner-spin-button,#day::-webkit-outer-spin-button{-webkit-appearance:none}
-#day::placeholder{color:inherit;opacity:.3}
+#day::placeholder{color:inherit;opacity:.3;font-size:54px}
 #day::selection{background:#ffd75e33;color:#ffd75e}
 #day.no{animation:no .35s}
 @keyframes no{20%,60%{translate:-8px 0}40%,80%{translate:8px 0}}
@@ -66,7 +66,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   <div class="lang" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="hu">HU</button><button data-lang="it">IT</button></div>
   <form id="pickForm" autocomplete="off">
     <label for="day" id="ask"></label>
-    <input id="day" type="number" inputmode="numeric" min="0" step="1" placeholder="0">
+    <input id="day" type="number" inputmode="numeric" min="0" step="1" placeholder="0-365">
     <button id="go" type="submit"></button>
     <p id="note" class="sr" role="status"></p>
   </form>
@@ -94,9 +94,10 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // reads a site file; opened by double-click (file://) the browser blocks that, so fall back to the published copy
 const load = path => fetch(path, {cache: 'no-store'}).then(r => { if (!r.ok) throw r.status; return r.json(); })
   .catch(() => fetch('https://raw.githubusercontent.com/OodDev/CountdownDaysAndi/main/' + path, {cache: 'no-store'}).then(r => r.json()));
-let grid, byNumber, lastDay = 99;
+let grid, byNumber, lastDay = 365;
 const ready = load('schedule.json').then(schedule => {
   lastDay = Countdown.lastDayOf(schedule);
+  day.placeholder = '0-' + lastDay;   // the range, in step with the limit
   grid = Countdown.dayGrid(schedule, lastDay);
   byNumber = Object.fromEntries(window.CARDS.map(c => [c.n, c]));
 });
