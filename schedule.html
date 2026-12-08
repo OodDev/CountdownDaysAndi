@@ -105,14 +105,16 @@ figure.changed .card{box-shadow:0 0 0 3px #f8b400,0 0 28px 10px #f8b400c4}
 #list>section .dayhead h2{margin:0}
 .preview{min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:22px}
 /* full-screen preview of one day */
-#full{--h:min(100dvh - 140px,94vw * 16 / 9);width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#000;color:#fff;touch-action:none}
+#full{--h:min(100dvh - 190px,94vw * 16 / 9);width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#000;color:#fff;touch-action:none}
 #full[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
 #full .card{width:calc(var(--h) * 9 / 16);box-shadow:none;flex:none}
 .times{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:min(100%,560px);padding:0 12px}
 .times button{min-height:44px;padding:2px 4px;border:1px solid #ffffff55;border-radius:22px;color:#fff;font-size:14px;line-height:1.15}
 .times button small{display:block;font-size:12px;opacity:.7}
 .times button[aria-pressed=true]{background:#fff;color:#000;border-color:#fff}
-#fullClose{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;font-size:28px;line-height:1;color:#fff}
+#full p{font-size:16px;text-align:center;padding:0 16px}
+/* where the language buttons are in the header */
+#full .lang{position:absolute;top:15px;right:24px}
 h2 .today{font-size:14px;color:var(--bg);background:var(--fg);border-radius:99px;padding:2px 10px;margin-left:10px;vertical-align:middle}
 main{padding-bottom:120px}
 #bar{position:fixed;left:0;right:0;bottom:0;z-index:3;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 24px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
@@ -132,7 +134,8 @@ dialog .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;justify-content:
 dialog label{display:block;margin-top:16px;color:var(--soft);font-size:14px}
 dialog input[type=password]{display:block;width:100%;min-height:44px;margin-top:6px;padding:8px 10px;font:inherit;font-size:16px;color:var(--fg);background:transparent;border:1px solid var(--line);border-radius:10px}
 #pushMsg{margin-top:12px}
-@media (max-width:700px){.intro{padding-inline:16px}
+@media (max-width:700px){#full .lang{top:12px;right:7px}
+  .intro{padding-inline:16px}
   /* phone: status on one thin line, all five buttons in one row */
   #bar{padding:8px 12px calc(8px + env(safe-area-inset-bottom));gap:6px}
   #bar #statusText{flex:0 0 100%;font-size:14px;line-height:1.2}
@@ -187,8 +190,9 @@ dialog input[type=password]{display:block;width:100%;min-height:44px;margin-top:
 </div>
 <dialog id="full" aria-label="Preview of a day">
   <div class="card" id="fullCard"></div>
+  <p id="fullText"></p>
   <div class="times" role="group" aria-label="Time of day"></div>
-  <button id="fullClose" aria-label="Close preview">×</button>
+  <div class="lang" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="hu">HU</button><button data-lang="it">IT</button></div>
 </dialog>
 <dialog id="versionsDlg" aria-labelledby="versionsTitle">
   <h2 id="versionsTitle">Saved versions</h2>
@@ -400,7 +404,7 @@ const load = path => fetch(path, {cache: 'no-store'}).then(r => { if (!r.ok) thr
       fullCard.prepend(old);
       next.decode().catch(() => {}).then(() => { if (viewDay === day && viewSlot === slot) old.replaceWith(next); });
     }
-    full.setAttribute('aria-label', `${day} ${day === 1 ? 'day' : 'days'} left, ${SLOT_NAMES[slot]}: card ${n}, ${c.name}`);
+    fullText.textContent = `${day} ${day === 1 ? 'day' : 'days'} left · ${SLOT_NAMES[slot]} · card ${n}, ${c.name}`;
     full.querySelectorAll('.times button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.slot === slot));
   };
   const openView = (day, slot) => { showView(day, slot); full.showModal(); };
@@ -420,13 +424,17 @@ const load = path => fetch(path, {cache: 'no-store'}).then(r => { if (!r.ok) thr
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return full.close();
     closing = true;
     const fade = full.animate([{opacity: 1}, {opacity: 0}], {duration: 500, easing: 'ease-in-out', fill: 'forwards'});
-    fade.onfinish = () => { full.close(); fade.cancel(); closing = false; };
+    // a timer too, so a page whose animations are paused (a hidden tab) never stays stuck, invisible, over everything
+    const end = () => { if (!closing) return; closing = false; fade.cancel(); full.close(); };
+    fade.onfinish = end;
+    setTimeout(end, 700);
   };
   const turn = step => { if (!closing) showView(viewDay, (viewSlot + step + 4) % 4); };
   full.onclick = e => {
-    const time = e.target.closest('.times button');
-    if (time) showView(viewDay, +time.dataset.slot);
-    else if (!e.target.closest('.card')) shut();   // the close button or the empty space around
+    const time = e.target.closest('.times button'), to = e.target.closest('.lang button')?.dataset.lang;
+    if (to) { store('lang', lang = to); draw(); showView(viewDay, viewSlot); }
+    else if (time) showView(viewDay, +time.dataset.slot);
+    else if (!e.target.closest('.card')) shut();   // the empty space around the card
   };
   full.oncancel = e => { e.preventDefault(); shut(); };
   full.onkeydown = e => {
