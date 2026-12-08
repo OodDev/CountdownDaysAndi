@@ -79,6 +79,10 @@
     $('result').showModal();
   };
 
+  // reads a site file; opened by double-click (file://) the browser blocks that, so fall back to the published copy
+  const load = path => fetch(path, {cache: 'no-store'}).then(r => { if (!r.ok) throw r.status; return r.json(); })
+    .catch(() => fetch('https://raw.githubusercontent.com/OodDev/CountdownDaysAndi/main/' + path, {cache: 'no-store'}).then(r => r.json()));
+
   // writes one file through the GitHub contents API; the key must be typed in
   const commit = async (path, text, message, button) => {
     const label = button.textContent;
@@ -102,7 +106,7 @@
     button.textContent = label;
   };
 
-  fetch('config.json', {cache: 'no-store'}).then(r => r.json()).then(c => { $('target').value ||= c.target; }).catch(() => {});
+  load('config.json').then(c => { $('target').value ||= c.target; }).catch(() => {});
 
   $('form').addEventListener('submit', event => {
     event.preventDefault();
@@ -126,9 +130,9 @@
     $('rows').append(row);
   };
   Promise.all([
-    fetch('schedule.json', {cache: 'no-store'}).then(r => r.json()),
-    fetch('cards/cards.json', {cache: 'no-store'}).then(r => r.json()),
-    fetch('config.json', {cache: 'no-store'}).then(r => r.json())
+    load('schedule.json'),
+    load('cards/cards.json'),
+    load('config.json')
   ]).then(([schedule, cards, config]) => {
     known = new Set(cards.map(c => c.n));
     defaults = schedule.default;
