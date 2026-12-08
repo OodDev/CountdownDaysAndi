@@ -81,7 +81,8 @@ aside{position:static;width:auto;height:auto;padding:16px;gap:28px;border-right:
 @media (max-width:700px){#toggle,#toggle[aria-expanded=false]{margin-top:20px}main{padding-top:0}#list>section:first-child h2{margin-top:13px}}
 @media (prefers-reduced-motion:reduce){.card,#motion i::after{transition:none}}
 /* schedule page */
-.hint{margin:0 0 8px;padding:12px 24px 0;max-width:calc(75ch + 48px)}
+.intro{padding:0 24px}
+.hint{margin:0;max-width:75ch}
 h2{margin:28px 0 12px}
 figure{min-width:0}
 figcaption{margin-top:8px;font-size:14px;line-height:1.35;color:var(--soft);min-height:calc(2 * 1.35em)}
@@ -113,7 +114,7 @@ dialog .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;justify-content:
 dialog label{display:block;margin-top:16px;color:var(--soft);font-size:14px}
 dialog input[type=password]{display:block;width:100%;min-height:44px;margin-top:6px;padding:8px 10px;font:inherit;font-size:16px;color:var(--fg);background:transparent;border:1px solid var(--line);border-radius:10px}
 #pushMsg{margin-top:12px}
-@media (max-width:700px){.hint{padding-inline:16px}
+@media (max-width:700px){.intro{padding-inline:16px}
   /* phone: status on one thin line, all five buttons in one row */
   #bar{padding:8px 12px calc(8px + env(safe-area-inset-bottom));gap:6px}
   #bar #statusText{flex:0 0 100%;font-size:14px;line-height:1.2}
@@ -140,7 +141,7 @@ dialog input[type=password]{display:block;width:100%;min-height:44px;margin-top:
 </aside>
 <button id="toggle" aria-controls="panel" aria-expanded="true"><i aria-hidden="true"></i><span>Hide controls</span></button>
 <div class="content">
-<p class="hint">Every day and the four cards it shows. Type another card number under a card to change it. Changes save themselves in this browser; nothing goes to GitHub until you press Push.</p>
+<section class="intro"><h2>Instructions</h2><p class="hint">Every day and the four cards it shows. Type another card number under a card to change it. Changes save themselves in this browser; nothing goes to GitHub until you press Push.</p></section>
 <main id="list"><p>Loading…</p></main>
 </div>
 </div>
