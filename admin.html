@@ -10,6 +10,13 @@
   label{display:block;margin:20px 0 6px}
   input,button{font:inherit;width:100%;box-sizing:border-box;padding:10px}
   button{margin-top:20px;cursor:pointer}
+  h2{font-size:20px;margin:40px 0 0}
+  .row{display:grid;grid-template-columns:repeat(5,1fr) 44px;gap:6px;align-items:end;margin-top:12px}
+  .row label{margin:0;font-size:12px}
+  .row input{padding:10px 4px;text-align:center}
+  .row .del{margin:0;width:44px;height:44px;padding:0}
+  .default{margin-top:12px}
+  #add{margin-top:12px}
   #result{box-sizing:border-box;position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:24px;color:#fff;text-align:center}
   #result[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
   #result.ok{background:#0a7d2c}
@@ -28,13 +35,22 @@
   <button>Unlock</button>
   <p id="gateError" role="alert" hidden>The squirrel does not know you.</p>
 </form>
-<form id="form" hidden>
-  <label for="target">Date and time</label>
-  <input id="target" type="datetime-local" required>
+<div id="panel" hidden>
   <label for="key">GitHub access key</label>
-  <input id="key" type="password" autocomplete="current-password" required>
-  <button>Save</button>
-</form>
+  <input id="key" type="password" autocomplete="current-password">
+  <form id="form">
+    <label for="target">Date and time</label>
+    <input id="target" type="datetime-local" required>
+    <button>Save</button>
+  </form>
+  <h2>Daily cards</h2>
+  <form id="sched">
+    <p class="default" id="defaultRow"></p>
+    <div id="rows"></div>
+    <button type="button" id="add">Add a day</button>
+    <button id="saveCards">Save cards</button>
+  </form>
+</div>
 <dialog id="result" aria-labelledby="headline" aria-describedby="status">
   <div id="mark" aria-hidden="true"></div>
   <div id="headline"></div>
@@ -43,12 +59,12 @@
 </dialog>
 <script src="countdown.js?v=2"></script>
 <script>
-  const URL_ = 'https://api.github.com/repos/OodDev/CountdownDaysAndi/contents/config.json';
+  const API = 'https://api.github.com/repos/OodDev/CountdownDaysAndi/contents/';
   const $ = id => document.getElementById(id);
   // convenience gate only: it keeps casual visitors out, the GitHub key is the real protection
   const PASS_HASH = 'a8352ebf1615df7113ab312a58b0a82ea2bf539f76f1e0dec6c1bd904d94087d';
   const sha256 = async text => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)))].map(b => b.toString(16).padStart(2, '0')).join('');
-  const unlock = () => { $('gate').hidden = true; $('form').hidden = false; };
+  const unlock = () => { $('gate').hidden = true; $('panel').hidden = false; };
   if (sessionStorage.getItem('adminUnlocked') === PASS_HASH) unlock();
   $('gate').addEventListener('submit', async event => {
     event.preventDefault();
@@ -64,23 +80,19 @@
     $('result').showModal();
   };
 
-  fetch('config.json', {cache: 'no-store'}).then(r => r.json()).then(c => { $('target').value ||= c.target; }).catch(() => {});
-
-  $('form').addEventListener('submit', async event => {
-    event.preventDefault();
-    const target = $('target').value.slice(0, 16);
-    if (!window.Countdown?.parseTarget) return show(false, 'The page is out of date. Reload it and try again.');
-    if (!window.Countdown.parseTarget(target)) return show(false, 'Please choose a valid date and time.');
-    const button = event.target.querySelector('button');
+  // writes one file through the GitHub contents API; the key must be typed in
+  const commit = async (path, text, message, button) => {
+    const label = button.textContent;
     button.disabled = true;
     button.textContent = 'Saving…';
     const headers = {Authorization: `Bearer ${$('key').value.trim()}`, Accept: 'application/vnd.github+json'};
     try {
-      const current = await fetch(URL_, {headers, cache: 'no-store'});
+      if (!$('key').value.trim()) throw 401;
+      const current = await fetch(API + path, {headers, cache: 'no-store'});
       if (!current.ok) throw current.status;
       const {sha} = await current.json();
-      const saved = await fetch(URL_, {method: 'PUT', headers, body: JSON.stringify({
-        message: `Set countdown end to ${target}`, sha, content: btoa(JSON.stringify({target}, null, 2) + '\n')
+      const saved = await fetch(API + path, {method: 'PUT', headers, body: JSON.stringify({
+        message, sha, content: btoa(unescape(encodeURIComponent(text)))
       })});
       if (!saved.ok) throw saved.status;
       show(true, 'The site updates in about a minute.');
@@ -88,7 +100,65 @@
       show(false, [401, 403, 404].includes(status) ? 'Check the access key and its permission.' : 'Could not reach GitHub. Try again.');
     }
     button.disabled = false;
-    button.textContent = 'Save';
+    button.textContent = label;
+  };
+
+  fetch('config.json', {cache: 'no-store'}).then(r => r.json()).then(c => { $('target').value ||= c.target; }).catch(() => {});
+
+  $('form').addEventListener('submit', event => {
+    event.preventDefault();
+    const target = $('target').value.slice(0, 16);
+    if (!window.Countdown?.parseTarget) return show(false, 'The page is out of date. Reload it and try again.');
+    if (!window.Countdown.parseTarget(target)) return show(false, 'Please choose a valid date and time.');
+    commit('config.json', JSON.stringify({target}, null, 2) + '\n', `Set countdown end to ${target}`, event.target.querySelector('button'));
+  });
+
+  // daily cards: schedule.json, one row per day, four slots
+  const SLOTS = ['Forest', 'Winter', 'Autumn', 'Night'];
+  let defaults = [], known = new Set();
+  const addRow = (day = '', cards = []) => {
+    const row = document.createElement('div');
+    row.className = 'row';
+    row.innerHTML = '<div><label>Days left</label><input type="number" min="0" step="1" inputmode="numeric" required></div>' +
+      SLOTS.map(name => `<div><label>${name}</label><input type="number" min="1" step="1" inputmode="numeric" required></div>`).join('') +
+      '<button type="button" class="del" aria-label="Remove this day">✕</button>';
+    const inputs = row.querySelectorAll('input');
+    inputs[0].value = day;
+    cards.forEach((n, i) => { inputs[i + 1].value = n; });
+    row.querySelector('.del').onclick = () => row.remove();
+    $('rows').append(row);
+    return row;
+  };
+  Promise.all([
+    fetch('schedule.json', {cache: 'no-store'}).then(r => r.json()),
+    fetch('cards/cards.json', {cache: 'no-store'}).then(r => r.json())
+  ]).then(([schedule, cards]) => {
+    known = new Set(cards.map(c => c.n));
+    defaults = schedule.default;
+    $('defaultRow').textContent = `Default cards: ${defaults.join(', ')} (${SLOTS.join(', ')})`;
+    Object.keys(schedule).filter(k => k !== 'default').sort((a, b) => b - a).forEach(k => addRow(k, schedule[k]));
+  }).catch(() => { $('defaultRow').textContent = 'Could not load the card schedule.'; });
+
+  $('add').onclick = () => {
+    const last = [...$('rows').querySelectorAll('.row')].pop();
+    const prev = last ? [...last.querySelectorAll('input')].slice(1).map(i => i.value) : defaults;
+    addRow('', prev).querySelector('input').focus();
+  };
+
+  $('sched').addEventListener('submit', event => {
+    event.preventDefault();
+    const entries = new Map();
+    for (const row of $('rows').querySelectorAll('.row')) {
+      const [day, ...slots] = [...row.querySelectorAll('input')].map(i => Number(i.value));
+      if (!Number.isInteger(day) || day < 0) return show(false, 'Days left must be a whole number, 0 or more.');
+      if (entries.has(day)) return show(false, `Day ${day} is listed twice.`);
+      const bad = slots.find(n => !known.has(n));
+      if (bad !== undefined) return show(false, `Card ${bad || '(empty)'} does not exist.`);
+      entries.set(day, slots);
+    }
+    const lines = [...entries].sort((x, y) => y[0] - x[0]).map(([day, slots]) => `  "${day}": [${slots.join(', ')}]`);
+    const text = `{\n  "default": [${defaults.join(', ')}],\n\n${lines.join(',\n')}\n}\n`;
+    commit('schedule.json', text, 'Update daily cards', $('saveCards'));
   });
 </script>
 </body>
