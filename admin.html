@@ -11,12 +11,11 @@
   input,button{font:inherit;width:100%;box-sizing:border-box;padding:10px}
   button{margin-top:20px;cursor:pointer}
   h2{font-size:20px;margin:40px 0 0}
-  .row{display:grid;grid-template-columns:repeat(5,1fr) 44px;gap:6px;align-items:end;margin-top:12px}
-  .row label{margin:0;font-size:12px}
+  .row{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:6px}
+  .row.head{margin-top:12px;font-size:12px}
   .row input{padding:10px 4px;text-align:center}
-  .row .del{margin:0;width:44px;height:44px;padding:0}
+  .row input[readonly]{background:transparent;border-color:transparent;font-weight:700}
   .default{margin-top:12px}
-  #add{margin-top:12px}
   #result{box-sizing:border-box;position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:24px;color:#fff;text-align:center}
   #result[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
   #result.ok{background:#0a7d2c}
@@ -46,8 +45,8 @@
   <h2>Daily cards</h2>
   <form id="sched">
     <p class="default" id="defaultRow"></p>
+    <div class="row head" aria-hidden="true"><span>Days left</span><span>Forest</span><span>Winter</span><span>Autumn</span><span>Night</span></div>
     <div id="rows"></div>
-    <button type="button" id="add">Add a day</button>
     <button id="saveCards">Save cards</button>
   </form>
 </div>
@@ -113,51 +112,45 @@
     commit('config.json', JSON.stringify({target}, null, 2) + '\n', `Set countdown end to ${target}`, event.target.querySelector('button'));
   });
 
-  // daily cards: schedule.json, one row per day, four slots
-  const SLOTS = ['Forest', 'Winter', 'Autumn', 'Night'];
-  let defaults = [], known = new Set();
-  const addRow = (day = '', cards = []) => {
+  // daily cards: every day from today down to 0, with the card each slot shows; saved as schedule.json
+  const SLOTS = ['forest', 'winter', 'autumn', 'night'];
+  let defaults = [], known = new Set(), firstDay = 0;
+  const addRow = (day, cards) => {
     const row = document.createElement('div');
     row.className = 'row';
-    row.innerHTML = '<div><label>Days left</label><input type="number" min="0" step="1" inputmode="numeric" required></div>' +
-      SLOTS.map(name => `<div><label>${name}</label><input type="number" min="1" step="1" inputmode="numeric" required></div>`).join('') +
-      '<button type="button" class="del" aria-label="Remove this day">✕</button>';
+    row.innerHTML = '<input readonly tabindex="-1">' + SLOTS.map(name => `<input type="number" min="1" step="1" inputmode="numeric" required aria-label="${name}">`).join('');
     const inputs = row.querySelectorAll('input');
     inputs[0].value = day;
+    inputs[0].setAttribute('aria-label', 'Days left');
     cards.forEach((n, i) => { inputs[i + 1].value = n; });
-    row.querySelector('.del').onclick = () => row.remove();
     $('rows').append(row);
-    return row;
   };
   Promise.all([
     fetch('schedule.json', {cache: 'no-store'}).then(r => r.json()),
-    fetch('cards/cards.json', {cache: 'no-store'}).then(r => r.json())
-  ]).then(([schedule, cards]) => {
+    fetch('cards/cards.json', {cache: 'no-store'}).then(r => r.json()),
+    fetch('config.json', {cache: 'no-store'}).then(r => r.json())
+  ]).then(([schedule, cards, config]) => {
     known = new Set(cards.map(c => c.n));
     defaults = schedule.default;
-    $('defaultRow').textContent = `Default cards: ${defaults.join(', ')} (${SLOTS.join(', ')})`;
-    Object.keys(schedule).filter(k => k !== 'default').sort((a, b) => b - a).forEach(k => addRow(k, schedule[k]));
+    $('defaultRow').textContent = `Default cards: ${defaults.join(', ')}`;
+    const target = Countdown.parseTarget(config.target);
+    firstDay = target ? Countdown.remaining(new Date(), target).days : 0;
+    for (let day = firstDay; day >= 0; day--) addRow(day, SLOTS.map(slot => Countdown.cardFor(schedule, day, slot)));
   }).catch(() => { $('defaultRow').textContent = 'Could not load the card schedule.'; });
-
-  $('add').onclick = () => {
-    const last = [...$('rows').querySelectorAll('.row')].pop();
-    const prev = last ? [...last.querySelectorAll('input')].slice(1).map(i => i.value) : defaults;
-    addRow('', prev).querySelector('input').focus();
-  };
 
   $('sched').addEventListener('submit', event => {
     event.preventDefault();
-    const entries = new Map();
+    // only the days where a card changes are written; a listed card stays until the next entry
+    let previous = defaults;
+    const lines = [];
     for (const row of $('rows').querySelectorAll('.row')) {
       const [day, ...slots] = [...row.querySelectorAll('input')].map(i => Number(i.value));
-      if (!Number.isInteger(day) || day < 0) return show(false, 'Days left must be a whole number, 0 or more. Even the woodpecker cannot knock on day minus three.');
-      if (entries.has(day)) return show(false, `Day ${day} is listed twice. The woodpecker can only knock on one door per day.`);
       const bad = slots.find(n => !known.has(n));
       if (bad !== undefined) return show(false, `Card ${bad || '(empty)'} is not in the catalogue. The bee looked everywhere.`);
-      entries.set(day, slots);
+      if (slots.some((n, i) => n !== previous[i])) lines.push(`  "${day}": [${slots.join(', ')}]`);
+      previous = slots;
     }
-    const lines = [...entries].sort((x, y) => y[0] - x[0]).map(([day, slots]) => `  "${day}": [${slots.join(', ')}]`);
-    const text = `{\n  "default": [${defaults.join(', ')}],\n\n${lines.join(',\n')}\n}\n`;
+    const text = `{\n  "default": [${defaults.join(', ')}]${lines.length ? ',\n\n' + lines.join(',\n') : ''}\n}\n`;
     commit('schedule.json', text, 'Update daily cards', $('saveCards'));
   });
 </script>
