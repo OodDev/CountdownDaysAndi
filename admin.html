@@ -10,6 +10,13 @@
   label{display:block;margin:20px 0 6px}
   input,button{font:inherit;width:100%;box-sizing:border-box;padding:10px}
   button{margin-top:20px;cursor:pointer}
+  /* show / hide what you type in a password field */
+  .pw{position:relative}
+  .pw input{padding-right:48px;min-height:44px}
+  .pw .eye{position:absolute;top:0;right:0;width:44px;height:100%;margin:0;padding:0;border:0;background:none;color:inherit;display:grid;place-items:center;opacity:.7}
+  .pw .eye:hover,.pw .eye:focus-visible,.pw .eye[aria-pressed=true]{opacity:1}
+  .pw .eye .slash{display:none}
+  .pw .eye[aria-pressed=true] .slash{display:block}
   h2{font-size:20px;margin:40px 0 0}
   .row{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:6px}
   .row.head{margin-top:12px;font-size:12px}
@@ -30,13 +37,13 @@
 <h1>Countdown end</h1>
 <form id="gate">
   <label for="pass">Passphrase</label>
-  <input id="pass" type="password" autocomplete="off" required>
+  <div class="pw"><input id="pass" type="password" autocomplete="off" required><button type="button" class="eye" aria-label="Show passphrase" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M4 4l16 16"/></svg></button></div>
   <button>Unlock</button>
   <p id="gateError" role="alert" hidden>The squirrel does not know you.</p>
 </form>
 <div id="panel" hidden>
   <label for="key">GitHub access key</label>
-  <input id="key" type="password" autocomplete="current-password">
+  <div class="pw"><input id="key" type="password" autocomplete="current-password"><button type="button" class="eye" aria-label="Show GitHub access key" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M4 4l16 16"/></svg></button></div>
   <form id="form">
     <label for="target">Date and time</label>
     <input id="target" type="datetime-local" required>
@@ -61,6 +68,17 @@
 <script>
   const API = 'https://api.github.com/repos/OodDev/CountdownDaysAndi/contents/';
   const $ = id => document.getElementById(id);
+  // the eye button shows or hides what is typed in its field
+  document.querySelectorAll('.pw .eye').forEach(button => {
+    const input = button.parentElement.querySelector('input'), name = button.getAttribute('aria-label').replace('Show ', '');
+    button.onclick = () => {
+      const show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      button.setAttribute('aria-pressed', show);
+      button.setAttribute('aria-label', (show ? 'Hide ' : 'Show ') + name);
+      input.focus();
+    };
+  });
   // convenience gate only: it keeps casual visitors out, the GitHub key is the real protection
   const PASS_HASH = 'a8352ebf1615df7113ab312a58b0a82ea2bf539f76f1e0dec6c1bd904d94087d';
   const sha256 = async text => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)))].map(b => b.toString(16).padStart(2, '0')).join('');
