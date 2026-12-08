@@ -97,7 +97,7 @@
       if (!saved.ok) throw saved.status;
       show(true, 'The site updates in about a minute.');
     } catch (status) {
-      show(false, [401, 403, 404].includes(status) ? 'Check the access key and its permission.' : 'Could not reach GitHub. Try again.');
+      show(false, [401, 403, 404].includes(status) ? 'The key does not fit the lock. The squirrel tried it twice.' : 'GitHub is taking a nap. Try again in a minute.');
     }
     button.disabled = false;
     button.textContent = label;
@@ -108,8 +108,8 @@
   $('form').addEventListener('submit', event => {
     event.preventDefault();
     const target = $('target').value.slice(0, 16);
-    if (!window.Countdown?.parseTarget) return show(false, 'The page is out of date. Reload it and try again.');
-    if (!window.Countdown.parseTarget(target)) return show(false, 'Please choose a valid date and time.');
+    if (!window.Countdown?.parseTarget) return show(false, 'This page is staler than last year\'s acorn. Reload it and try again.');
+    if (!window.Countdown.parseTarget(target)) return show(false, 'That moment does not exist. Time is odd, but not that odd.');
     commit('config.json', JSON.stringify({target}, null, 2) + '\n', `Set countdown end to ${target}`, event.target.querySelector('button'));
   });
 
@@ -147,15 +147,18 @@
 
   $('sched').addEventListener('submit', event => {
     event.preventDefault();
-    const entries = new Map();
+    const entries = new Map(), uses = new Map();
     for (const row of $('rows').querySelectorAll('.row')) {
       const [day, ...slots] = [...row.querySelectorAll('input')].map(i => Number(i.value));
-      if (!Number.isInteger(day) || day < 0) return show(false, 'Days left must be a whole number, 0 or more.');
-      if (entries.has(day)) return show(false, `Day ${day} is listed twice.`);
+      if (!Number.isInteger(day) || day < 0) return show(false, 'Days left must be a whole number, 0 or more. Even the woodpecker cannot knock on day minus three.');
+      if (entries.has(day)) return show(false, `Day ${day} is listed twice. The woodpecker can only knock on one door per day.`);
       const bad = slots.find(n => !known.has(n));
-      if (bad !== undefined) return show(false, `Card ${bad || '(empty)'} does not exist.`);
+      if (bad !== undefined) return show(false, `Card ${bad || '(empty)'} is not in the catalogue. The squirrel looked everywhere.`);
       entries.set(day, slots);
+      slots.forEach(n => uses.set(n, (uses.get(n) ?? 0) + 1));
     }
+    const tired = [...uses].find(([, count]) => count > 2);
+    if (tired) return show(false, `Card ${tired[0]} appears ${tired[1]} times. Even the squirrel gets bored of the same acorn. Twice at most.`);
     const lines = [...entries].sort((x, y) => y[0] - x[0]).map(([day, slots]) => `  "${day}": [${slots.join(', ')}]`);
     const text = `{\n  "default": [${defaults.join(', ')}],\n\n${lines.join(',\n')}\n}\n`;
     commit('schedule.json', text, 'Update daily cards', $('saveCards'));
