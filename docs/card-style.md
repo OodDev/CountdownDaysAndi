@@ -12,6 +12,8 @@ The technical rules (file per card, viewBox, no text, catalogue steps) are in `A
 
 **Flat, soft, storybook vector.** Shapes are filled, with no outlines around bodies or objects. Depth comes from layered tones, gradients and glow, never from filters, blur or textures. Strokes are used only for things that really are lines: limbs, twigs, fur ticks, highlights, rain, rays. They nearly always have `stroke-linecap="round"`.
 
+**Lettering is drawn, never typed.** Sometimes the art needs a mark that looks like letters: a sleepy zZz, a sign, a heart with initials. Draw it as paths, like the woodpecker zigzag `M0,0 h8 l-8,9 h8`, not as `<text>`. Cards load as images, so `<text>` falls back to each device's default font and looks different everywhere. Real words never go in the art (see `AGENTS.md`). Card 137 still uses `<text>` for its zZz; that one stays as it is.
+
 **Built from simple primitives.** Ellipses, circles and smooth curved paths (`Q`/`C`) make up the bodies. Leaves are lens shapes, stars are dots or four-point sparkles, and petals are small ellipses. Hand-made curves sit next to script-generated scatter (stars, leaves, rain, foreground foliage), with its seeded positions and staggered delays.
 
 **Layering, back to front** (the usual squirrel scene):
