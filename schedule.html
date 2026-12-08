@@ -100,6 +100,20 @@ figure.changed .card{box-shadow:0 0 0 3px #f8b400,0 0 28px 10px #f8b400c4}
 .num.bad{border-color:#e5484d}
 .scope{margin-top:12px;font-size:14px;color:var(--soft)}
 .scope option{color:#151718}
+/* a day's heading with its preview button */
+.dayhead{display:flex;flex-wrap:wrap;align-items:center;gap:0 16px;margin:28px 0 12px}
+#list>section .dayhead h2{margin:0}
+.preview{min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:22px}
+/* full-screen preview of one day */
+#full{--h:min(100dvh - 190px,94vw * 16 / 9);width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#000;color:#fff}
+#full[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+#full .card{width:calc(var(--h) * 9 / 16);box-shadow:none;flex:none}
+#full p{font-size:16px;text-align:center;padding:0 16px}
+.times{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:min(100%,560px);padding:0 12px}
+.times button{min-height:44px;padding:2px 4px;border:1px solid #ffffff55;border-radius:22px;color:#fff;font-size:14px;line-height:1.15}
+.times button small{display:block;font-size:12px;opacity:.7}
+.times button[aria-pressed=true]{background:#fff;color:#000;border-color:#fff}
+#fullClose{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;font-size:28px;line-height:1;color:#fff}
 h2 .today{font-size:14px;color:var(--bg);background:var(--fg);border-radius:99px;padding:2px 10px;margin-left:10px;vertical-align:middle}
 main{padding-bottom:120px}
 #bar{position:fixed;left:0;right:0;bottom:0;z-index:3;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 24px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
@@ -171,6 +185,12 @@ dialog input[type=password]{display:block;width:100%;min-height:44px;margin-top:
   <button id="downloadBtn">Download</button>
   <button id="pushBtn" class="primary" disabled>Push<span class="long"> to GitHub</span></button>
 </div>
+<dialog id="full" aria-label="Preview of a day">
+  <div class="card" id="fullCard"></div>
+  <p id="fullText"></p>
+  <div class="times" role="group" aria-label="Time of day"></div>
+  <button id="fullClose" aria-label="Close preview">×</button>
+</dialog>
 <dialog id="versionsDlg" aria-labelledby="versionsTitle">
   <h2 id="versionsTitle">Saved versions</h2>
   <ul id="versionList"></ul>
@@ -288,7 +308,7 @@ const load = path => fetch(path, {cache: 'no-store'}).then(r => { if (!r.ok) thr
   function draw() {
     let html = '';
     for (let day = 0; day <= lastDay; day++) {
-      html += `<section id="day-${day}"><h2>${day} ${day === 1 ? 'day' : 'days'} left${day === today ? '<span class="today">today</span>' : ''}</h2><div class="grid">${SLOTS.map((_, i) => figure(day, i)).join('')}</div></section>`;
+      html += `<section id="day-${day}"><div class="dayhead"><h2>${day} ${day === 1 ? 'day' : 'days'} left${day === today ? '<span class="today">today</span>' : ''}</h2><button class="preview" data-day="${day}" aria-label="Preview ${day} days left, full screen">Preview</button></div><div class="grid">${SLOTS.map((_, i) => figure(day, i)).join('')}</div></section>`;
     }
     list.innerHTML = html;
     watch();
@@ -364,6 +384,44 @@ const load = path => fetch(path, {cache: 'no-store'}).then(r => { if (!r.ok) thr
   addEventListener('resize', refit);
   toggle.addEventListener('click', refit);
   resize();
+
+  // ---- full-screen preview of one day, with its four times of the day ----
+  const HOURS = ['05–13', '13–17', '17–21', '21–05'];
+  let viewDay = 0, viewSlot = 0;
+  full.querySelector('.times').innerHTML = SLOT_NAMES.map((name, i) => `<button data-slot="${i}" aria-pressed="false">${name}<small>${HOURS[i]}</small></button>`).join('');
+  const showView = (day, slot) => {
+    viewDay = day; viewSlot = slot;
+    const n = work[day][slot], c = byNumber[n];
+    // keep the old picture until the new one has loaded, so there is no black flash
+    const old = fullCard.querySelector('img');
+    fullCard.innerHTML = cardInner(day, c);
+    const next = live(n);
+    if (!old) fullCard.prepend(next);
+    else {
+      fullCard.prepend(old);
+      next.decode().catch(() => {}).then(() => { if (viewDay === day && viewSlot === slot) old.replaceWith(next); });
+    }
+    fullText.textContent = `${day} ${day === 1 ? 'day' : 'days'} left · ${SLOT_NAMES[slot]} · card ${n}, ${c.name}`;
+    full.querySelectorAll('.times button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.slot === slot));
+  };
+  list.addEventListener('click', e => {
+    const b = e.target.closest('.preview');
+    if (!b) return;
+    showView(+b.dataset.day, Math.max(0, SLOTS.indexOf(Countdown.sceneFor(new Date()))));
+    full.showModal();
+  });
+  full.onclick = e => {
+    const time = e.target.closest('.times button');
+    if (time) showView(viewDay, +time.dataset.slot);
+    else if (!e.target.closest('.card')) full.close();   // the close button or the empty space around
+  };
+  full.onkeydown = e => {
+    const step = {ArrowLeft: -1, ArrowRight: 1}[e.key];
+    if (!step || e.altKey || e.ctrlKey || e.metaKey) return;
+    e.preventDefault();
+    showView(viewDay, (viewSlot + step + 4) % 4);
+  };
+  full.addEventListener('close', () => { fullCard.innerHTML = ''; });
 
   // ---- versions ----
   const stamp = () => new Date().toLocaleString('en-GB', {dateStyle: 'medium', timeStyle: 'short'});
