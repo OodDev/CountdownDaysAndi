@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>fallback-scenes.js: with and without</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+body{display:block;overflow:auto;padding:24px;background:#16181d!important;font-family:system-ui,sans-serif}
+h1{font-size:20px;margin-bottom:6px}p.lead{max-width:70ch;color:#c8ccd4;line-height:1.5;margin-bottom:16px}
+.tabs{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.tabs button{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid #444;background:#23262d;color:#fff;font-size:16px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:#e8862a;border-color:#e8862a;color:#1a1005}
+.row{display:flex;gap:16px;flex-wrap:wrap}
+figure{width:180px}
+.frame{position:relative;width:180px;height:320px;border-radius:12px;overflow:hidden;background:#000;border:1px solid #444}
+.frame>*{position:absolute;inset:0;width:100%;height:100%}
+.frame img{object-fit:cover}
+.empty{display:grid;place-items:center;text-align:center;padding:12px;font-size:14px;color:#ff8a8a;background:#050d0a}
+figcaption{margin-top:8px;font-size:14px;color:#c8ccd4;line-height:1.4}
+.note{margin-top:20px;max-width:70ch;color:#c8ccd4;line-height:1.5;font-size:15px}
+</style></head><body>
+<h1>What fallback-scenes.js does</h1>
+<p class="lead">Each slot on the live page shows a card from <code>cards/</code> when one is assigned. <code>fallback-scenes.js</code> only draws when a card is missing or fails to load. Pick a situation:</p>
+<div class="tabs" id="tabs">
+  <button data-m="card" aria-pressed="true">Normal: cards assigned</button>
+  <button data-m="scene" aria-pressed="false">Card fails, fallback-scenes.js present</button>
+  <button data-m="none" aria-pressed="false">Card fails, fallback-scenes.js removed</button>
+</div>
+<div class="row" id="row"></div>
+<p class="note" id="note"></p>
+<script src="fallback-scenes.js"></script>
+<script>
+const slots=[['forest',133,'05:00–13:00'],['winter',134,'13:00–17:00'],['autumn',135,'17:00–21:00'],['night',136,'21:00–05:00']];
+const notes={
+ card:'Normal day: app.js finds a card number in schedule.json and shows <img src="cards/NNN.svg">. fallback-scenes.js is loaded but never called.',
+ scene:'A card file is missing or does not load. app.js drops it and draws window.SCENES[name](), the live SVG built by fallback-scenes.js.',
+ none:'Same failure, but without fallback-scenes.js: window.SCENES is undefined, the call throws, and the slot is empty.'};
+function show(m){
+ document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
+ document.getElementById('note').textContent=notes[m];
+ document.getElementById('row').innerHTML=slots.map(([name,n,t])=>{
+  let inner;
+  if(m==='card') inner=`<img src="cards/${n}.svg" alt="">`;
+  else if(m==='scene') inner=`<svg viewBox="0 0 360 640" preserveAspectRatio="xMidYMid slice">${window.SCENES[name]()}</svg>`;
+  else inner=`<div class="empty">TypeError: window.SCENES is undefined<br>(no art)</div>`;
+  return `<figure><div class="frame">${inner}</div><figcaption>${name}<br>${t}${m==='card'?'<br>card '+n:''}</figcaption></figure>`;
+ }).join('');
+}
+document.getElementById('tabs').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.m)};
+show('card');
+</script></body></html>
