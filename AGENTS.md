@@ -18,6 +18,7 @@ Static one-page countdown. Plain HTML, CSS and JavaScript: no framework, bundler
 - `docs/master-card-style.md`: how cards look and speak (drawing style, the squirrel and woodpecker characters, phrase voice). Read it before drawing a new card or writing its phrase.
 - Every new card goes into the catalogue too: `cards/NNN.svg` (next free number), an entry in `cards.json` with phrases in all three languages, a regenerated `cards.js`, and its number in the matching group of `SECTIONS` in `catalogue.html`.
 - `catalogue.html`: published reference page for all cards, opened by double-click. It reads `cards/cards.js` (copy of `cards.json`); after editing `cards.json`, regenerate it: `{ printf 'window.CARDS = '; cat cards/cards.json | sed '$ s/$/;/'; } > cards/cards.js`.
+- `preview.html`: asks "Which day?", then shows that day full screen like `schedule.html`, from the published `schedule.json` and `cards/cards.js`. `?day=N` in the address keeps the day on refresh; scroll or swipe up or down, Esc or a click goes back; the last number is remembered in `localStorage`. Starts on the forest card.
 - `admin.html`: saves `config.json` through the GitHub contents API. Never store or commit an access key.
 - `test/`: `node:test` tests for `countdown.js`.
 - `docs/superpowers/specs/`: the approved design.

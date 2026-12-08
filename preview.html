@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Preview a day</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{color-scheme:dark}
+body{background:#050d0a;color:#fff;font:400 16px/1.4 Jost,system-ui,sans-serif}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* ---- the number page: night sky, stars, leaves and dust in the wind ---- */
+#pick{position:relative;min-height:100dvh;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 120%,#12332a,#050d0a 70%)}
+#pick::before{content:'';position:absolute;inset:0;background:radial-gradient(1.5px 1.5px at 20% 30%,#ffd75e,#0000),radial-gradient(1px 1px at 70% 20%,#fff,#0000),radial-gradient(1.5px 1.5px at 85% 60%,#ffd75e,#0000),radial-gradient(1px 1px at 12% 75%,#fff,#0000),radial-gradient(1px 1px at 50% 85%,#fff,#0000),radial-gradient(1px 1px at 38% 12%,#fff,#0000);opacity:.8}
+#wind{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#wind i{position:absolute;left:0;top:0;display:block;will-change:transform}
+#wind .lf{width:var(--s);height:calc(var(--s) * .45);border-radius:100% 0 100% 0;background:var(--c);opacity:.85}
+#wind .du{width:var(--s);height:var(--s);border-radius:50%;background:#ffe9a8;box-shadow:0 0 6px #ffd75e99}
+#pickForm{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;padding:24px;text-shadow:0 1px 8px #0008}
+#pickForm label{font-weight:300;font-size:28px;line-height:1.25;margin-bottom:24px}
+#day{font:400 110px/1.1 Jost,system-ui,sans-serif;width:3ch;text-align:center;color:#ffd75e;background:none;border:0;outline:0;caret-color:#ffd75e;-moz-appearance:textfield}
+#day::-webkit-inner-spin-button,#day::-webkit-outer-spin-button{-webkit-appearance:none}
+#day::placeholder{color:inherit;opacity:.3}
+#day.no{animation:no .35s}
+@keyframes no{20%,60%{translate:-8px 0}40%,80%{translate:8px 0}}
+#go{min-height:44px;margin-top:28px;padding:0 22px;border:1px solid #ffffff55;border-radius:22px;backdrop-filter:blur(4px);font-weight:500}
+#go:hover{background:#ffffff17}
+.lang{display:flex}
+.lang button{min-width:44px;min-height:44px;font-size:14px;font-weight:500;opacity:.65}
+.lang button[aria-pressed=true]{opacity:1;text-decoration:underline;text-underline-offset:5px}
+#pick>.lang{position:absolute;z-index:1;top:8px;right:8px;text-shadow:0 1px 8px #0008}
+
+/* ---- the full-screen day (same as the one in schedule.html) ---- */
+.card{touch-action:manipulation;user-select:none;color:#fff;display:block;width:100%;position:relative;aspect-ratio:9/16;overflow:hidden;border-radius:14px;container-type:size;text-align:center}
+.card canvas,.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.count{position:absolute;left:0;right:0;bottom:3cqh;display:block;text-shadow:0 .5cqw 3cqw #000a}
+.big{display:inline-block;white-space:nowrap;font-size:23cqw;line-height:1.05}
+.big:not(.tail){translate:0 .21em}
+.big.tail{translate:0 .105em}
+.phrase{display:block;white-space:pre-line;font-size:4.3cqw;margin-top:3cqh;padding:0 5cqw}
+.circles{display:grid;grid-template-columns:repeat(3,1fr);margin-top:2.7cqh;padding:0 8cqw;font-size:2.9cqw;letter-spacing:.06em}
+.circles b{display:grid;place-items:center;width:11.7cqw;aspect-ratio:1;margin:0 auto 1.3cqw;border:max(.5px,.27cqw) solid #fff;border-radius:50%;font-weight:400;font-size:3.75cqw;letter-spacing:0}
+.circles span{display:block}
+#full{--h:min(100dvh - 190px,94vw * 16 / 9);width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#000;color:#fff;touch-action:none;cursor:zoom-out}
+#full[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+#full .card{width:calc(var(--h) * 9 / 16);box-shadow:none;flex:none;cursor:zoom-out}
+.times{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:min(100%,560px);padding:0 12px}
+.times button{min-height:44px;padding:4px 10px;border:1px solid #ffffff55;border-radius:22px;color:#fff;font-size:14px;line-height:1.15}
+.times button small{display:block;font-size:12px;opacity:.7}
+.times button[aria-pressed=true]{background:#fff;color:#000;border-color:#fff}
+#full p{font-size:16px;text-align:center;padding:0 16px}
+#full .card .lang{position:absolute;top:4cqw;right:4cqw;text-shadow:0 1px 8px #0008}
+#full .card .lang button{padding:0;color:inherit;text-shadow:inherit}
+@media (prefers-reduced-motion:reduce){#day.no{animation:none}}
+</style>
+</head>
+<body>
+<main id="pick">
+  <div id="wind" aria-hidden="true"></div>
+  <div class="lang" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="hu">HU</button><button data-lang="it">IT</button></div>
+  <form id="pickForm" autocomplete="off">
+    <label for="day" id="ask"></label>
+    <input id="day" type="number" inputmode="numeric" min="0" step="1" placeholder="0">
+    <button id="go" type="submit"></button>
+    <p id="note" class="sr" role="status"></p>
+  </form>
+</main>
+<dialog id="full" aria-label="Preview of a day">
+  <div class="card" id="fullCard"></div>
+  <p id="fullText"></p>
+  <div class="times" role="group" aria-label="Time of day"></div>
+</dialog>
+<script src="countdown.js?v=3"></script>
+<script src="cards/cards.js"></script>
+<script>
+(() => {
+const SLOTS = ['forest', 'winter', 'autumn', 'night'];
+const HOURS = ['05–13', '13–17', '17–21', '21–05'];
+const TEXT = {
+  en: {ask: 'Which day?', go: 'Preview', bad: max => `Enter a number from 0 to ${max}`, times: 'Time of day', names: ['Forest', 'Winter', 'Autumn', 'Night']},
+  hu: {ask: 'Melyik nap?', go: 'Megnézem', bad: max => `Írj be egy számot 0 és ${max} között`, times: 'Napszak', names: ['Erdő', 'Tél', 'Ősz', 'Éjszaka']},
+  it: {ask: 'Quale giorno?', go: 'Vedi', bad: max => `Inserisci un numero da 0 a ${max}`, times: 'Momento del giorno', names: ['Foresta', 'Inverno', 'Autunno', 'Notte']}
+};
+const keep = (key, value) => { try { return value === undefined ? localStorage.getItem(key) : localStorage.setItem(key, value); } catch { return null; } };
+let lang = keep('lang') in TEXT ? keep('lang') : 'en';
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// reads a site file; opened by double-click (file://) the browser blocks that, so fall back to the published copy
+const load = path => fetch(path, {cache: 'no-store'}).then(r => { if (!r.ok) throw r.status; return r.json(); })
+  .catch(() => fetch('https://raw.githubusercontent.com/OodDev/CountdownDaysAndi/main/' + path, {cache: 'no-store'}).then(r => r.json()));
+let grid, byNumber, lastDay = 99;
+const ready = load('schedule.json').then(schedule => {
+  lastDay = Math.max(99, ...Object.keys(schedule).filter(k => k !== 'default').map(Number));
+  grid = Countdown.dayGrid(schedule, lastDay);
+  byNumber = Object.fromEntries(window.CARDS.map(c => [c.n, c]));
+});
+
+// ---- the number page ----
+const saved = keep('preview-day');
+if (/^\d+$/.test(saved || '')) day.value = saved;
+const words = () => {
+  const t = TEXT[lang];
+  document.documentElement.lang = lang;
+  ask.textContent = t.ask;
+  go.textContent = t.go;
+  document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+};
+const setLang = to => { keep('lang', lang = to); words(); if (full.open) showView(viewDay, viewSlot); };
+document.querySelector('#pick > .lang').onclick = e => { const b = e.target.closest('[data-lang]'); if (b) setLang(b.dataset.lang); };
+words();
+const valid = text => /^\d+$/.test(text) && +text <= lastDay;
+pickForm.onsubmit = async e => {
+  e.preventDefault();
+  await ready.catch(() => {});
+  const text = day.value.trim();
+  if (!valid(text)) {
+    note.textContent = TEXT[lang].bad(lastDay);
+    day.classList.remove('no'); void day.offsetWidth; day.classList.add('no');
+    return;
+  }
+  note.textContent = '';
+  openView(+text, 0);   // always starts on the forest
+};
+
+// ---- the full-screen day ----
+let viewDay = 0, viewSlot = 0;
+const cardInner = (n, c) => {
+  const ui = Countdown.UI[lang], word = Countdown.word(lang, n);
+  return `<span class="count"><span class="big${/[gjpqy]/i.test(word) ? ' tail' : ''}">${word}.</span><span class="phrase">${Countdown.fillLine(lang, c.phrases[lang], n)}</span>
+    <span class="circles"><span><b>${n}</b>${ui.days(n)}</span><span><b>${n * 24}</b>${ui.hours(n * 24)}</span><span><b>1</b>${ui.wish}</span></span></span>`;
+};
+const live = n => Object.assign(new Image(), {src: `cards/${String(n).padStart(3, '0')}.svg`, alt: ''});
+const fitWord = () => {
+  const big = fullCard.querySelector('.big');
+  if (!big || !full.open) return;
+  big.style.fontSize = '';
+  const room = fullCard.clientWidth * .9;
+  if (big.offsetWidth > room) big.style.fontSize = parseFloat(getComputedStyle(big).fontSize) * room / big.offsetWidth + 'px';
+};
+const timesBox = full.querySelector('.times');
+const showView = (n, slot) => {
+  viewDay = n; viewSlot = slot;
+  const num = grid[n][slot], c = byNumber[num], t = TEXT[lang];
+  // keep the old picture until the new one has loaded, so there is no black flash
+  const old = fullCard.querySelector('img');
+  fullCard.innerHTML = cardInner(n, c) + `<div class="lang" role="group" aria-label="Language">${['en', 'hu', 'it'].map(l => `<button data-lang="${l}" aria-pressed="${l === lang}">${l.toUpperCase()}</button>`).join('')}</div>`;
+  const next = live(num);
+  if (!old) fullCard.prepend(next);
+  else {
+    fullCard.prepend(old);
+    next.decode().catch(() => {}).then(() => { if (viewDay === n && viewSlot === slot) old.replaceWith(next); });
+  }
+  fullText.textContent = `${n} ${Countdown.UI[lang].days(n)} · ${t.names[slot]}`;
+  timesBox.setAttribute('aria-label', t.times);
+  fitWord();
+  timesBox.innerHTML = SLOTS.map((_, i) => `<button data-slot="${i}" aria-pressed="${i === slot}">${t.names[i]}<small>${HOURS[i]}</small></button>`).join('');
+};
+const openView = (n, slot) => {
+  keep('preview-day', n);
+  showView(n, slot);
+  if (!full.open) { full.showModal(); fitWord(); }
+  history.replaceState(null, '', '?day=' + n);   // a refresh opens the same day
+};
+// click, scroll up or down, or Esc: fade away, then close (at once if animations are reduced)
+let closing = false;
+const shut = () => {
+  if (closing) return;
+  if (reduced) return full.close();
+  closing = true;
+  const fade = full.animate([{opacity: 1}, {opacity: 0}], {duration: 500, easing: 'ease-in-out', fill: 'forwards'});
+  // a timer too, so a page whose animations are paused (a hidden tab) never stays stuck, invisible, over everything
+  const end = () => { if (!closing) return; closing = false; fade.cancel(); full.close(); };
+  fade.onfinish = end;
+  setTimeout(end, 700);
+};
+const turn = step => { if (!closing) showView(viewDay, (viewSlot + step + 4) % 4); };
+full.onclick = e => {
+  const time = e.target.closest('.times button'), to = e.target.closest('.lang button')?.dataset.lang;
+  if (to) setLang(to);
+  else if (time) showView(viewDay, +time.dataset.slot);
+  else if (!e.target.closest('button')) shut();   // anywhere else: the card or the empty space
+};
+full.oncancel = e => { e.preventDefault(); shut(); };
+full.onkeydown = e => {
+  const step = {ArrowLeft: -1, ArrowRight: 1}[e.key];
+  if (!step || e.altKey || e.ctrlKey || e.metaKey) return;
+  e.preventDefault();
+  turn(step);
+};
+// scroll or swipe sideways: next or previous time of day; up or down: back to the number page
+let spent = 0, from, done;
+full.onwheel = e => {
+  if (Math.abs(e.deltaY) >= Math.abs(e.deltaX)) return shut();
+  const now = Date.now(); // a trackpad sends a stream of events for one swipe
+  if (now - spent > 400 && Math.abs(e.deltaX) > 8) turn(Math.sign(e.deltaX));
+  spent = now;
+};
+full.addEventListener('touchstart', e => { from = e.touches[0]; done = false; }, {passive: true});
+full.addEventListener('touchmove', e => {
+  if (done || !from) return;
+  const dx = e.touches[0].clientX - from.clientX, dy = e.touches[0].clientY - from.clientY;
+  if (Math.max(Math.abs(dx), Math.abs(dy)) < 12) return;
+  done = true;
+  Math.abs(dx) > Math.abs(dy) ? turn(dx < 0 ? 1 : -1) : shut();
+}, {passive: true});
+full.addEventListener('close', () => {
+  fullCard.innerHTML = '';
+  history.replaceState(null, '', location.pathname);   // the number page again; the last number stays in the field
+  day.focus(); day.select();
+});
+
+document.fonts?.ready.then(fitWord);
+addEventListener('resize', fitWord);
+// a refresh (or a shared link) with ?day=19 opens that day at once
+const asked = new URLSearchParams(location.search).get('day');
+if (asked !== null) ready.then(() => { if (valid(asked)) { day.value = asked; openView(+asked, 0); } else history.replaceState(null, '', location.pathname); }).catch(() => {});
+else day.focus();
+
+// ---- leaves and dust drifting on the wind; small whirls pop up here and there ----
+if (!reduced) {
+  const rr = Math.random, cols = ['#ffd75e', '#e8862a', '#c9a23a', '#9ab84a'];
+  const P = Array.from({length: 46}, (_, k) => {
+    const leaf = k % 3 === 0, el = document.createElement('i');
+    el.className = leaf ? 'lf' : 'du';
+    el.style.setProperty('--s', (leaf ? 10 + rr() * 12 : 1.5 + rr() * 2.5) + 'px');
+    el.style.setProperty('--c', cols[k % 4]);
+    wind.append(el);
+    return {el, leaf, x: rr() * innerWidth, y: rr() * innerHeight, rot: rr() * 360, vx: 0, vy: 0, ph: rr() * 6.28,
+      depth: leaf ? .6 + rr() * .9 : .5 + rr() * 1.2,                  // each piece has its own speed
+      sink: leaf ? 6 + rr() * 10 : 1 + rr() * 3,                         // slow fall, px per second
+      resp: leaf ? .8 + rr() * 1.2 : 1.6 + rr() * 2,                     // how quickly it follows the wind
+      spin: leaf ? (rr() < .5 ? -1 : 1) * (20 + rr() * 50) : 0,
+      om: 3 + rr() * 3.5, th: rr() * 6.28, k: 0, sz: 1,
+      R: leaf ? 6 + rr() * 36 : 3 + rr() * 11};                          // its own circle size in px
+  });
+  let gusts = [], eddies = [], nextEddy = 1, nextGust = 2, t = 0, last = performance.now();
+  const gust = u0 => gusts.reduce((a, g) => { const u = (u0 - g.t0) / g.len; return u > 0 && u < 1 ? a + g.k * Math.sin(Math.PI * u) ** 2 : a; }, 0);
+  const tick = now => {
+    requestAnimationFrame(tick);
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    if (full.open || document.hidden) return;                            // only while the number page is seen
+    t += dt;
+    if (t > nextGust) { gusts = gusts.filter(g => t < g.t0 + g.len); gusts.push({t0: t, len: 2 + rr() * 3, k: 1.2 + rr() * 2}); nextGust = t + 4 + rr() * 8; }
+    const w = .3 + .15 * Math.sin(t * .4) + gust(t);                     // calm breeze plus gusts
+    const W = innerWidth, H = innerHeight;
+    if (t > nextEddy) { const size = .3 + rr() * 2.2; eddies.push({x: rr() * W, y: rr() * H, size, rad: 45 + size * 60 + rr() * 50, t0: t, len: 1.8 + rr() * 2.4, dir: rr() < .5 ? -1 : 1}); nextEddy = t + .12 + rr() * .55; }
+    eddies = eddies.filter(e => t < e.t0 + e.len);
+    for (const a of P) {
+      const tx = a.depth * (25 + 95 * w), ty = a.sink + w * 4 * a.depth * Math.sin(a.ph + t * .15);
+      const f = Math.min(1, a.resp * dt);
+      a.vx += (tx - a.vx) * f; a.vy += (ty - a.vy) * f;                  // inertia: gusts build up and fade away
+      a.x += a.vx * dt; a.y += a.vy * dt;
+      let k = 0, dir = 1, sz = 1;                                        // how deep inside a whirl, which way it turns, how big
+      for (const e of eddies) { const u = (t - e.t0) / e.len, kk = Math.sin(Math.PI * u) ** 2 * Math.max(0, 1 - Math.hypot(a.x - e.x, a.y - e.y) / e.rad); if (kk > k) { k = kk; dir = e.dir; sz = e.size; } }
+      a.k += (k - a.k) * Math.min(1, 4 * dt); a.sz += (sz - a.sz) * Math.min(1, 3 * dt);
+      a.th += dir * a.om * (.4 + a.k * 1.6) * dt;
+      a.rot += a.spin * (.4 + w) * dt;
+      const ox = a.R * a.sz * a.k * Math.cos(a.th), oy = a.R * a.sz * a.k * Math.sin(a.th);
+      if (a.x > W + 30) { a.x = -30; a.y = rr() * H; }
+      if (a.y > H + 30) { a.y = -30; a.x = rr() * W; }
+      a.el.style.transform = `translate3d(${a.x + ox}px,${a.y + oy}px,0) rotate(${a.rot}deg)` + (a.leaf ? ` scaleY(${.7 + .3 * Math.abs(Math.sin(a.ph + t * 1.3))})` : '');
+    }
+  };
+  requestAnimationFrame(tick);
+}
+})();
+</script>
+</body>
+</html>
