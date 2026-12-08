@@ -6,14 +6,16 @@
 <meta name="robots" content="noindex">
 <title>Countdown admin</title>
 <style>
-  body{font:16px system-ui,sans-serif;max-width:340px;margin:40px auto;padding:0 20px;color-scheme:light dark}
+  /* the scheme belongs on the root, so the page background and the text follow light or dark mode together */
+  :root{color-scheme:light dark}
+  body{font:16px system-ui,sans-serif;max-width:340px;margin:40px auto;padding:0 20px;color:CanvasText;background:Canvas}
   label{display:block;margin:20px 0 6px}
   input,button{font:inherit;width:100%;box-sizing:border-box;padding:10px}
   button{margin-top:20px;cursor:pointer}
   /* show / hide what you type in a password field */
   .pw{position:relative}
   .pw input{padding-right:48px;min-height:44px}
-  .pw .eye{position:absolute;top:0;right:0;width:44px;height:100%;margin:0;padding:0;border:0;background:none;color:inherit;display:grid;place-items:center;opacity:.7}
+  .pw .eye{position:absolute;top:0;right:0;width:44px;height:100%;margin:0;padding:0;border:0;background:none;color:CanvasText;display:grid;place-items:center;opacity:.7}
   .pw .eye:hover,.pw .eye:focus-visible,.pw .eye[aria-pressed=true]{opacity:1}
   .pw .eye .slash{display:none}
   .pw .eye[aria-pressed=true] .slash{display:block}
