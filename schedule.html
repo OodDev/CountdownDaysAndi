@@ -105,9 +105,9 @@ figure.changed .card{box-shadow:0 0 0 3px #f8b400,0 0 28px 10px #f8b400c4}
 #list>section .dayhead h2{margin:0}
 .preview{min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:22px}
 /* full-screen preview of one day */
-#full{--h:min(100dvh - 190px,94vw * 16 / 9);width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#000;color:#fff;touch-action:none}
+#full{--h:min(100dvh - 190px,94vw * 16 / 9);width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#000;color:#fff;touch-action:none;cursor:zoom-out}
 #full[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
-#full .card{width:calc(var(--h) * 9 / 16);box-shadow:none;flex:none}
+#full .card{width:calc(var(--h) * 9 / 16);box-shadow:none;flex:none;cursor:zoom-out}
 .times{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:min(100%,560px);padding:0 12px}
 .times button{min-height:44px;padding:4px 10px;border:1px solid #ffffff55;border-radius:22px;color:#fff;font-size:14px;line-height:1.15}
 .times button small{display:block;font-size:12px;opacity:.7}
@@ -170,7 +170,7 @@ dialog input[type=password]{display:block;width:100%;min-height:44px;margin-top:
 <li><b>Change a card.</b> Type its number under the card and press Enter or leave the field. The numbers are in the catalogue. A number that does not exist is refused.</li>
 <li><b>How far.</b> The menu under the number says "This day only" or "This day and following". Following means the next days, towards day 0, that show the same card; it stops at the first day that already shows a different one. The choice counts for that one change, then goes back to "This day only".</li>
 <li><b>What changed.</b> A changed card gets an orange outline and a note "was 86" with the number it had on the site.</li>
-<li><b>Preview.</b> The Preview button next to a day, or a double click on a card, shows that day full screen. The four buttons below switch between Forest, Winter, Autumn and Night; scrolling or swiping sideways does the same. Scroll or swipe up or down, press Esc, or click the empty space to close.</li>
+<li><b>Preview.</b> The Preview button next to a day, or a double click on a card, shows that day full screen. The four buttons below switch between Forest, Winter, Autumn and Night; scrolling or swiping sideways does the same. Scroll or swipe up or down, press Esc, or click anywhere that is not a button to close; the pointer turns into a zoom-out symbol.</li>
 <li><b>Your work is kept.</b> Changes save themselves in this browser, so closing the tab loses nothing. Discard throws them away.</li>
 <li><b>Versions.</b> Save names the current state. Versions opens or deletes a saved one. Every push also keeps the file it replaced as "Before push".</li>
 <li><b>Download.</b> Gives you the schedule.json file with your changes.</li>
@@ -434,7 +434,7 @@ const load = path => fetch(path, {cache: 'no-store'}).then(r => { if (!r.ok) thr
     const time = e.target.closest('.times button'), to = e.target.closest('.lang button')?.dataset.lang;
     if (to) { store('lang', lang = to); draw(); showView(viewDay, viewSlot); }
     else if (time) showView(viewDay, +time.dataset.slot);
-    else if (!e.target.closest('.card')) shut();   // the empty space around the card
+    else if (!e.target.closest('button')) shut();   // anywhere else: the card or the empty space
   };
   full.oncancel = e => { e.preventDefault(); shut(); };
   full.onkeydown = e => {
