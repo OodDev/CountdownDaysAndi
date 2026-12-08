@@ -50,6 +50,22 @@ The technical rules (file per card, viewBox, no text, catalogue steps) are in `A
 | Flames | `flick` | 1.6–3.4 s |
 | Character life | `blink`, smile, `sleep`, `zz` | 4–16 s |
 
+**Moving decoration, almost always (important).** Nearly every card should have a layer of small things drifting through the air. Pick one kind, or two that belong together, and match it to the season and the light:
+- leaves blown sideways by the wind (autumn, windy days)
+- petals falling and twirling (blossom, spring, romantic cards)
+- dust motes or golden specks floating in the light rays (forest, morning)
+- snowflakes falling, slow and wobbly (winter)
+- rain streaks, with drips from edges and the subject (rainy cards)
+- fireflies wandering and glowing (summer nights)
+- dandelion seeds or cotton fluff drifting up (meadows, dawn)
+- maple seeds spinning down like little helicopters (autumn)
+- embers rising from a candle, lamp or campfire (cosy night cards)
+- sparkles that pop in and out (magic, dawn, celebrations)
+- pollen or tiny bubbles rising (lime, green, water scenes)
+- a feather or a butterfly crossing the scene now and then
+
+Keep them small and translucent, vary their size, speed and delay, and let them pass behind and in front of the subject so the scene has depth. They should never hide the subject's face or the prop.
+
 Repeated elements get negative `animation-delay`s so they never move in step. Ambient motion is slow and small creatures are quick. One "character moment" per card (a blink, a smile, a peck with flying chips, rising zZz) is what makes it feel alive. Every file ends its `<style>` with the reduced-motion rule.
 
 A handy technique from the woodpecker cards: one keyframe serves many pieces when each piece sets its own path with CSS variables, e.g. `translate:var(--dx) var(--dy)` and `rotate:var(--rt,200deg)`, with `style="--dx:-30px;--dy:34px"` on each chip or leaf.
@@ -57,6 +73,17 @@ A handy technique from the woodpecker cards: one keyframe serves many pieces whe
 **Composition.** The art is cropped on every screen (`slice`), so the subject stays near the centre. In the squirrel cards it sits around x 130–300 and y 270–420, with the sky above it left fairly quiet. Supporting characters go to the sides of the ledge (around x 76 and x 318), smaller and simpler than the subject.
 
 **Supporting cast.** Small round birds (an ellipse body, a circle head, a triangle beak and a dot eye), snails, an owl, fireflies and moths. Built from even fewer shapes than the subject, they add a second story to the scene, often a joke the phrase picks up.
+
+**When asked for variations, add a funny extra to some of them.** Only when the request is to explore variations, and only in some of the set, not all: add a small animal or object, drawn smaller than the subject, that makes the scene funny. Examples:
+- a snail racing with a tiny headband, or a snail with a "turbo" leaf on its shell
+- a small bird trying to steal the acorn, or wearing the squirrel's scarf
+- a grumpy owl woken up by the noise, or a mouse holding an umbrella
+- a frog on a lily pad looking unimpressed
+- a ladybug sliding down the tail
+- a single sock or a teacup on a branch, with no explanation
+- a hedgehog that brought a cake
+
+Keep it off to the side (on the ledge ends or in a corner) so the main subject still leads, and let the phrase pick up the joke when it fits.
 
 ---
 
