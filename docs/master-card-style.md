@@ -10,9 +10,9 @@ The technical rules (file per card, viewBox, no text, catalogue steps) are in `A
 
 ## 1. Drawing style
 
-**Flat, soft, storybook vector.** Shapes are filled, with no outlines around bodies or objects. Depth comes from layered tones, gradients and glow, not from textures.
+**Flat, soft, storybook vector.** Shapes are filled, with no outlines around bodies or objects. Depth comes from layered tones, gradients and glow, not from textures. Strokes are used only for things that really are lines: limbs, twigs, fur ticks, highlights, rain, rays. They nearly always have `stroke-linecap="round"`.
 
-**Blur is for glows only.** About 20 cards, among them the default night card 136, soften big glows with CSS `style="filter:blur(5–14px)"`: a moon glow, a lamp halo, light pooling on the ground. That is part of the night look. Use it on a few large shapes, not on dozens: cards with many blurred shapes (108, 114) can stutter on phones. Card 53 once tried a painterly noise filter for brush-stroke edges. It was an early test, and the flat style replaced it. Strokes are used only for things that really are lines: limbs, twigs, fur ticks, highlights, rain, rays. They nearly always have `stroke-linecap="round"`.
+**Blur is for glows only.** About 20 cards, among them the default night card 136, soften big glows with CSS `style="filter:blur(5–14px)"`: a moon glow, a lamp halo, light pooling on the ground. That is part of the night look. Use it on a few large shapes, not on dozens: cards with many blurred shapes (108, 114) can stutter on phones. Card 53 once tried a painterly noise filter for brush-stroke edges. It was an early test, and the flat style replaced it.
 
 **Lettering is drawn, never typed.** Sometimes the art needs a mark that looks like letters: a sleepy zZz, a sign, a heart with initials. Draw it as paths, like the woodpecker zigzag `M0,0 h8 l-8,9 h8`, not as `<text>`. Cards load as images, so `<text>` falls back to each device's default font and looks different everywhere. Real words never go in the art (see `AGENTS.md`). Card 137 still uses `<text>` for its zZz; that one stays as it is.
 
@@ -28,8 +28,6 @@ The technical rules (file per card, viewBox, no text, catalogue steps) are in `A
 7. The subject and its prop.
 8. A foreground of overlapping lens-shaped leaves along the bottom edge, in 2–3 near-black tones of the scene colour.
 9. Weather on top (rain, snow, falling leaves, petals, mist), and sometimes a light colour wash or a dark gradient at the bottom to settle the mood.
-
-**The branch-and-trees frame is the default, not a must.** Some of the best cards swap it for another setting: rolling hills with a river (198, Balloon valley), a giant crescent moon to sit on (106, Moon rider), a cosy room with a round window (109, Sleepy burrow). They still keep something dark along the bottom (a shading gradient or tree trunks) and the same warm subject in the middle.
 
 **Woodpecker layout.** A vertical trunk about 75 wide stands left of centre (around x 80–157) and runs the full height. The bird clings to its right side in the upper half (roughly y 60–270). Layered rolling hills fill the bottom, and the sky above carries the moon, sun or weather.
 
@@ -73,17 +71,6 @@ A handy technique from the woodpecker cards: one keyframe serves many pieces whe
 **Composition.** The art is cropped on every screen (`slice`), so the subject stays near the centre. In the squirrel cards it sits around x 130–300 and y 270–420, with the sky above it left fairly quiet. Supporting characters go to the sides of the ledge (around x 76 and x 318), smaller and simpler than the subject.
 
 **Supporting cast.** Small round birds (an ellipse body, a circle head, a triangle beak and a dot eye), snails, an owl, fireflies and moths. Built from even fewer shapes than the subject, they add a second story to the scene, often a joke the phrase picks up.
-
-**When asked for variations, add a funny extra to some of them.** Only when the request is to explore variations, and only in some of the set, not all: add a small animal or object, drawn smaller than the subject, that makes the scene funny. Examples:
-- a snail racing with a tiny headband, or a snail with a "turbo" leaf on its shell
-- a small bird trying to steal the acorn, or wearing the squirrel's scarf
-- a grumpy owl woken up by the noise, or a mouse holding an umbrella
-- a frog on a lily pad looking unimpressed
-- a ladybug sliding down the tail
-- a single sock or a teacup on a branch, with no explanation
-- a hedgehog that brought a cake
-
-Keep it off to the side (on the ledge ends or in a corner) so the main subject still leads, and let the phrase pick up the joke when it fits.
 
 ---
 
@@ -132,19 +119,17 @@ Design it once as a reusable rig, then vary it.
    - HU: `Még {n} nap.` (or éjszaka)
    - IT: `Ancora [un giorno|{n} giorni].` or `[Un giorno|{n} giorni].`
 
-   Night scenes count nights, the others days. Sometimes the count *is* the joke ("{n} acorns left to gather", "{n} leaves left", "{n} more days of cold hands"). Rarely a card skips the count (137); keep that for special cases.
+   Night scenes count nights, the others days. Sometimes the count *is* the joke ("{n} acorns left to gather", "{n} leaves left", "{n} more days of cold hands").
 2. **One or two short sentences** about the scene, around 40–90 characters in all.
 3. **Often a twist at the end:** a short punchline or a tender turn. For example, "So am I.", "Probably.", "I'd rather have you.", "Dreaming in your direction.", "Ready to sail."
 
 **Ingredients that work:**
 - understatement: "Nobody has noticed."
-- deadpan asides in brackets: "(The tree is not handling it well)."
-- sounds: "Awoo.", "Nyam nyam nyam", "Shhh.."
 - the scene mirroring a feeling: "The sky is blushing. So am I."
 
 **Translations are adaptations, not word for word.** Each language gets its own pun or rhythm (EN "Unbe-leaf-able", HU "Fa-ntasztikus", IT "Che foglia di arrivare!"). Each also keeps its own quotation marks: HU „…”, IT «…». Apostrophes are currently mixed, straight `'` and curly `’` about half and half; there is no rule yet.
 
-**Punctuation is calm.** Full stops and commas carry almost everything. Question marks, exclamation marks, smileys and ".." are each used once or a handful of times in the whole set, so they stand out when they appear. A deadpan aside in brackets appears twice. Most phrases fit in one or two lines; a few run to three on purpose.
+**Punctuation is calm.** Full stops and commas carry almost everything, and most phrases fit in one or two lines. The rarer touches are listed under *Occasional touches* in section 4.
 
 **Italian opening.** `[Un giorno|{n} giorni].` is a little more common (82 cards) than `Ancora [un giorno|{n} giorni].` (51). Both are fine.
 
@@ -153,3 +138,36 @@ Design it once as a reusable rig, then vary it.
 - Hungarian stays singular after numbers.
 - English and Italian need both forms.
 - Add a manual `\n` so that no word stands alone on a line, in any language, at any count from 0 to 30. Check this in the catalogue.
+
+---
+
+## 4. When asked for variations
+
+A variation set should spread out, not repeat itself. Each card in the set differs from the others in one or two clear ways, and together they cover several of the directions below. Everything in sections 1–3 still applies: the same character rig, moving decoration, the phrase rules.
+
+**Directions to explore** (mix them across the set):
+- **Funny:** the scene or the animal does something silly (a snail race, a stolen acorn, a slide down the trunk).
+- **Quirky and odd:** a surreal or unexplained detail that makes you look twice (a teacup on a branch, a moon you can sit on, a squirrel in a paper boat).
+- **Cute and tender:** sharing, cuddling, holding something precious, a blush, two animals close together.
+- **Baby animals:** a baby next to the main character (the same rig scaled down, with a bigger head and eye for its body), chicks peeking from a hole, an egg being watched.
+- **Expressions:** not only the default open eye. Smiling (a curved eye arc), sleepy (closed arc, zZz), surprised (white ring around the eye), grumpy (a low flat brow), shy (a pink cheek), cheeky (a wink), droopy and wet, proud.
+- **Accessories:** scarf, hat, nightcap, petals on the head, dressed up for an occasion.
+- **Prop:** a different thing to hold, often a light source.
+- **Setting, light and season:** time of day, palette, weather, and the type of moving decoration.
+
+**Funny extras.** In some cards of the set (not all), add a small animal or object, drawn smaller than the subject and off to the side (the ledge ends or a corner), that makes the scene funny. Let the phrase pick up the joke when it fits. Examples:
+- a snail racing with a tiny headband, or a snail with a "turbo" leaf on its shell
+- a small bird trying to steal the acorn, or wearing the squirrel's scarf
+- a grumpy owl woken up by the noise, or a mouse holding an umbrella
+- a frog on a lily pad looking unimpressed
+- a ladybug sliding down the tail
+- a single sock or a teacup on a branch, with no explanation
+- a hedgehog that brought a cake
+
+**Occasional touches.** These work because they are rare. Use them in a few cards, never in most:
+- **Another setting instead of the branch-and-trees frame:** rolling hills with a river (198, Balloon valley), a giant crescent moon to sit on (106, Moon rider), a cosy room with a round window (109, Sleepy burrow). Keep something dark along the bottom (a shading gradient or tree trunks) and the warm subject in the middle.
+- **A phrase without the count** (137), when the picture tells a little story of its own.
+- **A sound in the phrase:** "Awoo.", "Nyam nyam nyam", "Shhh.."
+- **A deadpan aside in brackets:** "(The tree is not handling it well)."
+- **A question, an exclamation, a smiley ":)" or ".."** in the phrase.
+- **A three-line phrase** on purpose.
