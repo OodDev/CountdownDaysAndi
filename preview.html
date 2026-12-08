@@ -142,6 +142,8 @@ const fitWord = () => {
   if (big.offsetWidth > room) big.style.fontSize = parseFloat(getComputedStyle(big).fontSize) * room / big.offsetWidth + 'px';
 };
 const timesBox = full.querySelector('.times');
+// built once, so the button you pressed keeps the focus and the arrow keys keep working
+timesBox.innerHTML = SLOTS.map((_, i) => `<button data-slot="${i}" aria-pressed="false"><span></span><small>${HOURS[i]}</small></button>`).join('');
 const showView = (n, slot) => {
   viewDay = n; viewSlot = slot;
   const num = grid[n][slot], c = byNumber[num], t = TEXT[lang];
@@ -157,7 +159,7 @@ const showView = (n, slot) => {
   fullText.textContent = `${n} ${Countdown.UI[lang].days(n)} · ${t.names[slot]}`;
   timesBox.setAttribute('aria-label', t.times);
   fitWord();
-  timesBox.innerHTML = SLOTS.map((_, i) => `<button data-slot="${i}" aria-pressed="${i === slot}">${t.names[i]}<small>${HOURS[i]}</small></button>`).join('');
+  timesBox.querySelectorAll('button').forEach((b, i) => { b.firstChild.textContent = t.names[i]; b.setAttribute('aria-pressed', i === slot); });
 };
 const openView = (n, slot) => {
   keep('preview-day', n);
@@ -185,12 +187,13 @@ full.onclick = e => {
   else if (!e.target.closest('button')) shut();   // anywhere else: the card or the empty space
 };
 full.oncancel = e => { e.preventDefault(); shut(); };
-full.onkeydown = e => {
+document.addEventListener('keydown', e => {
+  if (!full.open) return;
   const step = {ArrowLeft: -1, ArrowRight: 1}[e.key];
   if (!step || e.altKey || e.ctrlKey || e.metaKey) return;
   e.preventDefault();
   turn(step);
-};
+});
 // scroll or swipe sideways: next or previous time of day; up or down: back to the number page
 let spent = 0, from, done;
 full.onwheel = e => {
