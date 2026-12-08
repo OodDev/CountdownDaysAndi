@@ -160,7 +160,7 @@ dialog input[type=password]{display:block;width:100%;min-height:44px;margin-top:
 <button id="toggle" aria-controls="panel" aria-expanded="true"><i aria-hidden="true"></i><span>Hide controls</span></button>
 <div class="content">
 <section class="intro"><h2>Instructions</h2>
-<p class="hint">Type a card number under any card to change it. The menu under the number says how far: this day only, or this day and the following days. Changed cards get an orange outline, and your changes save themselves in this browser. Nothing goes live until you press Push.</p>
+<p class="hint">Type a card number under any card to change it. Double click a card to preview its day. The menu under the number says how far: this day only, or this day and the following days. Changed cards get an orange outline, and your changes save themselves in this browser. Nothing goes live until you press Push.</p>
 <button id="more" class="more" aria-expanded="false" aria-controls="detail">Show more detailed explanation</button>
 <div id="detail" class="detail" hidden>
 <ul>
@@ -254,7 +254,7 @@ const load = path => fetch(path, {cache: 'no-store'}).then(r => { if (!r.ok) thr
   const figure = (day, i) => {
     const n = work[day][i], c = byNumber[n], was = base[day][i];
     return `<figure data-day="${day}" data-slot="${i}" class="${n !== was ? 'changed' : ''}">
-      <div class="card" data-n="${n}" role="img" aria-label="Card ${n}, ${c.name}">${cardInner(day, c)}</div>
+      <div class="card" data-n="${n}" role="img" title="Double click to preview this day" aria-label="Card ${n}, ${c.name}">${cardInner(day, c)}</div>
       <figcaption><b>${SLOT_NAMES[i]}</b><span class="sub"><span class="nm">${c.name}</span><em class="was">${n !== was ? 'was ' + was : ''}</em></span></figcaption>
       <input class="num" type="number" min="1" step="1" inputmode="numeric" value="${n}" aria-label="Card number, ${day} days left, ${SLOT_NAMES[i]}">
       <select class="scope" title="This day only, or this day and the following days (towards day 0) that show the same card" aria-label="What to change, ${day} days left, ${SLOT_NAMES[i]}"><option value="day" selected>This day only</option><option value="run">This day and following</option></select>
@@ -402,11 +402,15 @@ const load = path => fetch(path, {cache: 'no-store'}).then(r => { if (!r.ok) thr
     full.setAttribute('aria-label', `${day} ${day === 1 ? 'day' : 'days'} left, ${SLOT_NAMES[slot]}: card ${n}, ${c.name}`);
     full.querySelectorAll('.times button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.slot === slot));
   };
+  const openView = (day, slot) => { showView(day, slot); full.showModal(); };
   list.addEventListener('click', e => {
     const b = e.target.closest('.preview');
-    if (!b) return;
-    showView(+b.dataset.day, Math.max(0, SLOTS.indexOf(Countdown.sceneFor(new Date()))));
-    full.showModal();
+    if (b) openView(+b.dataset.day, Math.max(0, SLOTS.indexOf(Countdown.sceneFor(new Date()))));
+  });
+  // double click on a picture opens that day, on that picture's time of day
+  list.addEventListener('dblclick', e => {
+    const fig = e.target.closest('.card')?.closest('figure');
+    if (fig) openView(+fig.dataset.day, +fig.dataset.slot);
   });
   full.onclick = e => {
     const time = e.target.closest('.times button');
