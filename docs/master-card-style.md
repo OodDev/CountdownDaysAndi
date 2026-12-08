@@ -10,7 +10,9 @@ The technical rules (file per card, viewBox, no text, catalogue steps) are in `A
 
 ## 1. Drawing style
 
-**Flat, soft, storybook vector.** Shapes are filled, with no outlines around bodies or objects. Depth comes from layered tones, gradients and glow, never from filters, blur or textures. Strokes are used only for things that really are lines: limbs, twigs, fur ticks, highlights, rain, rays. They nearly always have `stroke-linecap="round"`.
+**Flat, soft, storybook vector.** Shapes are filled, with no outlines around bodies or objects. Depth comes from layered tones, gradients and glow, not from textures.
+
+**Blur is for glows only.** About 20 cards, among them the default night card 136, soften big glows with CSS `style="filter:blur(5–14px)"`: a moon glow, a lamp halo, light pooling on the ground. That is part of the night look. Use it on a few large shapes, not on dozens: cards with many blurred shapes (108, 114) can stutter on phones. Card 53 once tried a painterly noise filter for brush-stroke edges. It was an early test, and the flat style replaced it. Strokes are used only for things that really are lines: limbs, twigs, fur ticks, highlights, rain, rays. They nearly always have `stroke-linecap="round"`.
 
 **Lettering is drawn, never typed.** Sometimes the art needs a mark that looks like letters: a sleepy zZz, a sign, a heart with initials. Draw it as paths, like the woodpecker zigzag `M0,0 h8 l-8,9 h8`, not as `<text>`. Cards load as images, so `<text>` falls back to each device's default font and looks different everywhere. Real words never go in the art (see `AGENTS.md`). Card 137 still uses `<text>` for its zZz; that one stays as it is.
 
@@ -27,7 +29,11 @@ The technical rules (file per card, viewBox, no text, catalogue steps) are in `A
 8. A foreground of overlapping lens-shaped leaves along the bottom edge, in 2–3 near-black tones of the scene colour.
 9. Weather on top (rain, snow, falling leaves, petals, mist), and sometimes a light colour wash or a dark gradient at the bottom to settle the mood.
 
-**Light and palette.** Each scene has one mood and one dominant hue family, and that family decides the time of day: lime and green for dawn, pink for sunrise, orange-plum for an autumn sunset, pale blue for frost and winter, navy or ink for night. The edges are always darker than the centre, so the eye lands on the subject. The subject keeps its own warm colours, which only lean a little toward the scene light. Glows are radial gradients that fade to opacity 0: candle, lamp, moon, fireflies. Highlights are lighter strokes at opacity .5–.8 laid along a shape, and shadows are simply a darker copy of a shape. Black is never pure: the darkest tones are tinted (`#140a05`, `#050c12`, `#1a1a1a`).
+**The branch-and-trees frame is the default, not a must.** Some of the best cards swap it for another setting: rolling hills with a river (198, Balloon valley), a giant crescent moon to sit on (106, Moon rider), a cosy room with a round window (109, Sleepy burrow). They still keep something dark along the bottom (a shading gradient or tree trunks) and the same warm subject in the middle.
+
+**Woodpecker layout.** A vertical trunk about 75 wide stands left of centre (around x 80–157) and runs the full height. The bird clings to its right side in the upper half (roughly y 60–270). Layered rolling hills fill the bottom, and the sky above carries the moon, sun or weather.
+
+**Light and palette.** Each scene has one mood and one dominant hue family, and that family decides the time of day: lime and green for dawn, pink for sunrise, orange-plum for an autumn sunset, pale blue for frost and winter, navy or ink for night. The edges are always darker than the centre, so the eye lands on the subject. The subject keeps its own warm colours, which only lean a little toward the scene light. Glows are radial gradients that fade to opacity 0: candle, lamp, moon, fireflies. Highlights are lighter strokes at opacity .5–.8 laid along a shape, and shadows are simply a darker copy of a shape. Visible black is never pure: the darkest tones are tinted (`#140a05`, `#050c12`, `#1a1a1a`). Pure `#000` appears only inside masks and in a bottom shading gradient at partial opacity.
 
 **Motion.** Everything breathes a little, nothing rushes. These are the common loops:
 
@@ -46,6 +52,8 @@ The technical rules (file per card, viewBox, no text, catalogue steps) are in `A
 
 Repeated elements get negative `animation-delay`s so they never move in step. Ambient motion is slow and small creatures are quick. One "character moment" per card (a blink, a smile, a peck with flying chips, rising zZz) is what makes it feel alive. Every file ends its `<style>` with the reduced-motion rule.
 
+A handy technique from the woodpecker cards: one keyframe serves many pieces when each piece sets its own path with CSS variables, e.g. `translate:var(--dx) var(--dy)` and `rotate:var(--rt,200deg)`, with `style="--dx:-30px;--dy:34px"` on each chip or leaf.
+
 **Composition.** The art is cropped on every screen (`slice`), so the subject stays near the centre. In the squirrel cards it sits around x 130–300 and y 270–420, with the sky above it left fairly quiet. Supporting characters go to the sides of the ledge (around x 76 and x 318), smaller and simpler than the subject.
 
 **Supporting cast.** Small round birds (an ellipse body, a circle head, a triangle beak and a dot eye), snails, an owl, fireflies and moths. Built from even fewer shapes than the subject, they add a second story to the scene, often a joke the phrase picks up.
@@ -57,6 +65,8 @@ Repeated elements get negative `animation-delay`s so they never move in step. Am
 The subject is a recurring character, not a new drawing every time. Keep its rig and proportions identical across cards. Vary the pose only a little, and tell the story through the **prop, the expression, the weather on it, an accessory, and the scene around it**.
 
 ### Squirrel (the main character)
+
+**Copy the rig, never redraw it.** All 76 squirrel cards use exactly the same body paths. A new scene moves or scales the whole squirrel group (for example `transform="translate(190 408) scale(0.9) translate(-195 -414)"`) and changes only the colours, the prop, the face details and what sits around it. Start from a default card (133–136).
 
 - **Pose:** sits on the branch ledge in profile, facing left. The big S-shaped tail curls up behind it on the right and sways from its base.
 - **Shapes and colours:** a rust-orange family. Body `#b8602a`, tail and haunch `#a9541f`, head `#bf672e`, darker limbs `#8e431a`, cream belly and muzzle `#f3dcb8`. Two pointed ears. The tail has a lighter highlight stroke along its inner curve and a fringe of short fur ticks.
@@ -73,7 +83,7 @@ The subject is a recurring character, not a new drawing every time. Keep its rig
 
 ### Other or new subjects
 
-Raccoons, a deer and people appear in older cards. A new subject should follow the same recipe:
+A deer and people appear in older cards. The raccoons (122–132) are disliked: don't use them as a reference or bring them back. A new subject should follow the same recipe:
 - a few large rounded shapes
 - 2–3 tones of one hue plus a cream accent
 - a profile or three-quarter view
@@ -87,7 +97,7 @@ Design it once as a reusable rig, then vary it.
 
 ## 3. The phrase
 
-**Voice:** the animal speaks in the first person to "you", the person being counted down to. It is witty and funny, with light puns (never more than one per phrase), and some phrases are romantic or dreamy. One phrase per card, and it belongs to *that* picture: it mentions what is in the scene (the snails, the snowman, the wet tail, the candle, the owl).
+**Voice:** two voices, used about equally. Sometimes the animal speaks in the first person ("I'm saving this acorn. Probably."), often to "you", the person being counted down to. Sometimes it is a narrator's remark about the scene ("Even the pond is holding its breath."). About a quarter of the phrases mention "you", and about a quarter say "I" or "my". It is witty and funny, with light puns (never more than one per phrase), and some phrases are romantic or dreamy. One phrase per card, and it belongs to *that* picture: it mentions what is in the scene (the snails, the snowman, the wet tail, the candle, the owl).
 
 **Shape:**
 1. **The count first,** in its own short sentence:
@@ -105,7 +115,11 @@ Design it once as a reusable rig, then vary it.
 - sounds: "Awoo.", "Nyam nyam nyam", "Shhh.."
 - the scene mirroring a feeling: "The sky is blushing. So am I."
 
-**Translations are adaptations, not word for word.** Each language gets its own pun or rhythm (EN "Unbe-leaf-able", HU "Fa-ntasztikus", IT "Che foglia di arrivare!"). Each also keeps its own typography: curly apostrophe ’, HU „…”, IT «…».
+**Translations are adaptations, not word for word.** Each language gets its own pun or rhythm (EN "Unbe-leaf-able", HU "Fa-ntasztikus", IT "Che foglia di arrivare!"). Each also keeps its own quotation marks: HU „…”, IT «…». Apostrophes are currently mixed, straight `'` and curly `’` about half and half; there is no rule yet.
+
+**Punctuation is calm.** Full stops and commas carry almost everything. Question marks, exclamation marks, smileys and ".." are each used once or a handful of times in the whole set, so they stand out when they appear. A deadpan aside in brackets appears twice. Most phrases fit in one or two lines; a few run to three on purpose.
+
+**Italian opening.** `[Un giorno|{n} giorni].` is a little more common (82 cards) than `Ancora [un giorno|{n} giorni].` (51). Both are fine.
 
 **Mechanics** (full rules in `AGENTS.md`):
 - `{n}` is the day word, and `[one|many]` follows the count.
