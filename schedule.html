@@ -113,8 +113,11 @@ figure.changed .card{box-shadow:0 0 0 3px #f8b400,0 0 28px 10px #f8b400c4}
 .times button small{display:block;font-size:12px;opacity:.7}
 .times button[aria-pressed=true]{background:#fff;color:#000;border-color:#fff}
 #full p{font-size:16px;text-align:center;padding:0 16px}
-/* where the language buttons are in the header */
-#full .lang{position:absolute;top:15px;right:24px}
+/* the language buttons sit on the card, as on the main website */
+#full .card .lang{position:absolute;top:4cqw;right:4cqw;display:flex;text-shadow:0 1px 8px #0008}
+#full .card .lang button{min-width:44px;min-height:44px;padding:0;font:500 14px Jost,system-ui,sans-serif;color:inherit;opacity:.65;text-shadow:inherit}
+#full .card .lang button[aria-pressed=true]{opacity:1;text-decoration:underline;text-underline-offset:5px}
+#full .card .lang button::after{display:none}
 h2 .today{font-size:14px;color:var(--bg);background:var(--fg);border-radius:99px;padding:2px 10px;margin-left:10px;vertical-align:middle}
 main{padding-bottom:120px}
 #bar{position:fixed;left:0;right:0;bottom:0;z-index:3;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 24px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
@@ -134,8 +137,7 @@ dialog .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;justify-content:
 dialog label{display:block;margin-top:16px;color:var(--soft);font-size:14px}
 dialog input[type=password]{display:block;width:100%;min-height:44px;margin-top:6px;padding:8px 10px;font:inherit;font-size:16px;color:var(--fg);background:transparent;border:1px solid var(--line);border-radius:10px}
 #pushMsg{margin-top:12px}
-@media (max-width:700px){#full .lang{top:12px;right:7px}
-  .intro{padding-inline:16px}
+@media (max-width:700px){.intro{padding-inline:16px}
   /* phone: status on one thin line, all five buttons in one row */
   #bar{padding:8px 12px calc(8px + env(safe-area-inset-bottom));gap:6px}
   #bar #statusText{flex:0 0 100%;font-size:14px;line-height:1.2}
@@ -192,7 +194,6 @@ dialog input[type=password]{display:block;width:100%;min-height:44px;margin-top:
   <div class="card" id="fullCard"></div>
   <p id="fullText"></p>
   <div class="times" role="group" aria-label="Time of day"></div>
-  <div class="lang" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="hu">HU</button><button data-lang="it">IT</button></div>
 </dialog>
 <dialog id="versionsDlg" aria-labelledby="versionsTitle">
   <h2 id="versionsTitle">Saved versions</h2>
@@ -397,7 +398,7 @@ const load = path => fetch(path, {cache: 'no-store'}).then(r => { if (!r.ok) thr
     const n = work[day][slot], c = byNumber[n];
     // keep the old picture until the new one has loaded, so there is no black flash
     const old = fullCard.querySelector('img');
-    fullCard.innerHTML = cardInner(day, c);
+    fullCard.innerHTML = cardInner(day, c) + `<div class="lang" role="group" aria-label="Language">${['en', 'hu', 'it'].map(l => `<button data-lang="${l}" aria-pressed="${l === lang}">${l.toUpperCase()}</button>`).join('')}</div>`;
     const next = live(n);
     if (!old) fullCard.prepend(next);
     else {
