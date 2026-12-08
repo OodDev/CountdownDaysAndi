@@ -102,6 +102,7 @@ main{padding-bottom:120px}
 #bar #statusText{margin-right:auto;min-width:0}
 #bar #statusText.warn{color:var(--mark)}
 #bar button,dialog button{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:99px}
+aside .fit{min-height:44px;margin-top:10px;padding:0 16px;border:1px solid var(--line);border-radius:99px}
 #bar button:disabled,dialog button:disabled{opacity:.4;cursor:default}
 #bar button.primary,dialog button.primary{background:var(--fg);color:var(--bg);border-color:var(--fg);font-weight:500}
 dialog{margin:auto;width:min(92vw,520px);max-height:86dvh;overflow:auto;padding:24px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--fg)}
@@ -135,7 +136,7 @@ dialog input[type=password]{display:block;width:100%;min-height:44px;margin-top:
 </header>
 <div class="layout">
 <aside id="panel" aria-label="View settings">
-  <section><h2>Zoom</h2><input id="zoom" type="range" min="150" max="520" step="10" value="150" aria-label="Zoom"></section>
+  <section><h2>Zoom</h2><input id="zoom" type="range" min="150" max="520" step="10" value="150" aria-label="Zoom"><button id="zoomAuto" class="fit">Fit to window</button></section>
   <section><h2>Background</h2><div class="swatches" role="group" aria-label="Background colour"><button data-theme="black" aria-label="Black background" title="Black" style="background:#000"></button><button data-theme="grey" aria-label="Grey background" title="#2a2d2e" style="background:#2a2d2e"></button><button data-theme="white" aria-label="White background" title="White" style="background:#fff"></button></div></section>
   <section><h2>Animations (turn off if slow)</h2><button id="motion" role="switch" aria-checked="true" aria-label="Animations"><i></i><span>On</span></button></section>
 </aside>
@@ -337,6 +338,7 @@ const load = path => fetch(path, {cache: 'no-store'}).then(r => { if (!r.ok) thr
   zoom.max = Math.max(520, fit());
   zoom.value = store('zoom') || fit();
   zoom.oninput = () => { auto = false; resize(); store('zoom', zoom.value); };
+  zoomAuto.onclick = () => { store('zoom', null); auto = true; refit(); };
   addEventListener('resize', refit);
   toggle.addEventListener('click', refit);
   resize();
