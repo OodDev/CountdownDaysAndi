@@ -378,6 +378,15 @@ const store = (key, value) => { try {
   zoom.oninput = () => { resize(); store('zoom', zoom.value); };
   resize();
   draw();
+  // the list is built by script, so the browser cannot restore the scroll position itself
+  history.scrollRestoration = 'manual';
+  const saved = +sessionStorage.getItem('scrollY');
+  if (saved && !location.hash) scrollTo(0, saved);
+  let saving;
+  addEventListener('scroll', () => {
+    clearTimeout(saving);
+    saving = setTimeout(() => sessionStorage.setItem('scrollY', scrollY), 100);
+  }, { passive: true });
 })(window.CARDS);
 </script>
 </body>
