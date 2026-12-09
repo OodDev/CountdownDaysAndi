@@ -30,7 +30,7 @@
 .spin{animation:spin linear infinite;transform-origin:0 0}@keyframes spin{to{rotate:360deg}}
 .sp{animation:sp linear infinite}@keyframes sp{0%{translate:84px 0;opacity:0}10%{opacity:1}88%{opacity:1}100%{translate:4px 0;opacity:0}}
 .still{display:none}
-.chest{animation:chest 10s ease-in-out infinite;transform-origin:166px 184px}@keyframes chest{50%{scale:1.065 1.006}}
+.chest{animation:chest 5s ease-in-out infinite;transform-origin:166px 184px}@keyframes chest{50%{scale:1.065 1.006}}
 .blow{animation:blow linear infinite}@keyframes blow{from{translate:0 -30px}to{translate:var(--dx) 670px}}
 .storm{animation:storm linear infinite}@keyframes storm{from{translate:-60px 0}to{translate:430px var(--dy)}}
 .calm{animation:calm linear infinite}@keyframes calm{from{translate:0 -20px}to{translate:14px 660px}}
