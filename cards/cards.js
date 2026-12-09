@@ -162,5 +162,6 @@ window.CARDS = [
 {"n": 218, "subject": "Bee", "name": "Beach holiday", "phrases": {"en": "[{n} day|{n} days].\nHoliday mode.\nNo flowers, no worries.", "hu": "Még {n} nap.\nNyaralás.\nVirág nincs, gond sincs.", "it": "[Un giorno|{n} giorni].\nModalità vacanza.\nNiente fiori, niente pensieri."}},
 {"n": 219, "subject": "Bee", "name": "Summit flag", "phrases": {"en": "[{n} day|{n} days].\nFlag planted.\nNow for the view.", "hu": "Még {n} nap.\nZászló kitűzve.\nJöhet a kilátás.", "it": "[Un giorno|{n} giorni].\nBandiera piantata.\nOra la vista."}},
 {"n": 220, "subject": "Bee", "name": "Northern lights", "phrases": {"en": "[{n} night|{n} nights].\nThe sky is dancing.\nI forgot to blink.", "hu": "Még {n} éjszaka.\nTáncol az ég.\nPislogni is elfelejtettem.", "it": "[Una notte|{n} notti].\nIl cielo balla.\nMi sono incantata."}},
-{"n": 221, "subject": "Bee", "name": "Frog taxi", "phrases": {"en": "[{n} day|{n} days].\nThe frog gives\nfree rides.", "hu": "Még {n} nap.\nA béka ingyen\nvisz el.", "it": "[Un giorno|{n} giorni].\nLa rana offre\npassaggi gratis."}}
+{"n": 221, "subject": "Bee", "name": "Frog taxi", "phrases": {"en": "[{n} day|{n} days].\nThe frog gives\nfree rides.", "hu": "Még {n} nap.\nA béka ingyen\nvisz el.", "it": "[Un giorno|{n} giorni].\nLa rana offre\npassaggi gratis."}},
+{"n": 222, "subject": "Woodpecker", "name": "Surprise snow", "phrases": {"en": "[{n} day|{n} days].\nWow, we have snow!\nIt is super cool!", "hu": "Még {n} nap.\nHú, hó van!\nSzuper menő!", "it": "[Un giorno|{n} giorni].\nWow, c'è la neve!\nÈ super figo!"}}
 ];
