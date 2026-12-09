@@ -163,5 +163,5 @@ window.CARDS = [
 {"n": 219, "subject": "Bee", "name": "Summit flag", "phrases": {"en": "[{n} day|{n} days].\nFlag planted.\nNow for the view.", "hu": "Még {n} nap.\nZászló kitűzve.\nJöhet a kilátás.", "it": "[Un giorno|{n} giorni].\nBandiera piantata.\nOra la vista."}},
 {"n": 220, "subject": "Bee", "name": "Northern lights", "phrases": {"en": "[{n} night|{n} nights].\nThe sky is dancing.\nI forgot to blink.", "hu": "Még {n} éjszaka.\nTáncol az ég.\nPislogni is elfelejtettem.", "it": "[Una notte|{n} notti].\nIl cielo balla.\nMi sono incantata."}},
 {"n": 221, "subject": "Bee", "name": "Frog taxi", "phrases": {"en": "[{n} day|{n} days].\nThe frog gives\nfree rides.", "hu": "Még {n} nap.\nA béka ingyen\nvisz el.", "it": "[Un giorno|{n} giorni].\nLa rana offre\npassaggi gratis."}},
-{"n": 222, "subject": "Woodpecker", "name": "Surprise snow", "phrases": {"en": "[{n} day|{n} days].\nWow, we have snow!\nSuper cool. Literally.", "hu": "Még {n} nap.\nHú, hó van!\nSzuper menő. És hűvös.", "it": "[Un giorno|{n} giorni].\nWow, c'è la neve!\nSuper figo. E freddo."}}
+{"n": 222, "subject": "Woodpecker", "name": "Surprise snow", "phrases": {"en": "[{n} day|{n} days].\nWow, we have snow!\nSnow is SOO cool.", "hu": "Még {n} nap.\nHú, hó van!\nA hó SZUPER menő.", "it": "[Un giorno|{n} giorni].\nWow, c'è la neve!\nLa neve è SUPER figa."}}
 ];
