@@ -171,3 +171,44 @@ A variation set should spread out, not repeat itself. Each card in the set diffe
 - **A deadpan aside in brackets:** "(The tree is not handling it well)."
 - **A question, an exclamation, a smiley ":)" or ".."** in the phrase.
 - **A three-line phrase** on purpose.
+
+## Saved effect: Snowstorm
+
+Reference: `cards/238.svg`. Ask for it by name ("add the snowstorm to card N").
+
+Wind blows left to right, the same way as scarves and anything else loose. Two layers of white circles, each looping around its own centre as it travels.
+
+CSS (inside the card's `<style>`, before the reduced-motion rule):
+
+```css
+.blow{animation:blow linear infinite}@keyframes blow{from{translate:0 -30px}to{translate:var(--dx) 670px}}
+.storm{animation:storm linear infinite}@keyframes storm{from{translate:-60px 0}to{translate:430px var(--dy)}}
+.spin{animation:spin linear infinite;transform-origin:0 0}@keyframes spin{to{rotate:360deg}}
+```
+
+One flake (the `cx` is the radius of the loop):
+
+```xml
+<g class="blow" style="animation-duration:8s;animation-delay:-3s;--dx:390px">
+  <g transform="translate(X 0)">
+    <g class="spin" style="animation-duration:1.8s;animation-delay:-1s">
+      <circle cx="16" r="2.2" fill="#fff" opacity=".85"/>
+    </g>
+  </g>
+</g>
+```
+
+A sideways flake is the same with `class="storm"`, `--dy` and `translate(0 Y)`.
+
+| | Falling (`blow`) | Sideways (`storm`) |
+|---|---|---|
+| Count | 130 | 40 |
+| Start | X from -390 to 360 | Y from 10 to 600 |
+| Travel time | 6–10s | 2.6–5s |
+| Drift | `--dx` 320–460px | `--dy` -70 to 110px |
+| Loop radius | 7–26 | 14–40 |
+| Loop time | 1.1–2.6s, one in three reversed | 0.8–1.7s |
+| Flake radius | 1.4–3.4 | 1.2–2.6 |
+| Opacity | .7–1 | .6–.95 |
+
+Give every flake a random negative delay so the storm is already running when the card opens.
