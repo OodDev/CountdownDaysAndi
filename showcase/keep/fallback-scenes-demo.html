@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>fallback-scenes.js: with and without</title>
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="../../styles.css">
 <style>
 body{display:block;overflow:auto;padding:24px;background:#16181d!important;font-family:system-ui,sans-serif}
 h1{font-size:20px;margin-bottom:6px}p.lead{max-width:70ch;color:#c8ccd4;line-height:1.5;margin-bottom:16px}
@@ -26,7 +26,7 @@ figcaption{margin-top:8px;font-size:14px;color:#c8ccd4;line-height:1.4}
 </div>
 <div class="row" id="row"></div>
 <p class="note" id="note"></p>
-<script src="fallback-scenes.js"></script>
+<script src="../../fallback-scenes.js"></script>
 <script>
 const slots=[['forest',133,'05:00–13:00'],['winter',134,'13:00–17:00'],['autumn',135,'17:00–21:00'],['night',136,'21:00–05:00']];
 const notes={
@@ -38,7 +38,7 @@ function show(m){
  document.getElementById('note').textContent=notes[m];
  document.getElementById('row').innerHTML=slots.map(([name,n,t])=>{
   let inner;
-  if(m==='card') inner=`<img src="cards/${n}.svg" alt="">`;
+  if(m==='card') inner=`<img src="../../cards/${n}.svg" alt="">`;
   else if(m==='scene') inner=`<svg viewBox="0 0 360 640" preserveAspectRatio="xMidYMid slice">${window.SCENES[name]()}</svg>`;
   else inner=`<div class="empty">TypeError: window.SCENES is undefined<br>(no art)</div>`;
   return `<figure><div class="frame">${inner}</div><figcaption>${name}<br>${t}${m==='card'?'<br>card '+n:''}</figcaption></figure>`;

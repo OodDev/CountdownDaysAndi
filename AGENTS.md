@@ -36,5 +36,9 @@ Scripts are classic (not modules) and load in order: `countdown.js`, `fallback-s
 - Phone first. Check 375×812 and a desktop width, all four scenes, and the longest words in all three languages.
 - Respect `prefers-reduced-motion`.
 - Use relative paths (GitHub Pages serves from a subfolder).
-- `prototypes/` is a local, git-ignored design archive. Do not ship or edit it.
+- Keep the top folder for the real site only. Design tries go in:
+  - `showcase/tries/`: small one-question tries (comparisons, before and after). Local, git-ignored.
+  - `showcase/keep/`: tries worth keeping. In git.
+  - `prototypes/`: bigger explorations with many rounds or their own scripts, one subfolder each. Local, git-ignored. Do not ship it or change older work in it.
+  Pages there are two folders down: load site files with `../../` (for example `../../cards/104.svg`). Note each new page in that folder's README.
 - Commit each major change. Push only when asked explicitly.

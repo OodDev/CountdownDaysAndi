@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Layout tuner</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:16px;background:#16181c;color:#eee;font:13px system-ui,sans-serif}
+#controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-bottom:10px}
+#compare{display:flex;gap:16px;margin-top:16px;overflow-x:auto;justify-content:safe center;align-items:flex-start}
+figure{margin:0;flex:none}
+figcaption{text-align:center;margin-bottom:6px}
+iframe{display:block;border:1px solid #444;background:#000}
+fieldset{border:1px solid #3a3d44;border-radius:8px;margin:0;min-width:0;padding:8px 10px}
+input[type=range]{width:100%;min-width:0}
+label{display:grid;grid-template-columns:62px 1fr 44px;gap:6px;align-items:center}
+output{text-align:right;font-variant-numeric:tabular-nums}
+button,select{font:inherit;padding:4px 8px}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+textarea{width:100%;height:170px;font:11px ui-monospace,monospace}
+p{color:#aaa;margin:0 0 10px}
+</style>
+</head>
+<body>
+<div>
+  <div class="row">
+    <select id="size" aria-label="Screen size">
+      <option value="375x812">Phone 375×812</option>
+      <option value="320x568">Small phone 320×568</option>
+      <option value="1280x800">Desktop 1280×800</option>
+    </select>
+    <select id="time" aria-label="Scene">
+      <option value="">Now</option>
+      <option value="2026-12-20T09:00">09:00</option>
+      <option value="2026-12-20T13:00">13:00</option>
+      <option value="2026-12-20T17:30">17:30</option>
+      <option value="2026-12-20T22:00">22:00</option>
+    </select>
+  </div>
+  <p>Drag an item in the preview, or use the sliders (arrow keys for fine steps). You can also edit the CSS box by hand. Nothing is saved to the site until the CSS is added to styles.css.</p>
+  <div id="controls"></div>
+</div>
+<div id="compare">
+  <figure><figcaption>Before</figcaption><iframe id="before" title="Before"></iframe></figure>
+  <figure><figcaption>After (drag here)</figcaption><iframe id="view" title="After"></iframe></figure>
+</div>
+<div style="margin-top:16px">
+  <div class="row"><button id="copy">Copy CSS</button><button id="reset">Reset all</button></div>
+  <textarea id="css" spellcheck="false" aria-label="CSS" placeholder="/* no changes yet */"></textarea>
+</div>
+<script>
+(() => {
+  // x and size use cqw, y and gaps use cqh, so a nudge scales with the card
+  const ITEMS = [
+    {id: 'nav', name: 'Language buttons', sel: 'header nav'},
+    {id: 'big', name: 'Big number', sel: '#big'},
+    {id: 'line', name: 'Phrase', sel: '#line', gap: '0px'},
+    {id: 'dl', name: 'Circles', sel: 'dl', gap: '2cqh'},
+    {id: 'all', name: 'Whole text block', sel: '.count'}
+  ];
+  const $ = id => document.getElementById(id);
+  const view = $('view');
+  // the CSS box is the source of truth: sliders read it and write back to it
+  let text = '';
+  try { text = localStorage.getItem('tune-css') || ''; } catch {}
+  const round = n => Math.round(n * 10) / 10;
+  const base = item => parseFloat(item.gap) || 0;
+
+  function parse() {
+    const sheet = new CSSStyleSheet();
+    sheet.replaceSync(text);
+    return sheet;
+  }
+  const rulesFor = (sheet, item) => [...sheet.cssRules].filter(r => r.selectorText === item.sel);
+
+  function get(item, sheet = parse()) {
+    const read = prop => rulesFor(sheet, item).map(r => r.style.getPropertyValue(prop)).filter(Boolean).pop() || '';
+    const [x, y] = read('translate').split(' ').map(n => parseFloat(n) || 0);
+    const margin = read('margin-top').match(/-?[\d.]+(?=cqh)/g);
+    return {
+      x: x || 0, y: y || 0,
+      size: Math.round((parseFloat(read('scale')) || 1) * 100),
+      gap: margin ? round(margin.reduce((sum, n) => sum + Number(n), 0) - base(item)) : 0
+    };
+  }
+
+  function set(item, changes) {
+    const sheet = parse(), v = {...get(item, sheet), ...changes};
+    let rule = rulesFor(sheet, item).pop();
+    if (!rule) rule = sheet.cssRules[sheet.insertRule(`${item.sel}{}`, sheet.cssRules.length)];
+    const put = (prop, value) => value ? rule.style.setProperty(prop, value) : rule.style.removeProperty(prop);
+    if ('x' in changes || 'y' in changes) put('translate', v.x || v.y ? `${v.x}cqw ${v.y}cqh` : '');
+    if ('size' in changes) put('scale', v.size === 100 ? '' : String(v.size / 100));
+    if ('gap' in changes) put('margin-top', v.gap ? `calc(${item.gap} + ${v.gap}cqh)` : '');
+    text = [...sheet.cssRules].filter(r => !r.style || r.style.length).map(r => r.cssText).join('\n');
+    $('css').value = text;
+    update();
+  }
+
+  function update() {
+    const doc = view.contentDocument;
+    if (doc?.head) {
+      let style = doc.getElementById('tune');
+      if (!style) { style = doc.createElement('style'); style.id = 'tune'; doc.head.append(style); }
+      style.textContent = text;
+    }
+    const sheet = parse();
+    document.querySelectorAll('input[data-item]').forEach(input => {
+      input.value = get(ITEMS.find(i => i.id === input.dataset.item), sheet)[input.dataset.prop];
+      input.nextElementSibling.textContent = input.value;
+    });
+    try { localStorage.setItem('tune-css', text); } catch {}
+  }
+
+  for (const item of ITEMS) {
+    const box = document.createElement('fieldset');
+    box.innerHTML = `<legend>${item.name}</legend>`;
+    const sliders = [['x', 'Left/right', -30, 30], ['y', 'Up/down', -30, 30], ['size', 'Size %', 50, 160]];
+    if (item.gap) sliders.push(['gap', 'Space above', -3, 12]);
+    for (const [prop, name, min, max] of sliders) {
+      box.insertAdjacentHTML('beforeend', `<label>${name}<input type="range" data-item="${item.id}" data-prop="${prop}" min="${min}" max="${max}" step="${prop === 'size' ? 1 : .2}"><output></output></label>`);
+    }
+    const center = document.createElement('button');
+    center.textContent = 'Center';
+    center.onclick = () => { set(item, {x: 0}); };
+    if (item.id !== 'nav') box.append(center);
+    $('controls').append(box);
+  }
+
+  $('controls').addEventListener('input', e => {
+    set(ITEMS.find(i => i.id === e.target.dataset.item), {[e.target.dataset.prop]: Number(e.target.value)});
+  });
+
+  $('css').addEventListener('input', () => { text = $('css').value; update(); });
+
+  // drag inside the preview
+  view.addEventListener('load', () => {
+    const doc = view.contentDocument;
+    let drag = null;
+    doc.addEventListener('pointerdown', e => {
+      if (e.target.closest('button')) return;
+      const item = ITEMS.find(i => i.id !== 'all' && e.target.closest(i.sel));
+      if (!item) return;
+      e.preventDefault();
+      const v = get(item), card = doc.getElementById('card');
+      drag = {item, x: e.clientX, y: e.clientY, vx: v.x, vy: v.y, w: card.clientWidth, h: card.clientHeight};
+      e.target.setPointerCapture(e.pointerId);
+    });
+    doc.addEventListener('pointermove', e => {
+      if (!drag) return;
+      set(drag.item, {
+        x: round(drag.vx + (e.clientX - drag.x) / drag.w * 100),
+        y: round(drag.vy + (e.clientY - drag.y) / drag.h * 100)
+      });
+    });
+    doc.addEventListener('pointerup', () => drag = null);
+    doc.addEventListener('pointercancel', () => drag = null);
+    update();
+  });
+
+  function load() {
+    const [w, h] = $('size').value.split('x');
+    for (const frame of [$('before'), view]) {
+      frame.width = w;
+      frame.height = h;
+      frame.src = '../../index.html' + ($('time').value ? '?now=' + $('time').value : '');
+    }
+  }
+  $('size').onchange = $('time').onchange = load;
+  $('reset').onclick = () => { text = $('css').value = ''; update(); };
+  $('copy').onclick = async () => {
+    try { await navigator.clipboard.writeText($('css').value); $('copy').textContent = 'Copied'; }
+    catch { $('css').select(); $('copy').textContent = 'Press ⌘C'; }
+    setTimeout(() => $('copy').textContent = 'Copy CSS', 1500);
+  };
+  $('css').value = text;
+  load();
+  update();
+})();
+</script>
+</body>
+</html>

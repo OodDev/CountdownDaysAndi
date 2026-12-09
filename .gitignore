@@ -1,5 +1,6 @@
 prototypes/
+showcase/tries/
 .claude/
 .DS_Store
-Prompt Per chiedere*.txt
 docs/prompt-visual-editor-page.md
+docs/instructions to change time for countdown.md
