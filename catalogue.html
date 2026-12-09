@@ -381,7 +381,10 @@ const store = (key, value) => { try {
   // the list is built by script, so the browser cannot restore the scroll position itself
   history.scrollRestoration = 'manual';
   const saved = +sessionStorage.getItem('scrollY');
-  if (saved && !location.hash) scrollTo(0, saved);
+  // catalogue.html#222 opens straight at card 222
+  const target = /^#\d+$/.test(location.hash) && list.querySelector(`.card[data-n="${location.hash.slice(1)}"]`);
+  if (target) target.scrollIntoView({ block: 'center' });
+  else if (saved && !location.hash) scrollTo(0, saved);
   let saving;
   addEventListener('scroll', () => {
     clearTimeout(saving);
