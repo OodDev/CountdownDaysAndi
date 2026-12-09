@@ -174,7 +174,7 @@ A variation set should spread out, not repeat itself. Each card in the set diffe
 
 ## Saved effect: Snowstorm
 
-Reference: `cards/238.svg`. Ask for it by name ("add the snowstorm to card N").
+Reference: `cards/239.svg`. Ask for it by name ("add the snowstorm to card N").
 
 Wind blows left to right, the same way as scarves and anything else loose. Two layers of white circles, each looping around its own centre as it travels.
 
