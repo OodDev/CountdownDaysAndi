@@ -116,6 +116,14 @@ const words = () => {
 const setLang = to => { keep('lang', lang = to); words(); if (full.open) showView(viewDay, viewSlot); };
 document.querySelector('#pick > .lang').onclick = e => { const b = e.target.closest('[data-lang]'); if (b) setLang(b.dataset.lang); };
 words();
+// in the field too, up goes one day closer (15 → 14), the reverse of the browser's own arrows
+day.onkeydown = e => {
+  const jump = {ArrowUp: -1, ArrowDown: 1}[e.key];
+  if (!jump || e.altKey || e.ctrlKey || e.metaKey) return;
+  e.preventDefault();
+  const n = Countdown.parseDay(day.value, lastDay);
+  if (n !== null) day.value = Math.min(lastDay, Math.max(0, n + jump));
+};
 pickForm.onsubmit = async e => {
   e.preventDefault();
   await ready.catch(() => {});
