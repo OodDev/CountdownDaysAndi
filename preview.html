@@ -191,11 +191,16 @@ full.onclick = e => {
 };
 full.oncancel = e => { e.preventDefault(); shut(); };
 document.addEventListener('keydown', e => {
-  if (!full.open) return;
+  if (!full.open || e.altKey || e.ctrlKey || e.metaKey) return;
   const step = {ArrowLeft: -1, ArrowRight: 1}[e.key];
-  if (!step || e.altKey || e.ctrlKey || e.metaKey) return;
+  const jump = {ArrowUp: -1, ArrowDown: 1}[e.key];   // up: one day closer (15 → 14)
+  if (!step && !jump) return;
   e.preventDefault();
-  turn(step);
+  if (step) return turn(step);
+  const n = viewDay + jump;
+  if (closing || n < 0 || n > lastDay) return;
+  day.value = n;
+  openView(n, viewSlot);   // same time of day
 });
 // scroll or swipe sideways: next or previous time of day; up or down: back to the number page
 let spent = 0, from, done;
