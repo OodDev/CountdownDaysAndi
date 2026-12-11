@@ -170,7 +170,7 @@ const openView = (n, slot) => {
   if (!full.open) { full.showModal(); fitWord(); }
   history.replaceState(null, '', '?day=' + n);   // a refresh opens the same day
 };
-// click, scroll up or down, or Esc: fade away, then close (at once if animations are reduced)
+// click or tap, scroll up or down, or Esc: fade away, then close (at once if animations are reduced)
 let closing = false;
 const shut = () => {
   if (closing) return;
@@ -189,6 +189,12 @@ full.onclick = e => {
   else if (time) showView(viewDay, +time.dataset.slot);
   else if (!e.target.closest('button')) shut();   // anywhere else: the card or the empty space
 };
+const move = jump => {
+  const n = viewDay + jump;
+  if (closing || n < 0 || n > lastDay) return;
+  day.value = n;
+  openView(n, viewSlot);   // same time of day
+};
 full.oncancel = e => { e.preventDefault(); shut(); };
 document.addEventListener('keydown', e => {
   if (!full.open || e.altKey || e.ctrlKey || e.metaKey) return;
@@ -196,13 +202,10 @@ document.addEventListener('keydown', e => {
   const jump = {ArrowUp: -1, ArrowDown: 1}[e.key];   // up: one day closer (15 → 14)
   if (!step && !jump) return;
   e.preventDefault();
-  if (step) return turn(step);
-  const n = viewDay + jump;
-  if (closing || n < 0 || n > lastDay) return;
-  day.value = n;
-  openView(n, viewSlot);   // same time of day
+  step ? turn(step) : move(jump);
 });
-// scroll or swipe sideways: next or previous time of day; up or down: back to the number page
+// scroll or swipe sideways: next or previous time of day
+// up or down: a swipe changes the day (up: 14 → 15), a scroll goes back to the number page
 let spent = 0, from, done;
 full.onwheel = e => {
   if (Math.abs(e.deltaY) >= Math.abs(e.deltaX)) return shut();
@@ -216,7 +219,7 @@ full.addEventListener('touchmove', e => {
   const dx = e.touches[0].clientX - from.clientX, dy = e.touches[0].clientY - from.clientY;
   if (Math.max(Math.abs(dx), Math.abs(dy)) < 12) return;
   done = true;
-  Math.abs(dx) > Math.abs(dy) ? turn(dx < 0 ? 1 : -1) : shut();
+  Math.abs(dx) > Math.abs(dy) ? turn(dx < 0 ? 1 : -1) : move(dy < 0 ? 1 : -1);
 }, {passive: true});
 full.addEventListener('close', () => {
   fullCard.innerHTML = '';
