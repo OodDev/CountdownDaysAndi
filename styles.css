@@ -3,12 +3,21 @@ body{min-height:100vh;min-height:100dvh;display:grid;place-items:center;overflow
 body[data-scene=winter]{background:#8499ae}
 body[data-scene=autumn]{background:#1e0c05}
 body[data-scene=night]{background:#05071a}
+/* glow and edge colours per scene (--k lifts the glow on the light winter background) */
+body{--tint:#2f6b4a;--a:#2f9e6a;--b:#a8f0c4;--k:1}
+body[data-scene=winter]{--tint:#fff;--a:#2f5f98;--b:#fff;--k:2.4}
+body[data-scene=autumn]{--tint:#c4601f;--a:#d9701f;--b:#ffc27a}
+body[data-scene=night]{--tint:#3a4aa8;--a:#4a5ee0;--b:#a9b8ff}
+@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes spin{to{--ang:360deg}}
 
 /* phone first: the scene is the screen */
 #card{position:fixed;inset:0;overflow:hidden;container-type:size}
 /* anything wider or landscape: a centred 9:16 card */
 @media (min-width:600px),(orientation:landscape){
-  #card{position:relative;inset:auto;height:min(92dvh,170vw);aspect-ratio:9/16;border-radius:20px;box-shadow:0 24px 60px #0006}
+  #card{position:relative;inset:auto;height:min(92dvh,170vw);aspect-ratio:9/16;border-radius:20px;box-shadow:0 0 150px 24px color-mix(in srgb,var(--tint) calc(30% * var(--k)),transparent)}
+  /* thin edge of light turning slowly around the card */
+  #card::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:conic-gradient(from var(--ang),#ffffff26 0 50%,var(--a) 72%,var(--b) 92%,#ffffff26);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:spin 10s linear infinite}
 }
 
 #art img{object-fit:cover;transition:opacity 1.2s}
@@ -30,7 +39,7 @@ dl{display:grid;grid-template-columns:repeat(3,1fr);margin-top:2.7cqh;padding:0 
 dd{width:max(40px,min(12cqw,6.6cqh));aspect-ratio:1;margin:0 auto 5px;border:1px solid #fff;border-radius:50%;display:grid;place-items:center;font-size:max(13px,min(3.75cqw,2.2cqh));font-variant-numeric:tabular-nums}
 dt{font-size:max(11px,min(2.9cqw,1.7cqh));letter-spacing:.06em}
 
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
 
 /* art animations */
 .twinkle{animation:tw 3s ease-in-out infinite}@keyframes tw{50%{opacity:.2}}
