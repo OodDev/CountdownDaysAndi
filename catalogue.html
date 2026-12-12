@@ -125,13 +125,14 @@ aside{position:static;width:auto;height:auto;padding:16px;gap:28px;border-right:
 <div class="layout">
 <aside id="panel" aria-label="View settings">
   <section><h2>Zoom</h2><input id="zoom" type="range" min="150" max="520" step="10" value="150" aria-label="Zoom"></section>
+  <section><h2>Day</h2><input id="dayNo" type="number" inputmode="numeric" min="0" max="365" step="1" value="1" aria-label="Number of days left"></section>
   <section><h2>Show</h2><div class="view" role="group" aria-label="Which cards to show"><button data-view="all" aria-pressed="true">All<span id="count"></span></button><button data-view="favourites" aria-pressed="false">★ Favourites<span id="total"></span></button></div></section>
   <section><h2>Background</h2><div class="swatches" role="group" aria-label="Background colour"><button data-theme="black" aria-label="Black background" title="Black" style="background:#000"></button><button data-theme="grey" aria-label="Grey background" title="#2a2d2e" style="background:#2a2d2e"></button><button data-theme="white" aria-label="White background" title="White" style="background:#fff"></button></div></section>
   <section><h2>Animations (turn off if slow)</h2><button id="motion" role="switch" aria-checked="true" aria-label="Animations"><i></i><span>On</span></button></section>
 </aside>
 <button id="toggle" aria-controls="panel" aria-expanded="true"><i aria-hidden="true"></i><span>Hide controls</span></button>
 <div class="content">
-<p class="hint">Click a card to star it. Double click to see it large, click or scroll up or down to close, scroll or swipe sideways for the next card. More tools int he control panel.</p>
+<p class="hint">Click a card to star it. <b>Double click</b> to see it large, click or scroll up or down to close, scroll or <b>swipe</b> sideways for the next card. More tools int he <b>control panel</b>.</p>
 <main id="list"></main>
 </div>
 </div>
@@ -178,14 +179,14 @@ const store = (key, value) => { try {
   const placed = new Set(SECTIONS.flatMap(s => s[2]));
   const sections = [...SECTIONS, ['New', '', cards.map(c => c.n).filter(n => !placed.has(n))]];
   const favourites = new Set(store('stars') || []);
-  let lang = store('lang') in Countdown.UI ? store('lang') : 'en', only = false;
+  let lang = store('lang') in Countdown.UI ? store('lang') : 'en', only = false, days = 1;   // days left shown on every card; starts at 1
 
   const figure = c => {
     const ui = Countdown.UI[lang];
     return `<figure><button class="card" data-n="${c.n}" aria-pressed="${favourites.has(c.n)}" aria-label="Favourite card ${c.n}, ${c.name}" title="Click to star, double click to view">
       <span class="star">${favourites.has(c.n) ? '★' : '☆'}</span>
-      <span class="count"><span class="big${/[gjpqy]/i.test(Countdown.word(lang, 1)) ? ' tail' : ''}">${Countdown.word(lang, 1)}.</span><span class="phrase">${Countdown.fillLine(lang, c.phrases[lang], 1)}</span>
-      <span class="circles"><span><b>1</b>${ui.days(1)}</span><span><b>24</b>${ui.hours(24)}</span><span><b>1</b>${ui.wish}</span></span></span>
+      <span class="count"><span class="big${/[gjpqy]/i.test(Countdown.word(lang, days)) ? ' tail' : ''}">${Countdown.word(lang, days)}.</span><span class="phrase">${Countdown.fillLine(lang, c.phrases[lang], days)}</span>
+      <span class="circles"><span><b>${days}</b>${ui.days(days)}</span><span><b>${days * 24}</b>${ui.hours(days * 24)}</span><span><b>1</b>${ui.wish}</span></span></span>
     </button><figcaption><b>${c.n}</b>${c.name}</figcaption></figure>`;
   };
 
@@ -354,6 +355,13 @@ const store = (key, value) => { try {
     document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === view));
     draw();
     scrollTo(0, 0);
+  };
+  // the Day box in the panel: every card shows that many days left
+  dayNo.oninput = () => {
+    const n = Countdown.parseDay(dayNo.value, 365);
+    if (n === null || n === days) return;
+    days = n; draw();
+    if (full.open) { shown = list.querySelector(`.card[data-n="${shown.dataset.n}"]`); full.querySelector('.count').innerHTML = shown.querySelector('.count').innerHTML; }
   };
   const speak = to => {
     if (!to) return;

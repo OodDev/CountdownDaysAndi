@@ -84,9 +84,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 const SLOTS = ['forest', 'winter', 'autumn', 'night'];
 const HOURS = ['05–13', '13–17', '17–21', '21–05'];
 const TEXT = {
-  en: {ask: 'Which day?', go: 'Preview', bad: max => `Enter a number from 0 to ${max}`, times: 'Time of day', names: ['Forest', 'Winter', 'Autumn', 'Night']},
-  hu: {ask: 'Melyik nap?', go: 'Megnézem', bad: max => `Írj be egy számot 0 és ${max} között`, times: 'Napszak', names: ['Erdő', 'Tél', 'Ősz', 'Éjszaka']},
-  it: {ask: 'Quale giorno?', go: 'Vedi', bad: max => `Inserisci un numero da 0 a ${max}`, times: 'Momento del giorno', names: ['Foresta', 'Inverno', 'Autunno', 'Notte']}
+  en: {ask: 'Which day?', go: 'Preview', bad: max => `Enter a number from 0 to ${max}`, times: 'Time of day', card: 'Card', names: ['Forest', 'Winter', 'Autumn', 'Night']},
+  hu: {ask: 'Melyik nap?', go: 'Megnézem', bad: max => `Írj be egy számot 0 és ${max} között`, times: 'Napszak', card: 'Kártya', names: ['Erdő', 'Tél', 'Ősz', 'Éjszaka']},
+  it: {ask: 'Quale giorno?', go: 'Vedi', bad: max => `Inserisci un numero da 0 a ${max}`, times: 'Momento del giorno', card: 'Carta', names: ['Foresta', 'Inverno', 'Autunno', 'Notte']}
 };
 const keep = (key, value) => { try { return value === undefined ? localStorage.getItem(key) : localStorage.setItem(key, value); } catch { return null; } };
 let lang = keep('lang') in TEXT ? keep('lang') : 'en';
@@ -167,7 +167,7 @@ const showView = (n, slot) => {
     fullCard.prepend(old);
     next.decode().catch(() => {}).then(() => { if (viewDay === n && viewSlot === slot) old.replaceWith(next); });
   }
-  fullText.textContent = `${n} ${Countdown.UI[lang].days(n)} · ${t.names[slot]}`;
+  fullText.textContent = `${t.names[slot]} · ${t.card} ${num}`;
   timesBox.setAttribute('aria-label', t.times);
   fitWord();
   timesBox.querySelectorAll('button').forEach((b, i) => { b.firstChild.textContent = t.names[i]; b.setAttribute('aria-pressed', i === slot); });
@@ -259,17 +259,18 @@ if (!reduced) {
       om: 3 + rr() * 3.5, th: rr() * 6.28, k: 0, sz: 1,
       R: leaf ? 6 + rr() * 36 : 3 + rr() * 11};                          // its own circle size in px
   });
-  let gusts = [], eddies = [], nextEddy = 1, nextGust = 2, t = 0, last = performance.now();
+  let gusts = [], eddies = [], gustEnd = -Infinity, nextEddy = 1, nextGust = 2, t = 0, last = performance.now();
   const gust = u0 => gusts.reduce((a, g) => { const u = (u0 - g.t0) / g.len; return u > 0 && u < 1 ? a + g.k * Math.sin(Math.PI * u) ** 2 : a; }, 0);
   const tick = now => {
     requestAnimationFrame(tick);
     const dt = Math.min(.05, (now - last) / 1000); last = now;
     if (full.open || document.hidden) return;                            // only while the number page is seen
     t += dt;
-    if (t > nextGust) { gusts = gusts.filter(g => t < g.t0 + g.len); gusts.push({t0: t, len: 2 + rr() * 3, k: 1.2 + rr() * 2}); nextGust = t + 4 + rr() * 8; }
+    if (t > nextGust) { gusts = gusts.filter(g => t < g.t0 + g.len); const len = 2 + rr() * 3; gusts.push({t0: t, len, k: 1.2 + rr() * 2}); gustEnd = t + len; nextGust = t + 4 + rr() * 8; }
     const w = .3 + .15 * Math.sin(t * .4) + gust(t);                     // calm breeze plus gusts
     const W = innerWidth, H = innerHeight;
-    if (t > nextEddy) { const size = .3 + rr() * 2.2; eddies.push({x: rr() * W, y: rr() * H, size, rad: 45 + size * 60 + rr() * 50, t0: t, len: 1.8 + rr() * 2.4, dir: rr() < .5 ? -1 : 1}); nextEddy = t + .12 + rr() * .55; }
+    if (t > nextEddy && t < gustEnd + 3) {   // whirls only during a gust and for 3 seconds after it
+      const size = .3 + rr() * 2.2; eddies.push({x: rr() * W, y: rr() * H, size, rad: 45 + size * 60 + rr() * 50, t0: t, len: 1.8 + rr() * 2.4, dir: rr() < .5 ? -1 : 1}); nextEddy = t + .12 + rr() * .55; }
     eddies = eddies.filter(e => t < e.t0 + e.len);
     for (const a of P) {
       const tx = a.depth * (25 + 95 * w), ty = a.sink + w * 4 * a.depth * Math.sin(a.ph + t * .15);
