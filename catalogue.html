@@ -38,6 +38,7 @@ aside{position:sticky;top:var(--top,62px);flex:none;width:248px;height:calc(100d
 .content{flex:1;min-width:0}
 aside h2{font-weight:400;font-size:14px;color:var(--soft);margin:0 0 10px}
 #dayNo{width:100%;box-sizing:border-box;padding:10px 12px;font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:8px}
+#dayNo::-webkit-inner-spin-button,#dayNo::-webkit-outer-spin-button{-webkit-appearance:none}#dayNo{-moz-appearance:textfield}
 input[type=range]{width:100%;accent-color:var(--fg)}
 #motion{display:flex;align-items:center;gap:10px}
 #motion i{width:40px;height:22px;border-radius:99px;background:var(--line);padding:3px}
@@ -363,6 +364,16 @@ const store = (key, value) => { try {
     if (n === null || n === days) return;
     days = n; draw();
     if (full.open) { shown = list.querySelector(`.card[data-n="${shown.dataset.n}"]`); full.querySelector('.count').innerHTML = shown.querySelector('.count').innerHTML; }
+  };
+  // up goes one day closer (15 → 14), the reverse of the browser's own arrows
+  dayNo.onkeydown = e => {
+    const jump = {ArrowUp: -1, ArrowDown: 1}[e.key];
+    if (!jump || e.altKey || e.ctrlKey || e.metaKey) return;
+    e.preventDefault();
+    const n = Countdown.parseDay(dayNo.value, 365);
+    if (n === null) return;
+    dayNo.value = Math.min(365, Math.max(0, n + jump));
+    dayNo.oninput();
   };
   const speak = to => {
     if (!to) return;
