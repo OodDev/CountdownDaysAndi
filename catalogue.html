@@ -8,7 +8,7 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{--bg:#000;--fg:#f4f4f4;--soft:#a6abad;--line:#ffffff26;--hover:#ffffff17;--star:#ffd75e;--w:150px;color-scheme:dark}
-:root[data-bg=grey]{--bg:#2a2d2e;--soft:#b4babc}
+:root[data-bg=grey]{--bg:#1d1f20;--soft:#b4babc}
 :root[data-bg=white]{--bg:#fff;--fg:#151718;--soft:#5d6466;--line:#0000002b;--hover:#0000000f;color-scheme:light}
 html{scroll-padding-top:96px}
 body{background:var(--bg);color:var(--fg);font:400 16px/1.4 Jost,system-ui,sans-serif}
@@ -129,7 +129,7 @@ aside{position:static;width:auto;height:auto;padding:16px;gap:28px;border-right:
   <section><h2>Zoom</h2><input id="zoom" type="range" min="150" max="520" step="10" value="150" aria-label="Zoom"></section>
   <section><h2>Day</h2><input id="dayNo" type="number" inputmode="numeric" min="0" max="365" step="1" value="1" aria-label="Number of days left"></section>
   <section><h2>Show</h2><div class="view" role="group" aria-label="Which cards to show"><button data-view="all" aria-pressed="true">All<span id="count"></span></button><button data-view="favourites" aria-pressed="false">★ Favourites<span id="total"></span></button></div></section>
-  <section><h2>Background</h2><div class="swatches" role="group" aria-label="Background colour"><button data-theme="black" aria-label="Black background" title="Black" style="background:#000"></button><button data-theme="grey" aria-label="Grey background" title="#2a2d2e" style="background:#2a2d2e"></button><button data-theme="white" aria-label="White background" title="White" style="background:#fff"></button></div></section>
+  <section><h2>Background</h2><div class="swatches" role="group" aria-label="Background colour"><button data-theme="black" aria-label="Black background" title="Black" style="background:#000"></button><button data-theme="grey" aria-label="Grey background" title="#1d1f20" style="background:#1d1f20"></button><button data-theme="white" aria-label="White background" title="White" style="background:#fff"></button></div></section>
   <section><h2>Animations (turn off if slow)</h2><button id="motion" role="switch" aria-checked="true" aria-label="Animations"><i></i><span>On</span></button></section>
 </aside>
 <button id="toggle" aria-controls="panel" aria-expanded="true"><i aria-hidden="true"></i><span>Hide controls</span></button>
