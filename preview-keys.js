@@ -15,10 +15,10 @@ style.textContent = `@property --a0{syntax:"<angle>";inherits:false;initial-valu
  background:conic-gradient(from var(--a0),rgba(255,255,255,.14) 0 45%,#d9701f 72%,#ffc27a 92%,rgba(255,255,255,.14));
  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
  animation:keys-spin 6s linear infinite}
-#keys button{min-height:44px;padding:0 14px;border:0;border-radius:22px;background:rgba(255,255,255,.06);color:#fff;font:500 12px system-ui;letter-spacing:.01em;text-align:left;cursor:pointer;text-shadow:0 1px 4px rgba(0,0,0,.3);transition:background .2s}
-#keys button:hover{background:rgba(255,255,255,.14)}
+#keys button{min-height:44px;padding:0 14px;border:1px solid rgba(255,255,255,.22);border-radius:22px;background:rgba(255,255,255,.06);color:#fff;font:500 12px system-ui;letter-spacing:.01em;text-align:left;cursor:pointer;text-shadow:0 1px 4px rgba(0,0,0,.3);transition:background .2s}
+#keys button:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.4)}
 #keys button small{font:400 12px system-ui;opacity:.65;margin-left:5px}
-#keys button.on{background:rgba(255,255,255,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
+#keys button.on{background:rgba(255,255,255,.24);border-color:rgba(255,194,122,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
 @media (prefers-reduced-motion:reduce){#keys::before{animation:none;--a0:200deg}}`;
 document.head.append(style);
 const cards = () => window.CARDS || [];
