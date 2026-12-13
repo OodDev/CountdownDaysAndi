@@ -5,10 +5,21 @@
 const full = document.getElementById('full'), card = document.getElementById('fullCard');
 let on = false, bar, token = 0;
 const style = document.createElement('style');
-style.textContent = `#keys{position:fixed;left:8px;top:50%;translate:0 -50%;z-index:5;display:grid;grid-template-columns:repeat(2,auto);gap:6px;cursor:default}
-#keys button{min-height:44px;padding:0 10px;border:0;border-radius:12px;background:rgba(20,20,26,.78);color:#fff;font:600 13px system-ui;text-align:left;cursor:pointer;line-height:1.2}
-#keys button small{display:block;font:500 12px system-ui;opacity:.7}
-#keys button.on{background:#c9572e}`;
+style.textContent = `@property --a0{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes keys-spin{to{--a0:360deg}}
+#keys{position:fixed;left:12px;top:50%;translate:0 -50%;z-index:5;display:grid;grid-template-columns:repeat(2,auto);gap:8px 6px;padding:14px;border-radius:34px;cursor:default;color:#fff;
+ background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.03) 60%,rgba(255,255,255,.08));
+ backdrop-filter:blur(26px) saturate(1.8) brightness(1.05);-webkit-backdrop-filter:blur(26px) saturate(1.8) brightness(1.05);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 0 22px rgba(255,255,255,.05),0 18px 40px -12px rgba(0,0,0,.35)}
+#keys::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+ background:conic-gradient(from var(--a0),rgba(255,255,255,.14) 0 45%,#d9701f 72%,#ffc27a 92%,rgba(255,255,255,.14));
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+ animation:keys-spin 6s linear infinite}
+#keys button{min-height:44px;padding:0 14px;border:0;border-radius:22px;background:rgba(255,255,255,.06);color:#fff;font:500 12px system-ui;letter-spacing:.01em;text-align:left;cursor:pointer;text-shadow:0 1px 4px rgba(0,0,0,.3);transition:background .2s}
+#keys button:hover{background:rgba(255,255,255,.14)}
+#keys button small{font:400 12px system-ui;opacity:.65;margin-left:5px}
+#keys button.on{background:rgba(255,255,255,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
+@media (prefers-reduced-motion:reduce){#keys::before{animation:none;--a0:200deg}}`;
 document.head.append(style);
 const cards = () => window.CARDS || [];
 let shown = null;
