@@ -198,6 +198,7 @@ window.CARDS = [
       "en": "[{n} day|{n} days]. The little bush\nplanted you a flower and blushed.",
       "hu": "Még {n} nap. A kis bokor\nvirágot ültetett neked. Elpirult.",
       "it": "[Un giorno|{n} giorni]. Il cespuglietto\nti ha piantato un fiore. Arrossì."
-    }
+    },
+    "chapters": [["Start", 0], ["Woodpecker flies in", 3], ["Woodpecker, 15 s", 15], ["Bush: Enter", 30], ["Look", 32.4], ["Scare", 34.6], ["Cactus", 35.3], ["Bubble", 37], ["Come out", 41.9], ["Stare", 44.9], ["Wave", 51.1], ["Leave", 53.7], ["Flower", 57.4], ["Wobble", 60.8], ["Planting", 65.4], ["Goodbye", 67.6]]
   }
 ];
