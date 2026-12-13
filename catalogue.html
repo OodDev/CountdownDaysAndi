@@ -398,18 +398,20 @@ const store = (key, value) => { try {
   zoom.oninput = () => { resize(); store('zoom', zoom.value); };
   resize();
   draw();
-  // the list is built by script, so the browser cannot restore the scroll position itself
+  // the list is built by script, so the browser cannot restore the scroll position itself:
+  // on a reload we put you back where you were (kept per page, saved as you scroll and when the page closes)
   history.scrollRestoration = 'manual';
-  const saved = +sessionStorage.getItem('scrollY');
+  const KEY = 'scrollY:' + location.pathname;
+  const reloaded = performance.getEntriesByType('navigation')[0]?.type === 'reload';
+  const saved = reloaded ? +sessionStorage.getItem(KEY) : 0;
   // catalogue.html#222 opens straight at card 222
   const target = /^#\d+$/.test(location.hash) && list.querySelector(`.card[data-n="${location.hash.slice(1)}"]`);
-  if (target) target.scrollIntoView({ block: 'center' });
-  else if (saved && !location.hash) scrollTo(0, saved);
+  if (saved) { let tries = 0; const back = () => { scrollTo(0, saved); if (Math.abs(scrollY - saved) > 2 && ++tries < 30) requestAnimationFrame(back); }; back(); addEventListener('load', back, { once: true }); }
+  else if (target) target.scrollIntoView({ block: 'center' });
+  const remember = () => sessionStorage.setItem(KEY, scrollY);
   let saving;
-  addEventListener('scroll', () => {
-    clearTimeout(saving);
-    saving = setTimeout(() => sessionStorage.setItem('scrollY', scrollY), 100);
-  }, { passive: true });
+  addEventListener('scroll', () => { clearTimeout(saving); saving = setTimeout(remember, 100); }, { passive: true });
+  addEventListener('pagehide', remember);
 })(window.CARDS);
 </script>
 </body>

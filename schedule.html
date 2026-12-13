@@ -37,6 +37,8 @@ aside[hidden]{display:none}
 aside{position:sticky;top:var(--top,62px);flex:none;width:248px;height:calc(100dvh - var(--top,62px));overflow:auto;padding:24px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:44px}
 .content{flex:1;min-width:0}
 aside h2{font-weight:400;font-size:14px;color:var(--soft);margin:0 0 10px}
+#dayNo{width:100%;box-sizing:border-box;padding:10px 12px;font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:8px}
+#dayNo::-webkit-inner-spin-button,#dayNo::-webkit-outer-spin-button{-webkit-appearance:none}#dayNo{-moz-appearance:textfield}
 input[type=range]{width:100%;accent-color:var(--fg)}
 #motion{display:flex;align-items:center;gap:10px}
 #motion i{width:40px;height:22px;border-radius:99px;background:var(--line);padding:3px}
@@ -159,6 +161,7 @@ dialog input[type=password]{display:block;width:100%;min-height:44px;margin-top:
 <div class="layout">
 <aside id="panel" aria-label="View settings">
   <section><h2>Zoom</h2><input id="zoom" type="range" min="150" max="520" step="10" value="150" aria-label="Zoom"><button id="zoomAuto" class="fit">Fit to window</button></section>
+  <section><h2>Day</h2><input id="dayNo" type="number" inputmode="numeric" min="0" max="365" step="1" value="1" aria-label="Number of days left"></section>
   <section><h2>Background</h2><div class="swatches" role="group" aria-label="Background colour"><button data-theme="black" aria-label="Black background" title="Black" style="background:#000"></button><button data-theme="grey" aria-label="Grey background" title="#2a2d2e" style="background:#2a2d2e"></button><button data-theme="white" aria-label="White background" title="White" style="background:#fff"></button></div></section>
   <section><h2>Animations (turn off if slow)</h2><button id="motion" role="switch" aria-checked="true" aria-label="Animations"><i></i><span>On</span></button></section>
 </aside>
@@ -243,6 +246,7 @@ const load = path => fetch(path, {cache: 'no-store'}).then(r => { if (!r.ok) thr
   const lastDay = Math.max(99, ...Object.keys(schedule).filter(k => k !== 'default').map(Number));
   const target = Countdown.parseTarget(config.target);
   const today = target ? Countdown.remaining(new Date(), target).days : -1;
+  dayNo.max = lastDay; dayNo.value = Math.max(0, today);
   let base = Countdown.dayGrid(schedule, lastDay);   // what is live on the site
   let work = base;                                  // what you are editing
   let lang = store('lang') in Countdown.UI ? store('lang') : 'en';
@@ -538,6 +542,21 @@ const load = path => fetch(path, {cache: 'no-store'}).then(r => { if (!r.ok) thr
     }
   };
 
+  // the Day box in the panel: jump to that day (as in the catalogue, up goes one day closer)
+  dayNo.oninput = () => {
+    const n = Countdown.parseDay(dayNo.value, lastDay);
+    if (n !== null) document.getElementById('day-' + n)?.scrollIntoView({ block: 'start' });
+  };
+  dayNo.onkeydown = e => {
+    const step = {ArrowUp: -1, ArrowDown: 1}[e.key];
+    if (!step || e.altKey || e.ctrlKey || e.metaKey) return;
+    e.preventDefault();
+    const n = Countdown.parseDay(dayNo.value, lastDay);
+    if (n === null) return;
+    dayNo.value = Math.min(lastDay, Math.max(0, n + step));
+    dayNo.oninput();
+  };
+
   // ---- start: bring back unsaved work ----
   draw();
   const draft = store('draft');
@@ -547,6 +566,17 @@ const load = path => fetch(path, {cache: 'no-store'}).then(r => { if (!r.ok) thr
     keep();
     say(`Brought back your unsaved changes. ${changed().length} not on the site yet.`);
   } else bar();
+
+  // on a reload, back to where you were (kept per page, saved as you scroll and when the page closes)
+  history.scrollRestoration = 'manual';
+  const KEY = 'scrollY:' + location.pathname;
+  const reloaded = performance.getEntriesByType('navigation')[0]?.type === 'reload';
+  const saved = reloaded ? +sessionStorage.getItem(KEY) : 0;
+  if (saved) { let tries = 0; const back = () => { scrollTo(0, saved); if (Math.abs(scrollY - saved) > 2 && ++tries < 30) requestAnimationFrame(back); }; back(); addEventListener('load', back, { once: true }); }
+  const remember = () => sessionStorage.setItem(KEY, scrollY);
+  let saving;
+  addEventListener('scroll', () => { clearTimeout(saving); saving = setTimeout(remember, 100); }, { passive: true });
+  addEventListener('pagehide', remember);
 })(window.CARDS);
 </script>
 </body>
