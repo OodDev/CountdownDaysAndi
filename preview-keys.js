@@ -35,6 +35,8 @@ const build = c => {
   add('Pause', b => { paused = !paused; anims().forEach(a => paused ? a.pause() : a.play()); b.textContent = paused ? 'Play' : 'Pause'; });
   add('−3 s', () => anims().forEach(a => { a.currentTime = Math.max(0, a.currentTime - 3000); }));
   add('+3 s', () => anims().forEach(a => { a.currentTime += 3000; }));
+  // a tap, scroll or swipe on the panel itself (between the buttons) must not close or turn the page
+  ['click', 'wheel', 'touchstart', 'touchmove'].forEach(t => bar.addEventListener(t, e => e.stopPropagation(), {passive: true}));
   full.append(bar);
 };
 // the card is a plain <img>; to reach its animations, swap in the same SVG inline
