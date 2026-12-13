@@ -5,8 +5,9 @@
 const full = document.getElementById('full'), card = document.getElementById('fullCard');
 let on = false, bar, token = 0;
 const style = document.createElement('style');
-style.textContent = `#keys{position:fixed;left:8px;top:8px;bottom:8px;z-index:5;display:flex;flex-direction:column;justify-content:center;gap:6px;overflow-y:auto;cursor:default}
-#keys button{min-height:44px;padding:0 12px;border:0;border-radius:12px;background:rgba(20,20,26,.78);color:#fff;font:600 14px system-ui;text-align:left;cursor:pointer}
+style.textContent = `#keys{position:fixed;left:8px;top:50%;translate:0 -50%;z-index:5;display:grid;grid-template-columns:repeat(2,auto);gap:6px;cursor:default}
+#keys button{min-height:44px;padding:0 10px;border:0;border-radius:12px;background:rgba(20,20,26,.78);color:#fff;font:600 13px system-ui;text-align:left;cursor:pointer;line-height:1.2}
+#keys button small{display:block;font:500 12px system-ui;opacity:.7}
 #keys button.on{background:#c9572e}`;
 document.head.append(style);
 const cards = () => window.CARDS || [];
@@ -17,8 +18,8 @@ const seek = t => anims().forEach(a => { a.currentTime = t * 1000; });
 const build = c => {
   bar?.remove();
   bar = Object.assign(document.createElement('div'), {id: 'keys'});
-  const add = (label, fn) => { const b = document.createElement('button'); b.textContent = label; b.onclick = e => { e.stopPropagation(); fn(b); }; bar.append(b); return b; };
-  (c.chapters || []).forEach(([name, t]) => add(`${name} · ${t}s`, b => { seek(Math.max(0, t - .3)); bar.querySelectorAll('.on').forEach(x => x.classList.remove('on')); b.classList.add('on'); }));
+  const add = (label, fn) => { const b = document.createElement('button'); b.innerHTML = label; b.onclick = e => { e.stopPropagation(); fn(b); }; bar.append(b); return b; };
+  (c.chapters || []).forEach(([name, t]) => add(`${name}<small>${t} s</small>`, b => { seek(Math.max(0, t - .3)); bar.querySelectorAll('.on').forEach(x => x.classList.remove('on')); b.classList.add('on'); }));
   let paused = false;
   add('Pause', b => { paused = !paused; anims().forEach(a => paused ? a.pause() : a.play()); b.textContent = paused ? 'Play' : 'Pause'; });
   add('−3 s', () => anims().forEach(a => { a.currentTime = Math.max(0, a.currentTime - 3000); }));
