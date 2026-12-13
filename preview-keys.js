@@ -30,13 +30,28 @@ const build = c => {
   bar?.remove();
   bar = Object.assign(document.createElement('div'), {id: 'keys'});
   const add = (label, fn) => { const b = document.createElement('button'); b.innerHTML = label; b.onclick = e => { e.stopPropagation(); fn(b); }; bar.append(b); return b; };
-  (c.chapters || []).forEach(([name, t]) => add(`${name}<small>${t} s</small>`, b => { seek(Math.max(0, t - .3)); bar.querySelectorAll('.on').forEach(x => x.classList.remove('on')); b.classList.add('on'); }));
+  (c.chapters || []).forEach(([name, t]) => add(`${name}<small>${t} s</small>`, b => { seek(Math.max(0, t - .3)); }));
   let paused = false;
   add('Pause', b => { paused = !paused; anims().forEach(a => paused ? a.pause() : a.play()); b.textContent = paused ? 'Play' : 'Pause'; });
   add('−3 s', () => anims().forEach(a => { a.currentTime = Math.max(0, a.currentTime - 3000); }));
   add('+3 s', () => anims().forEach(a => { a.currentTime += 3000; }));
   // a tap, scroll or swipe on the panel itself (between the buttons) must not close or turn the page
   ['click', 'wheel', 'touchstart', 'touchmove'].forEach(t => bar.addEventListener(t, e => e.stopPropagation(), {passive: true}));
+  // the highlighted button follows the moment the card is showing
+  const chapters = c.chapters || [], buttons = [...bar.children];
+  let lit = -1;
+  const follow = () => {
+    if (!bar || !bar.isConnected) return;
+    const a = anims()[0];
+    if (a && chapters.length) {
+      const t = a.currentTime / 1000 + .4;   // a chapter button seeks .3 s early, so it counts as reached
+      let i = -1;
+      chapters.forEach(([, at], k) => { if (at <= t) i = k; });
+      if (i !== lit) { buttons[lit]?.classList.remove('on'); buttons[i]?.classList.add('on'); lit = i; }
+    }
+    requestAnimationFrame(follow);
+  };
+  requestAnimationFrame(follow);
   full.append(bar);
 };
 // the card is a plain <img>; to reach its animations, swap in the same SVG inline
