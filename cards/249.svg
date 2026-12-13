@@ -49,7 +49,7 @@
 @keyframes sway{0%{translate:0 0;rotate:0deg;animation-timing-function:cubic-bezier(.39,.575,.565,1)}25%{translate:-26px 0;rotate:28deg;animation-timing-function:cubic-bezier(.47,0,.745,.715)}50%{translate:0 0;rotate:0deg;animation-timing-function:cubic-bezier(.39,.575,.565,1)}75%{translate:26px 0;rotate:-28deg;animation-timing-function:cubic-bezier(.47,0,.745,.715)}100%{translate:0 0;rotate:0deg}}
 .gaze{translate:4px 0;animation:gaze 5s linear 7s forwards}@keyframes gaze{0%,11%{translate:4px 0}87%,100%{translate:-4px 0}}
 .pupils{translate:1.4px 0;animation:pupils 5s linear 7s forwards}@keyframes pupils{0%,11%{translate:1.4px 0}87%,100%{translate:-1.4px 0}}
-.lid{animation:lid .65s step-end 2.1s,lid1 .65s step-end 4.6s}@keyframes lid{0%{opacity:1}22%{opacity:0}55%{opacity:1}77%,100%{opacity:0}}@keyframes lid1{0%{opacity:1}22%,100%{opacity:0}}
+.lid{animation:lid .4s step-end 2.1s,lid1 .4s step-end 4.6s}@keyframes lid{0%{opacity:1}22%{opacity:0}55%{opacity:1}77%,100%{opacity:0}}@keyframes lid1{0%{opacity:1}22%,100%{opacity:0}}
 .baby{translate:-60px 0;animation:baby 4.6s linear 11.1s forwards}
 @keyframes baby{0%{translate:-40px 0;animation-timing-function:cubic-bezier(.3,.5,.4,1)}22%{translate:188px 0;animation-timing-function:ease-in-out}28%,76%{translate:180px 0;animation-timing-function:ease-in-out}82%{translate:168px 0;animation-timing-function:cubic-bezier(.55,0,.9,.6)}100%{translate:430px 0}}
 .broll{animation:broll 4.6s linear 11.1s forwards}
