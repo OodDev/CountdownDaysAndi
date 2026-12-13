@@ -43,6 +43,7 @@ const build = c => {
   const follow = () => {
     if (!bar || !bar.isConnected) return;
     const a = anims()[0];
+    if (a) window.TextFade?.setTime(a.currentTime / 1000);
     if (a && chapters.length) {
       const t = a.currentTime / 1000 + .4;   // a chapter button seeks .3 s early, so it counts as reached
       let i = -1;
@@ -69,7 +70,7 @@ const inline = async () => {
   img.replaceWith(svg);
   build(c);
 };
-const off = () => { on = false; token++; bar?.remove(); bar = null; };
+const off = () => { on = false; token++; window.TextFade?.setTime(null); bar?.remove(); bar = null; };
 new MutationObserver(() => { if (on && full.open && card.querySelector('img')) inline(); }).observe(card, {childList: true});
 full.addEventListener('close', off);
 document.addEventListener('keydown', e => {

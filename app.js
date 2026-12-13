@@ -46,6 +46,7 @@
       paint(name, card);
       if (card) $('art').lastElementChild.onerror = e => { failed.add(card.n); e.target.remove(); scene = null; shown = ''; render(); };
       document.body.dataset.scene = name;
+      window.TextFade?.start(document.querySelector('.count'), card?.textFade);
     }
     const key = [lang, picture, days, hours].join();
     if (key === shown) return;
