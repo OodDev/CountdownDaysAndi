@@ -2,7 +2,7 @@
 // A card opts in with "textFade": [from, to] (seconds from the start of the card) in cards.json. Other cards are untouched.
 // The art is an <img>, whose clock the page cannot read, so this keeps its own clock, started when the card is shown.
 window.TextFade = (() => {
-  const LOW = .4, EDGE = 1.5;   // opacity while the animation plays; seconds to dim or return
+  const LOW = 0, EDGE = 1.5;   // opacity while the animation plays; seconds to dim or return
   let el, range, started = 0, offset = null, raf = 0;
   const level = t => {
     const [from, to] = range;
