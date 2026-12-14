@@ -72,7 +72,8 @@ h2 small{font-size:14px;color:var(--soft);margin-left:8px}
 .big{display:block;font-size:23cqw;line-height:1.05}
 .big:not(.tail){translate:0 .21em}
 .big.tail{translate:0 .105em}
-.phrase{display:block;white-space:pre-line;font-size:4.3cqw;margin-top:3cqh;padding:0 5cqw}
+.phrase span{display:inline-block;text-wrap:balance}
+.phrase{display:block;text-wrap:balance;font-size:4.3cqw;margin-top:3cqh;padding:0 5cqw}
 .circles{display:grid;grid-template-columns:repeat(3,1fr);margin-top:2.7cqh;padding:0 8cqw;font-size:2.9cqw;letter-spacing:.06em}
 .circles b{display:grid;place-items:center;width:11.7cqw;aspect-ratio:1;margin:0 auto 1.3cqw;border:max(.5px,.27cqw) solid #fff;border-radius:50%;font-weight:400;font-size:3.75cqw;letter-spacing:0}
 .circles span{display:block}
@@ -187,7 +188,7 @@ const store = (key, value) => { try {
     const ui = Countdown.UI[lang];
     return `<figure><button class="card" data-n="${c.n}" aria-pressed="${favourites.has(c.n)}" aria-label="Favourite card ${c.n}, ${c.name}" title="Click to star, double click to view">
       <span class="star">${favourites.has(c.n) ? '★' : '☆'}</span>
-      <span class="count"><span class="big${/[gjpqy]/i.test(Countdown.word(lang, days)) ? ' tail' : ''}">${Countdown.word(lang, days)}.</span><span class="phrase">${Countdown.fillLine(lang, c.phrases[lang], days)}</span>
+      <span class="count"><span class="big${/[gjpqy]/i.test(Countdown.word(lang, days)) ? ' tail' : ''}">${Countdown.word(lang, days)}.</span><span class="phrase">${Countdown.units(Countdown.fillLine(lang, c.phrases[lang], days))}</span>
       <span class="circles"><span><b>${days}</b>${ui.days(days)}</span><span><b>${days * 24}</b>${ui.hours(days * 24)}</span><span><b>1</b>${ui.wish}</span></span></span>
     </button><figcaption><b>${c.n}</b>${c.name}</figcaption></figure>`;
   };

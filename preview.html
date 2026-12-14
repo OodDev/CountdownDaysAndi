@@ -44,7 +44,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .big{display:inline-block;white-space:nowrap;font-size:23cqw;line-height:1.05}
 .big:not(.tail){translate:0 .21em}
 .big.tail{translate:0 .105em}
-.phrase{display:block;white-space:pre-line;font-size:4.3cqw;margin-top:3cqh;padding:0 5cqw}
+.phrase span{display:inline-block;text-wrap:balance}
+.phrase{display:block;text-wrap:balance;font-size:4.3cqw;margin-top:3cqh;padding:0 5cqw}
 .circles{display:grid;grid-template-columns:repeat(3,1fr);margin-top:2.7cqh;padding:0 8cqw;font-size:2.9cqw;letter-spacing:.06em}
 .circles b{display:grid;place-items:center;width:11.7cqw;aspect-ratio:1;margin:0 auto 1.3cqw;border:max(.5px,.27cqw) solid #fff;border-radius:50%;font-weight:400;font-size:3.75cqw;letter-spacing:0}
 .circles span{display:block}
@@ -142,7 +143,7 @@ pickForm.onsubmit = async e => {
 let viewDay = 0, viewSlot = 0;
 const cardInner = (n, c) => {
   const ui = Countdown.UI[lang], word = Countdown.word(lang, n);
-  return `<span class="count"><span class="big${/[gjpqy]/i.test(word) ? ' tail' : ''}">${word}.</span><span class="phrase">${Countdown.fillLine(lang, c.phrases[lang], n)}</span>
+  return `<span class="count"><span class="big${/[gjpqy]/i.test(word) ? ' tail' : ''}">${word}.</span><span class="phrase">${Countdown.units(Countdown.fillLine(lang, c.phrases[lang], n))}</span>
     <span class="circles"><span><b>${n}</b>${ui.days(n)}</span><span><b>${n * 24}</b>${ui.hours(n * 24)}</span><span><b>1</b>${ui.wish}</span></span></span>`;
 };
 const live = n => Object.assign(new Image(), {src: `cards/${String(n).padStart(3, '0')}.svg`, alt: ''});

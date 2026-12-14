@@ -121,6 +121,13 @@
     return out[0].toUpperCase() + out.slice(1);
   }
 
+  // Each written line is a unit: units share a line when they fit and only split when too wide.
+  // CSS: `.phrase{text-wrap:balance}` and `.phrase span{display:inline-block;text-wrap:balance}`.
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  function units(text) {
+    return text.split('\n').map(s => '<span>' + esc(s) + '</span>').join(' ');
+  }
+
   function line(lang, scene, n) {
     const entry = LINES[lang][scene];
     return fillLine(lang, typeof entry === 'string' ? entry : entry[n === 1 ? 0 : 1], n);
@@ -132,7 +139,7 @@
     it: {title: 'Conto alla rovescia', days: n => n === 1 ? 'GIORNO' : 'GIORNI', hours: n => n === 1 ? 'ORA' : 'ORE', wish: 'IO VOGLIO'}
   };
 
-  const api = {TARGET, parseTarget, remaining, sceneFor, cardFor, dayGrid, lastDayOf, parseDay, turnSlot, setCard, gridToSchedule, scheduleText, changes, fillLine, word, line, UI};
+  const api = {TARGET, parseTarget, remaining, sceneFor, cardFor, dayGrid, lastDayOf, parseDay, turnSlot, setCard, gridToSchedule, scheduleText, changes, fillLine, units, word, line, UI};
   if (typeof module !== 'undefined') module.exports = api;
   else root.Countdown = api;
 })(this);

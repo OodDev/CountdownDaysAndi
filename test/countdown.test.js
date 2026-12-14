@@ -81,3 +81,8 @@ const copy = path.join(__dirname, '../cards/cards.js');
 test('cards.js matches cards.json', {skip: !fs.existsSync(copy) && 'no local copy'}, () => {
   assert.strictEqual(fs.readFileSync(copy, 'utf8'), 'window.CARDS = ' + fs.readFileSync(path.join(__dirname, '../cards/cards.json'), 'utf8').trim() + ';\n');
 });
+
+test('units: each written line becomes its own unbreakable-by-choice span, text is escaped', () => {
+  assert.strictEqual(C.units('A day.\nB <c>'), '<span>A day.</span> <span>B &lt;c&gt;</span>');
+  assert.strictEqual(C.units('One line'), '<span>One line</span>');
+});
