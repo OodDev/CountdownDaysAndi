@@ -137,7 +137,16 @@ Design it once as a reusable rig, then vary it.
 - `{n}` is the day word, and `[one|many]` follows the count.
 - Hungarian stays singular after numbers.
 - English and Italian need both forms.
-- Add a manual `\n` so that no word stands alone on a line, in any language, at any count from 0 to 30. Check this in the catalogue.
+- Line breaks: see *Lines and line breaks* below. The old rule (a manual `\n` so no word stands alone) is replaced by line units.
+
+**Lines and line breaks.** A `\n` in a phrase does not mean "start a new line here". It marks the end of a *unit*, a piece that belongs together and is never split by the layout unless it is wider than the card. Units share a line when they fit, so the same phrase shows as 1, 2 or 3 lines depending on the count and the screen. Write phrases with that in mind:
+1. **Break between thoughts, not inside them.** Put a `\n` after the count sentence and after each full sentence or clause that stands on its own ("One day.\nI'm saving this acorn. Probably."). Never inside a short phrase, a name, a number with its noun, or a pun that needs its words together ("Bee-low sea level,").
+2. **Keep units short enough to sit on one line.** About 25–35 characters. A unit longer than that will wrap inside itself, and then it can leave a single word alone. If it does, shorten it or split it in two units at a comma or a natural pause.
+3. **The count unit may stand alone.** "One day." on its own line is fine, and so is "Seventeen days." sharing a line with the next unit.
+4. **No lone word after the first line**, at any count from 0 to 30, in any language. In the catalogue check counts 0, 1, 2 and the longest number words in all three languages. The text scales with the card, so it wraps the same at any size.
+5. **Do not force line counts.** Never add a `\n` just to get a balanced shape or three lines. The layout balances the lines itself (`text-wrap: balance`).
+6. **Each language is broken on its own.** Hungarian and Italian run longer than English, so their units usually need a break in a different place. Inside `[one|many]` a break goes in each variant.
+7. **Short, shaped lines are the exception.** For a poem, a sound effect or comic timing where the author decides every break (card 245, "Coooold dayyy!"), set `"breaks": "manual"` on the card in `cards.json`. Every `\n` is then a hard line break, the layout never merges or moves them, and rule 4 is not checked for you: look at every count by eye.
 
 ---
 
