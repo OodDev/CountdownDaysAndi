@@ -124,9 +124,9 @@
   // Each written line is a unit: units share a line when they fit and only split when too wide.
   // CSS: `.phrase{text-wrap:balance}` and `.phrase span{display:inline-block;text-wrap:balance}`.
   const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  // A verse card (`"verse": true` in cards.json, like poetry) keeps every line break as written.
-  function units(text, verse) {
-    if (verse) return text.split('\n').map(esc).join('<br>');
+  // A card with `"breaks": "manual"` in cards.json (poetry, exact timing) keeps every line break as written.
+  function units(text, breaks) {
+    if (breaks === 'manual') return text.split('\n').map(esc).join('<br>');
     return text.split('\n').map(s => '<span>' + esc(s) + '</span>').join(' ');
   }
 

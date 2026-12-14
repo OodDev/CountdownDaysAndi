@@ -82,8 +82,8 @@ test('cards.js matches cards.json', {skip: !fs.existsSync(copy) && 'no local cop
   assert.strictEqual(fs.readFileSync(copy, 'utf8'), 'window.CARDS = ' + fs.readFileSync(path.join(__dirname, '../cards/cards.json'), 'utf8').trim() + ';\n');
 });
 
-test('units: a verse card keeps every written line as its own line', () => {
-  assert.strictEqual(C.units('A <b>\nB', true), 'A &lt;b&gt;<br>B');
+test('units: a manual-breaks card keeps every written line as its own line', () => {
+  assert.strictEqual(C.units('A <b>\nB', 'manual'), 'A &lt;b&gt;<br>B');
 });
 test('units: each written line becomes its own unbreakable-by-choice span, text is escaped', () => {
   assert.strictEqual(C.units('A day.\nB <c>'), '<span>A day.</span> <span>B &lt;c&gt;</span>');
