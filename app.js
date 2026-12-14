@@ -57,7 +57,7 @@
     $('big').textContent = C.word(lang, days) + '.';
     // words without tails (g j p q y) sit closer to the phrase; words with tails move down half the tail depth
     $('big').classList.toggle('tail', /[gjpqy]/i.test($('big').textContent));
-    $('line').innerHTML = C.units(card?.phrases?.[lang] ? C.fillLine(lang, card.phrases[lang], days) : C.line(lang, name, days));
+    $('line').innerHTML = C.units(card?.phrases?.[lang] ? C.fillLine(lang, card.phrases[lang], days) : C.line(lang, name, days), card?.verse);
     $('days').textContent = days;
     $('hours').textContent = hours;
     $('days-label').textContent = ui.days(days);

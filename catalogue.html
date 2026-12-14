@@ -188,7 +188,7 @@ const store = (key, value) => { try {
     const ui = Countdown.UI[lang];
     return `<figure><button class="card" data-n="${c.n}" aria-pressed="${favourites.has(c.n)}" aria-label="Favourite card ${c.n}, ${c.name}" title="Click to star, double click to view">
       <span class="star">${favourites.has(c.n) ? '★' : '☆'}</span>
-      <span class="count"><span class="big${/[gjpqy]/i.test(Countdown.word(lang, days)) ? ' tail' : ''}">${Countdown.word(lang, days)}.</span><span class="phrase">${Countdown.units(Countdown.fillLine(lang, c.phrases[lang], days))}</span>
+      <span class="count"><span class="big${/[gjpqy]/i.test(Countdown.word(lang, days)) ? ' tail' : ''}">${Countdown.word(lang, days)}.</span><span class="phrase">${Countdown.units(Countdown.fillLine(lang, c.phrases[lang], days), c.verse)}</span>
       <span class="circles"><span><b>${days}</b>${ui.days(days)}</span><span><b>${days * 24}</b>${ui.hours(days * 24)}</span><span><b>1</b>${ui.wish}</span></span></span>
     </button><figcaption><b>${c.n}</b>${c.name}</figcaption></figure>`;
   };

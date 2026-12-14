@@ -259,7 +259,7 @@ const load = path => fetch(path, {cache: 'no-store'}).then(r => { if (!r.ok) thr
   // ---- one card ----
   const cardInner = (day, c) => {
     const ui = Countdown.UI[lang], word = Countdown.word(lang, day);
-    return `<span class="count"><span class="big${/[gjpqy]/i.test(word) ? ' tail' : ''}">${word}.</span><span class="phrase">${Countdown.units(Countdown.fillLine(lang, c.phrases[lang], day))}</span>
+    return `<span class="count"><span class="big${/[gjpqy]/i.test(word) ? ' tail' : ''}">${word}.</span><span class="phrase">${Countdown.units(Countdown.fillLine(lang, c.phrases[lang], day), c.verse)}</span>
       <span class="circles"><span><b>${day}</b>${ui.days(day)}</span><span><b>${day * 24}</b>${ui.hours(day * 24)}</span><span><b>1</b>${ui.wish}</span></span></span>`;
   };
   const figure = (day, i) => {
