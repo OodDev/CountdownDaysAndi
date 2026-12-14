@@ -201,5 +201,9 @@ window.CARDS = [
     },
     "textFade": [30, 77],
     "chapters": [["Start", 0], ["Woodpecker flies in", 3], ["Woodpecker, 15 s", 15], ["Bush: Enter", 30], ["Look", 32.4], ["Scare", 34.6], ["Cactus", 35.3], ["Bubble", 37], ["Come out", 41.9], ["Stare", 44.9], ["Wave", 51.1], ["Leave", 53.7], ["Flower", 57.4], ["Wobble", 60.8], ["Planting", 65.4], ["Goodbye", 67.6]]
-  }
+  },
+{"n": 250, "subject": "Peacock", "name": "Kitten in the fan, forest", "phrases": {"en": "[{n} day|{n} days].\nThe peacock opened up.\nThe kitten checked in.", "hu": "Még {n} nap.\nA páva szétnyitotta a farkát.\nA kiscica beköltözött.", "it": "[Un giorno|{n} giorni].\nIl pavone ha aperto la coda.\nIl gattino ha prenotato."}},
+{"n": 251, "subject": "Peacock", "name": "Kitten in the fan, winter", "phrases": {"en": "[{n} day|{n} days].\nSnow outside.\nThe peacock is a very fancy heater.", "hu": "Még {n} nap.\nKint hó van.\nA páva egy nagyon elegáns radiátor.", "it": "[Un giorno|{n} giorni].\nFuori nevica.\nIl pavone è un termosifone elegantissimo."}},
+{"n": 252, "subject": "Peacock", "name": "Kitten in the fan, autumn", "phrases": {"en": "[{n} day|{n} days].\nThe leaves are falling.\nThe kitten is not getting up.", "hu": "Még {n} nap.\nHullik a levél.\nA kiscica fel sem kel.", "it": "[Un giorno|{n} giorni].\nCadono le foglie.\nIl gattino non si alza."}},
+{"n": 253, "subject": "Peacock", "name": "Kitten in the fan, night", "phrases": {"en": "[{n} day|{n} days].\nShh, the peacock\nis a bed tonight.", "hu": "Még {n} nap.\nPszt, a páva\nma éjjel ágy.", "it": "[Un giorno|{n} giorni].\nZitti, stanotte\nil pavone è un letto."}}
 ];
