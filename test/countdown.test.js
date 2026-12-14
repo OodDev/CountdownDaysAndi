@@ -86,6 +86,7 @@ test('units: a manual-breaks card keeps every written line as its own line', () 
   assert.strictEqual(C.units('A <b>\nB', 'manual'), 'A &lt;b&gt;<br>B');
 });
 test('units: each written line becomes its own unbreakable-by-choice span, text is escaped', () => {
-  assert.strictEqual(C.units('A day.\nB <c>'), '<span>A day.</span> <span>B &lt;c&gt;</span>');
   assert.strictEqual(C.units('One line'), '<span>One line</span>');
+  // the first unit (the count) stays apart from the rest, so if a new line is needed the count is what stands alone
+  assert.strictEqual(C.units('A day.\nB <c>\nD'), '<span>A day.</span> <span><span>B &lt;c&gt;</span> <span>D</span></span>');
 });

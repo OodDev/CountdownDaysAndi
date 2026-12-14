@@ -127,7 +127,9 @@
   // A card with `"breaks": "manual"` in cards.json (poetry, exact timing) keeps every line break as written.
   function units(text, breaks) {
     if (breaks === 'manual') return text.split('\n').map(esc).join('<br>');
-    return text.split('\n').map(s => '<span>' + esc(s) + '</span>').join(' ');
+    const u = text.split('\n').map(s => '<span>' + esc(s) + '</span>');
+    // the rest is one block: beside the count if it all fits, else on the next line, so the count is what stands alone
+    return u.length > 1 ? u[0] + ' <span>' + u.slice(1).join(' ') + '</span>' : u[0];
   }
 
   function line(lang, scene, n) {
