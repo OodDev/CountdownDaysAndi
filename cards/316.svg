@@ -30,8 +30,8 @@
 @media (prefers-reduced-motion:reduce){svg *{animation:none!important}}
 .shoot{opacity:0;animation:shoot 60s linear infinite}@keyframes shoot{0%{translate:0 0;opacity:0}.3%{opacity:1}2%{opacity:1}2.5%{translate:-460px 230px;opacity:0}100%{translate:-460px 230px;opacity:0}}
 @media (prefers-reduced-motion:reduce){.shoot{display:none}}
-.lookh{animation:lookh 60s ease-in-out 15s infinite}@keyframes lookh{0%,2.5%,10%,100%{rotate:0deg}4.17%,8%{rotate:20deg}}
-.looke{animation:looke 60s ease-in-out 15s infinite}@keyframes looke{0%,2.5%,10%,100%{translate:0 0}3.75%,8%{translate:-1px -3.5px}}
+.lookh{animation:lookh 60s ease-in-out 15s infinite}@keyframes lookh{0%,2.5%,10%,100%{rotate:0deg}3.69%,8%{rotate:20deg}}
+.looke{animation:looke 60s ease-in-out 15s infinite}@keyframes looke{0%,2.5%,10%,100%{translate:0 0}3.39%,8%{translate:-1px -3.5px}}
 @media (prefers-reduced-motion:reduce){.lookh,.looke{animation:none}}
 .eyeo{animation:eyeo 60s linear 15s infinite}@keyframes eyeo{0%,9.99%{opacity:1}10%,13.33%{opacity:0}13.34%,100%{opacity:1}}
 .eyec{opacity:0;animation:eyec 60s linear 15s infinite}@keyframes eyec{0%,9.99%{opacity:0}10%,13.33%{opacity:1}13.34%,100%{opacity:0}}
