@@ -172,11 +172,14 @@ Make new cards outside the animal's natural habitat: **new, improvised scenes**,
 ### Stage 9 · Check the animations: make repetitive ones random and varied
 Look at every animation on the cards (the animal's idle motion, secondary creatures, lights, particles). **Change only the ones that are repetitive**: the same small event repeating at a short, regular interval, so the eye notices the loop. Leave calm, steady motion alone (breathing, slow cloud drift, the baked wind loop). For the repetitive ones, make them more random and more varied, and tell a longer story:
 - Use a long cycle (about 20–40 s) with several events at uneven intervals instead of a short loop. Give different elements different cycle lengths so they do not line up.
-- **Jumps and hops** at uneven intervals, sometimes a double hop.
-- **Blinks** sometimes once, sometimes twice, at uneven gaps.
-- **Looks and glances** go in different directions, not the same every time; some long, some quick.
-- **Speeds, distances and pauses** vary from one event to the next.
-- Ear twitches, flame flickers, wing flaps and sniffs get the same treatment.
+- Vary speeds, distances, directions, sizes and pauses from one event to the next, so no two repeats look the same.
+- **The examples below are only examples** of what can be fixed. The check covers **any repetitive element on the card**, not just the eyes and the jumps: the animal, other creatures, plants, props, lights, water, smoke, particles, hanging or swinging things. Find the repetitive ones yourself and treat them the same way.
+  - jumps and hops at uneven intervals, sometimes a double hop;
+  - blinks sometimes once, sometimes twice, at uneven gaps;
+  - looks and glances in different directions, some long, some quick;
+  - ear twitches, tail flicks, sniffs, wing flaps, a paw tapping;
+  - flame or light flicker, a swinging lamp, dripping, bubbles, smoke puffs, twinkling stars;
+  - a plant or prop that sways in the same way every time.
 
 How to run it:
 1. Make a list per card: each looping animation, its cycle length, what it does, and "repetitive" or "fine". Show it to me.
