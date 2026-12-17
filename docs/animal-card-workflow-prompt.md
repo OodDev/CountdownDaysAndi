@@ -38,8 +38,6 @@ This is **not** a one-shot job. Go one stage at a time and never start the next 
 - which animal designs or poses to keep or drop (show them side by side, numbered, and ask which numbers to use);
 - how many cards per time of day and which designs go with which scene;
 - the mood and tone of the phrases (show 2–3 sample phrases first);
-- which secondary animals, objects and particles to add;
-- which cards get the wind, and how many per time of day;
 - anything that changes existing published cards;
 - when to push.
 
@@ -54,7 +52,7 @@ This is **not** a one-shot job. Go one stage at a time and never start the next 
 **Always look at the latest version:** the browser caches SVG and JS. Add `?v=N` (a fresh number or timestamp) to every preview URL you open, and reload before judging a change. Local servers can stay running; just make sure what we both look at is the newest file.
 
 ### House rules for every card (from `AGENTS.md`, repeated because they shape every stage)
-- **The writings cover the lower part of the card.** The number and phrase sit over the bottom fifth (y > 512 of 640), and the big number word starts much higher, at roughly 62–65% of the height. Keep the face, the main subject and the story above y 512, and keep faces above the big number. Only minor, darker elements that fit the scene's mood and colours go in the bottom fifth.
+- **The writings cover the lower part of the card.** The number and phrase sit over the bottom fifth (y > 512 of 640), and the big number word starts much higher, at roughly 62–65% of the height. Partial overlay is accepted, but keep faces above the big number and the key subject above y 512 (see the general rule in stage 3).
 - **Vary the models.** Cards of one set must not all use the same model. Mix the designs I selected, colours, ages and poses, so neighbours differ.
 - **Text stays in HTML**, never inside the SVG. All motion uses only `transform`, `translate`, `scale`, `rotate`, `opacity` (and `visibility` for hiding a wrapping particle).
 
@@ -79,34 +77,39 @@ Before any catalogue card is made, build a **showcase page** of the animal in va
 6. **Then ask me, as checkboxes, which numbers to implement in the real cards** (multi-select), and which scene or time of day each goes in. Wait for my answer. Build only the chosen ones.
 7. Keep the unchosen tiles in the showcase page (do not delete them); they may be used later.
 
-### Stage 2 · Turn tiles into catalogue cards
+### Stage 2 · Fix obvious drawing mistakes on the animal (before any scene)
+First fix the animals, then put them in the environment. Work on the chosen rigs in the gallery page, so every later card inherits the fix. Fix **only obvious mistakes**. I have already chosen and liked the designs, so do not redesign, restyle or "improve" what I approved. Inspect every chosen design (poses, ages, colour forms) at zoom on one sheet and fix:
+- limbs or parts that are detached or float (a floating ear, a tail not joined, legs missing);
+- wrong overlap order on the animal (arms hidden behind the head so paws look detached, accessories under the chin or head);
+- things the animal holds that do not touch its paws;
+- clothing that does not follow the body: **scarves wrap the neck** as a curved band under the chin, drawn before the head so the chin overlaps it, with a knot and a hanging end; hats sit on the head and cover the ears naturally.
+
+### Stage 3 · Turn the fixed animals into catalogue cards
 1. Each card is a self-contained SVG, `viewBox 0 0 360 640`, `preserveAspectRatio="xMidYMid slice"`, inline `<style>` with CSS animations, no text inside the art.
 2. Write one exporter script (`export-{animal}-cards.js`) that loads the rig files, builds each scene, and writes `cards/NNN.svg`. Card numbers are never reused (use the next free numbers).
 3. Cover **all four times of day**: forest/meadow (day), winter (snow), autumn (warm), night (moon). Use the number of cards per time of day I choose (default 4), made from the designs I selected in stage 1b. Spread the models: do not give every card of a time of day the same one.
 4. Offer extra cards from the best designs, for example an awake or smiling version of a sleeping design. Ask which to add.
 5. For every card also add: an entry in `cards.json` (number, subject, name, phrases in **en, hu, it**), regenerate `cards.js`, and add the number to the right group in `SECTIONS` in `catalogue.html`.
 6. Phrases: witty, light on puns, some romantic or dreamy, one phrase per card. `{n}` is the count, `[one|many]` follows it. Day cards count days; night cards count nights. Show 2–3 sample phrases for the tone before writing all of them. Check that no lone word stands on a line after the first, for counts 0–30 in all three languages.
+7. After export, check the scene-level mistakes: props, snow caps and leaves that float off their support or do not touch the ground; scene objects in the wrong place (a sun that looks like an ear behind the head); the number covering the face.
 
-### Stage 3 · Fix obvious drawing mistakes only (anatomy and layering)
-Fix **only obvious mistakes**. I have already chosen and liked the designs, so do not redesign, restyle or "improve" what I approved. Inspect every card at zoom and fix:
-- limbs or parts that are detached or float (a floating ear, a tail not joined, legs missing);
-- wrong overlap order (props behind the body, accessories under the chin or head, caps of snow or leaves floating off their support);
-- props or items that do not touch the ground or the hands holding them;
-- clothing that does not follow the body: **scarves wrap the neck** as a curved band under the chin, drawn before the head so the chin overlaps it, with a knot and a hanging end; hats sit on the head and cover the ears naturally;
-- scene objects sitting in the wrong place (e.g. a sun that looks like an ear behind the head);
-- the number or a scene part covering the face.
+**General rule when you build the cards:** do not put the most interesting and important elements of the scene in the bottom part of the card. The WRITINGS (the number and the phrase) cover it, and they would hide the best part of the scene. Partial overlay is accepted. You can put less important elements in that bottom fifth (y > 512 of 640). Darker elements are a good fit there, but only if they fit the overall scene, its mood and its colours.
 
-### Stage 4 · Light consistency
+### Stage 4 · Light, saturation and one epic card
 - One light direction on every card: sun or moon in the upper right (move the orb if it sits behind the face), soft ground shadows offset to the opposite side.
 - Shadow colour per scene (green-tinted forest, blue snow, brown autumn, black-blue night), low opacity.
 - Check that no bright object sits directly behind the face.
+- **A bit more saturation:** raise the colour saturation of the scenes a little on all cards, report the change as before → after, and re-check that the white number still reads.
+- **Build one extra card with an EPIC sun or moon:** a huge, dramatic orb with a glow and a halo, maybe clouds or hills crossing it, still in the upper right and never behind the face. Choose sun or moon, say which and why in one line. Same catalogue steps as stage 3 (next free number, phrases in en, hu and it, `cards.js`, `SECTIONS`) and the general rule about the bottom fifth.
 
 ### Stage 5 · Add secondary elements
-Ask me per time of day which ideas I like (checkboxes, with an "all of them" option), then put each idea on the card where it fits best.
+**Do not ask me what to add.** All of these are good ideas: use them all, and put each one on the card where it fits best (by scene, time of day and mood).
 - **Other animals:** small creatures that fit the scene (insects, small mammals, birds).
 - **Objects:** seasonal items, plants, mushrooms, things the animal might hold or hide behind.
 - **Sky:** clouds, flocks, shooting stars, insects circling a light.
-- **One odd extra per card:** one more small object or creature that is surprising and a little extravagant. Avoid clichés (no generic butterfly, heart or star for its own sake). Invent something specific to that scene.
+- **One odd extra per card:** one more small object or creature that is surprising and a little extravagant, specific to that scene.
+- **Make the cards a bit different from each other:** do not repeat items from card to card, and use no obvious clichés (no generic butterfly, heart or star for its own sake). If a common item must appear, give it a twist.
+- **More than one of the same kind:** if more than one secondary element of the same kind is present (three birds, two lanterns, four mushrooms), build each one differently: other colours, shapes, sizes or poses. Do this only when there are **no more than 4** of that kind; with more than 4 (a flock, a snowfall) repeats are fine.
 - Place them at the sides or in the sky. Keep the subject in the middle band and the top and bottom quiet.
 - Give creatures a perch or ground contact; nothing floats.
 - If neighbouring cards end up with the same model, swap one for another selected design.
@@ -129,16 +132,21 @@ Add natural motion, then make it realistic:
 - *Emotion particles (for the animal itself):* sweat drop, small hearts, sparkles around something precious, dust cloud when landing, tiny stars when startled.
 - *Rules:* particles stay small and soft, never cross the face or the number area for long, use `transform`/`translate`/`opacity` only, fall or rise in the direction physics suggests, and stop under `prefers-reduced-motion`.
 
-**Wind rule:** ask me how many cards per time of day get wind (suggest 2) and which. All other cards are calm. **Do not draw the wind** (no streaks or swirl lines); show only its effect on the elements.
+**Wind rule:** put wind on **1 card per time of day**. Do not ask me; choose the card where it suits best and tell me which. All other cards are calm. **Do not draw the wind** (no streaks or swirl lines); show only its effect on the animation.
 
-**How the windy cards behave** (a gust system baked into the SVG as a seamless loop of about 24 s):
-- A calm breeze always blows; the wind never drops to zero. A few gusts of different length and strength come on top.
-- In a gust, leaves, petals, snow, dust and similar elements are dragged fast across the card, with some inertia, then slow down.
-- Some elements make **little circles (whirls) only while a gust is blowing, and for at most 3 seconds after the wind stops being fast**.
-- When the wind softens, elements sink down again. Hair, ears, scarf ends and other hanging parts sway with the same wind curve.
+**How the windy cards behave** (a gust system baked into the SVG as a seamless loop of about 24 s, built very much like card 315 of the catalogue):
+- The wind is sometimes strong: gusts of different length and strength. In a gust the wind goes fast, dragging leaves, petals, snow, dust and similar elements across the card with some inertia, then slows down.
+- Some elements make **little circles (whirls)** while the wind is fast, and they start to drop down when the wind is softer.
+- **Never remove the wind completely:** keep at least a soft breeze at all times.
+- Hair, ears, scarf ends and other hanging parts sway with the same wind curve.
 - Bake the simulation in a script (a deterministic seed per card). Make the loop close: the position, the vertical wrap and the rotation at the end must equal the start.
-- When a particle leaves one side and re-enters on the other, **hide it during the jump** with `visibility` keyframes (hidden on the two wrap keyframes, visible elsewhere) and keep the keyframe percentages strictly increasing. Otherwise a half-way flash shows up as an element flying backwards.
-- Verify by sampling every element's position over the whole loop: no visible backward step, loop start equals loop end, whirls end within 3 s of the gust.
+- When a particle leaves one side and re-enters on the other, **hide it during the jump** with `visibility` keyframes (hidden on the two wrap keyframes, visible elsewhere) and keep the keyframe percentages strictly increasing.
+
+**Extra test when the wind is done (always run it, I will not ask again):**
+1. **No backward motion.** Elements once flew BACKWARD all of a sudden. Sample every element's position over the whole loop and check there is no visible step against the wind direction, especially at the wrap jump.
+2. **The loop closes.** Start and end of the 24 s loop are the same position and rotation, with no jump or restart.
+3. **Whirls stop in time.** The little circles must not happen more than 3 seconds after the wind has stopped being fast. List the longest whirl tail per card.
+Fix in the generator, regenerate only the windy cards, re-test.
 
 ### Stage 7 · Animate the animal itself (subtle)
 - **Eyes:** occasional glance sideways (small translate); not on smiling or sleeping eyes.
@@ -151,17 +159,33 @@ Add natural motion, then make it realistic:
 - **Interactions:** a creature flies in, lands near the animal and leaves; another crawls past; creatures react in the same scene.
 - Put all keyframes in one CSS block shared by all cards, with different delays and durations. Keep `@media (prefers-reduced-motion:reduce){*{animation:none!important}}` as the **last** rule.
 
-### Stage 8 · A second, more creative set (non-habitat scenes)
-Invent 8 scenes outside the animal's natural habitat, each with a story that comes from **this animal's own traits** (what makes it special: its coat, spikes, shell, size, habits). Never reuse or copy the scenes of another animal's set; if I say a set belongs to another animal, drop it and invent new ones.
+### Stage 8 · A second set: off-habitat cards with improvised scenes
+Make new cards outside the animal's natural habitat: **new, improvised scenes**, 8 of them, each with a story that comes from **this animal's own traits** (what makes it special: its coat, spikes, shell, size, habits). Do not copy the scenes or instructions of any earlier animal's set; invent them fresh for this animal.
 - Show me a numbered list of 8 ideas, one line each (place and story), and ask which to build. Include indoor, urban, rural, festive and night settings.
-- Use the **designs I selected in stage 1b** for the actors, in varied colours, ages and poses. Do not use one default model for all eight.
-- Reusable acting kit: a few expression helpers (sweat drop, chewing or puffed cheeks, extra blush, props carried on the animal's own features) built once and reused.
+- **Use the different models I selected in stage 1b** for the actors, in varied colours, ages and poses. Never use just one model for all eight.
+- Reusable acting kit: a few expression helpers (sweat drop, extra blush, puffed cheeks, wide eyes, props that use the animal's own features) built once and reused.
 - Each background is its own SVG layer (walls, floor, light glow, patterns defined in `<defs>`), built from a "plain" scene so the shared scene presets are not touched.
-- Add distinct animation per scene (flickering flames, floating balloons, shivering objects, rising bubbles, swaying yarn) with different delays and durations, so identical items never move in step.
+- Add distinct animation per scene (for example a flickering light, something swaying, bubbles or dust rising) with different delays and durations, so identical items never move in step.
 - Obey the house rules: subject above the bottom fifth and above the big number, enough contrast for the white number (recolour pale objects behind it).
-- Same catalogue steps as stage 2 (cards, phrases, `cards.js`, `SECTIONS`).
+- Same catalogue steps as stage 3 (cards, phrases, `cards.js`, `SECTIONS`).
 
-### Stage 9 · Verify and ship
+### Stage 9 · Check the animations: make repetitive ones random and varied
+Look at every animation on the cards (the animal's idle motion, secondary creatures, lights, particles). **Change only the ones that are repetitive**: the same small event repeating at a short, regular interval, so the eye notices the loop. Leave calm, steady motion alone (breathing, slow cloud drift, the baked wind loop). For the repetitive ones, make them more random and more varied, and tell a longer story:
+- Use a long cycle (about 20–40 s) with several events at uneven intervals instead of a short loop. Give different elements different cycle lengths so they do not line up.
+- **Jumps and hops** at uneven intervals, sometimes a double hop.
+- **Blinks** sometimes once, sometimes twice, at uneven gaps.
+- **Looks and glances** go in different directions, not the same every time; some long, some quick.
+- **Speeds, distances and pauses** vary from one event to the next.
+- Ear twitches, flame flickers, wing flaps and sniffs get the same treatment.
+
+How to run it:
+1. Make a list per card: each looping animation, its cycle length, what it does, and "repetitive" or "fine". Show it to me.
+2. Rewrite only the "repetitive" ones in the generator as one longer keyframe sequence per element (baked with a seed), using only the allowed properties. The sequence must start and end in the same pose so the loop shows no jump.
+3. Regenerate only the affected cards (`--only`), and keep the reduced-motion rule last.
+4. Watch each changed card for a full minute: no two elements in lockstep, no sudden jump at the loop end. Check the file size, and drop events if a card grows too heavy.
+5. Report which animations changed (before → after cycle length) and which you left alone.
+
+### Stage 10 · Verify and ship
 Verify and fix only; do not regenerate the whole set.
 1. Check XML validity (`xmllint --noout cards/NNN.svg`) for every new card.
 2. Look at a contact sheet and zoomed views for faces, hands, props and overlaps. **PARTIAL overlay is accepted.** List which faces and subjects are fully, partly or not covered by the number and phrase.
@@ -172,7 +196,7 @@ Verify and fix only; do not regenerate the whole set.
 7. Commit with a clear message per stage. Push only when I ask; when I say "push and merge if needed", fetch first and merge if the remote moved.
 8. End with a short web-performance note (SVG sizes, inline CSS, no new libraries). Name the heaviest cards and why (usually the baked wind).
 
-### Stage 10 · After the cards exist: review, improve, test (repeat as needed)
+### Stage 11 · After the cards exist: review, improve, test (repeat as needed)
 Run this loop whenever I say "check them", "improve them" or after any batch of edits. Fix what you find, then re-run the checks. Do not regenerate approved cards that did not change (use `--only`).
 
 **A. Visual review (look, do not assume)**
@@ -187,9 +211,10 @@ Run this loop whenever I say "check them", "improve them" or after any batch of 
 - Also check the MISTAKE list in `~/.claude/CLAUDE.md` and flag any hit plainly.
 
 **B. Motion review**
-- Wind only on the agreed cards; other cards calm; the wind itself is never drawn.
+- Wind on 1 card per time of day only; other cards calm; the wind itself is never drawn.
 - Motion looks physical: falling things fall, clouds drift one way, birds hop, breathing is slow and little visible.
 - No two things moving in lockstep (same class, same duration, same delay); fix repeated flames, glows and wobbles.
+- Repetitive small events (blinks, hops, glances, twitches) run on a long uneven cycle, per stage 9.
 - Windy cards: no backward flashes, the loop closes, whirls stop within 3 s after a gust.
 - Animation uses only `transform`, `translate`, `scale`, `rotate`, `opacity`, `visibility`; no layout or filter animation; the reduced-motion rule is the last rule in the `<style>`.
 
@@ -229,12 +254,14 @@ Run this loop whenever I say "check them", "improve them" or after any batch of 
 - [ ] every stage started with an explicit plan, optional checkbox questions, and ended with my approval
 - [ ] animal designed in poses + cubs; moods, ages and colour forms showcased; I chose which tiles become cards
 - [ ] 4 times of day × my number of cards exported, catalogue entries and phrases in en/hu/it
-- [ ] only obvious anatomy, overlap and layering mistakes fixed; light consistent
-- [ ] secondary elements per card, plus one odd, non-cliché extra
-- [ ] realistic moving elements; wind only on the agreed cards, baked as a seamless gust loop, wind never drawn
+- [ ] only obvious anatomy, overlap and layering mistakes fixed on the animals first (stage 2), then the animals put into the scenes
+- [ ] light consistent, a bit more saturation, one extra card with an epic sun or moon
+- [ ] secondary elements used everywhere they fit (no questions), no repeats, no obvious clichés, same-kind items built differently (up to 4), plus one odd extra per card
+- [ ] realistic moving elements; wind on 1 card per time of day, baked as a seamless gust loop with a soft breeze always, wind never drawn; backward, loop and whirl tests run
 - [ ] subtle idle animation on the animal (eyes, ears, nose, head, little visible breathing, props, interactions)
-- [ ] 8 creative off-habitat scenes from the animal's own traits, using my selected designs in varied models
-- [ ] subject above the bottom fifth and above the big number
+- [ ] 8 improvised off-habitat scenes from the animal's own traits, using my selected designs in varied models
+- [ ] repetitive animations made random and varied (stage 9), calm ones left alone
+- [ ] key elements above the bottom fifth (partial overlay accepted), only minor, fitting, darker things below
 - [ ] varied models across neighbouring cards
-- [ ] review loop (stage 10) run: visual (partial overlay accepted), motion, content, automated checks, improvement round
+- [ ] review loop (stage 11) run: visual (partial overlay accepted), motion, content, automated checks, improvement round
 - [ ] XML valid, tests pass, reduced-motion rule last, only changed cards rewritten, committed, not pushed
