@@ -100,6 +100,41 @@ Invent 8 scenes outside the animal's natural habitat, each with a story the anim
 5. Commit with a clear message per stage. Delete throwaway preview pages and stop any local server you started. Push only when I ask.
 6. End with a short web-performance note if relevant (SVG sizes, inline CSS, no new libraries).
 
+### Stage 10 · After the cards exist: review, improve, test (repeat as needed)
+Run this loop whenever I say "check them", "improve them" or after any batch of edits. Fix what you find, then re-run the checks.
+
+**A. Visual review (look, do not assume)**
+- Contact sheet of all cards, then a zoomed view of every face, hand, prop and overlap.
+- Anatomy: limbs joined, paws on props, tail attached, nothing floating or cut off.
+- Layering: scarf under the chin, hat over the ears, props in front of the body, creatures on a perch or the ground.
+- Light: same direction on every card, shadows offset the same way, no bright object behind the face.
+- Faces: friendly or intended (embarrassed, sleepy), never angry; blush rule respected.
+- Composition: subject in the centre band, top and bottom quiet for the number and phrase, nothing important near the edges (tall and wide screens crop).
+- Also check the MISTAKE list in `~/.claude/CLAUDE.md` and flag any hit plainly.
+
+**B. Motion review**
+- Each card: wind only where allowed (one per time of day), other cards calm.
+- Motion looks physical: falling things fall, clouds drift one way, birds hop, breathing is slow and subtle.
+- No two things moving in lockstep; delays and durations differ.
+- Animation uses only `transform`, `translate`, `scale`, `rotate`, `opacity`; no layout or filter animation; the reduced-motion rule is the last rule in the `<style>`.
+
+**C. Content review**
+- Phrases in en, hu and it for every card; day vs night count word matches the scene; `\n` only between phrases that belong together.
+- Check counts 0–30 in all three languages in the catalogue: no lone word on a line after the first.
+- The card is in `cards.json`, `cards.js` is regenerated, and the number is in `SECTIONS` in `catalogue.html`.
+
+**D. Automated checks**
+- `xmllint --noout cards/NNN.svg` for every new card.
+- `node --test` passes.
+- Grep each SVG for forbidden things: `<text>`, external `href`/`url(http`, missing `viewBox`, ids that collide between cards.
+- Size check: each card under about 40 KB; list the biggest and say why.
+- Open the catalogue and `preview.html?day=N` in a browser at 375×812 and at a desktop width; read the console for errors.
+
+**E. Improvement round**
+- List every problem found as before → after values, fix them in the generator (not by hand-editing the SVG), regenerate, re-run A–D.
+- Then propose 3 optional improvements (extra detail, interaction, particle, variation) and wait for my choice.
+- Commit each round with a message that names the cards and the fix. Do not push until I ask.
+
 ---
 
 ## Technical notes (keep for any animal)
@@ -121,4 +156,5 @@ Invent 8 scenes outside the animal's natural habitat, each with a story the anim
 - [ ] realistic moving elements; wind on one card per time of day only
 - [ ] subtle idle animation on the animal (eyes, ears, nose, head, breathing, tail, props, interactions)
 - [ ] 8 creative off-habitat scenes with a story and acting kit
+- [ ] review loop (stage 10) run: visual, motion, content, automated checks, improvement round
 - [ ] XML valid, tests pass, reduced-motion rule last, committed, not pushed
