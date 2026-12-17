@@ -284,5 +284,85 @@ window.CARDS = [
   {"n": 330, "subject": "Raccoon", "name": "Snow, moon and footprints", "phrases": {"en": "[{n} night|{n} nights].\nSnow, moon and my footprints.\nAll pointing at you.", "hu": "Még {n} éjszaka.\nHó, hold és a nyomaim.\nMind feléd mutat.", "it": "[Una notte|{n} notti].\nNeve, luna e le mie impronte.\nTutte verso di te."}},
   {"n": 331, "subject": "Raccoon", "name": "Dancing aurora", "phrases": {"en": "[{n} night|{n} nights].\nThe sky is dancing in green.\nI'm dancing in a scarf.", "hu": "Még {n} éjszaka.\nZöld fény táncol az égen.\nÉn sálban táncolok.", "it": "[Una notte|{n} notti].\nIl cielo danza di verde.\nIo danzo con la sciarpa."}},
   {"n": 332, "subject": "Raccoon", "name": "Moonlit strawberry", "phrases": {"en": "[{n} night|{n} nights].\nMoonlit strawberry.\nI'll share it. Maybe.", "hu": "Még {n} éjszaka.\nHold fényében egy eper.\nMegosztom. Talán.", "it": "[Una notte|{n} notti].\nUna fragola al chiaro di luna.\nLa divido. Forse."}},
-  {"n": 333, "subject": "Raccoon", "name": "Lantern for the night", "phrases": {"en": "[{n} night|{n} nights].\nI brought a lantern.\nNow bring yourself.", "hu": "Még {n} éjszaka.\nHoztam lámpást.\nTe csak gyere.", "it": "[Una notte|{n} notti].\nHo portato la lanterna.\nPortati tu."}}
+  {"n": 333, "subject": "Raccoon", "name": "Lantern for the night", "phrases": {"en": "[{n} night|{n} nights].\nI brought a lantern.\nNow bring yourself.", "hu": "Még {n} éjszaka.\nHoztam lámpást.\nTe csak gyere.", "it": "[Una notte|{n} notti].\nHo portato la lanterna.\nPortati tu."}},
+  {
+    "n": 334,
+    "subject": "Raccoon",
+    "name": "Fridge raid",
+    "phrases": {
+      "en": "[{n} night|{n} nights].\nI only came for the light.\nThe cheese was on the way.",
+      "hu": "Még {n} éjszaka.\nCsak a fényért jöttem.\nA sajt útba esett.",
+      "it": "[Una notte|{n} notti].\nSono venuto solo per la luce.\nIl formaggio era di strada."
+    }
+  },
+  {
+    "n": 335,
+    "subject": "Raccoon",
+    "name": "Pizza in the alley",
+    "phrases": {
+      "en": "[{n} night|{n} nights].\nI didn't steal this pizza.\nIt followed me.",
+      "hu": "Még {n} éjszaka.\nNem loptam el a pizzát.\nMagától követett.",
+      "it": "[Una notte|{n} notti].\nNon ho rubato la pizza.\nMi ha seguito."
+    }
+  },
+  {
+    "n": 336,
+    "subject": "Raccoon",
+    "name": "Hiding under the tablecloth",
+    "phrases": {
+      "en": "[{n} day|{n} days].\nNobody saw me.\nPlease ignore the crumbs.",
+      "hu": "Még {n} nap.\nEngem senki nem látott.\nA morzsákról nem tudok.",
+      "it": "[Un giorno|{n} giorni].\nNessuno mi ha visto.\nIgnora le briciole."
+    }
+  },
+  {
+    "n": 337,
+    "subject": "Raccoon",
+    "name": "Baguette on the run",
+    "phrases": {
+      "en": "[{n} day|{n} days].\nI borrowed a baguette.\nI'll return it. Eventually.",
+      "hu": "Még {n} nap.\nKölcsönvettem egy bagettet.\nVisszaadom. Valamikor.",
+      "it": "[Un giorno|{n} giorni].\nHo preso in prestito una baguette.\nLa restituirò. Prima o poi."
+    }
+  },
+  {
+    "n": 338,
+    "subject": "Raccoon",
+    "name": "Marshmallow sneak",
+    "phrases": {
+      "en": "[{n} night|{n} nights].\nJust one marshmallow.\nWell. Two. Don't tell.",
+      "hu": "Még {n} éjszaka.\nCsak egy mályvacukor.\nNa jó, kettő. Ne áruld el.",
+      "it": "[Una notte|{n} notti].\nSolo un marshmallow.\nVa bene, due. Non dirlo."
+    }
+  },
+  {
+    "n": 339,
+    "subject": "Raccoon",
+    "name": "Birthday cake taster",
+    "phrases": {
+      "en": "[{n} day|{n} days].\nHappy birthday!\nI tested the cake for you.",
+      "hu": "Még {n} nap.\nBoldog szülinapot!\nKipróbáltam neked a tortát.",
+      "it": "[Un giorno|{n} giorni].\nBuon compleanno!\nHo assaggiato la torta per te."
+    }
+  },
+  {
+    "n": 340,
+    "subject": "Raccoon",
+    "name": "Corn cob in the cornfield",
+    "phrases": {
+      "en": "[{n} night|{n} nights].\nThis cob? Never seen it.\nPlease keep walking.",
+      "hu": "Még {n} éjszaka.\nEz a kukorica? Nem láttam.\nMenj csak tovább.",
+      "it": "[Una notte|{n} notti].\nQuesta pannocchia? Mai vista.\nContinua a camminare."
+    }
+  },
+  {
+    "n": 341,
+    "subject": "Raccoon",
+    "name": "Ghost with a candy bucket",
+    "phrases": {
+      "en": "[{n} night|{n} nights].\nTrick or treat.\nMostly treat. Mostly mine.",
+      "hu": "Még {n} éjszaka.\nCsokit vagy csalunk.\nInkább csokit. Az enyémet.",
+      "it": "[Una notte|{n} notti].\nDolcetto o scherzetto.\nPiù dolcetto. Tutto mio."
+    }
+  }
 ];
