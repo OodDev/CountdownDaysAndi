@@ -1,0 +1,113 @@
+# Reusable prompt: from a new animal to finished, animated catalogue cards
+
+Fill in the `{placeholders}`, then paste everything below the line into a new session.
+Work in the order of the stages. Finish and check one stage before the next. Report changed values as before → after.
+
+---
+
+## Prompt
+
+I want to add **{ANIMAL}** to the countdown site as new cards. Follow `AGENTS.md` and `docs/master-card-style.md` (flat storybook style: no outlines, layered tones, round-capped strokes, shared eye kit). Put exploration in `prototypes/{animal-folder}/` (git-ignored) and small one-question tries in `showcase/tries/`. Commit each finished stage. Do not push until I say so.
+
+Reference photos (if any): `{path-to-photos}`. Mood and personality: `{e.g. cheeky, cute, sleepy, clumsy}`.
+
+### Stage 1 · Design the animal in a gallery page
+1. Study the reference photos: silhouette, markings, colours, proportions, typical poses.
+2. Build a new section in one gallery page (`new-{animals}.html`), never replacing older animals. Add it to the page's tab bar.
+3. Write the animal as small JS string builders: head (front and side), body, limbs, tail, paws, eyes. Reuse the shared helpers (`at`, `anim`, `eye`, `blush`, `uid`, scene presets). Put one rig per tile.
+4. Draw **6 adult poses** from the photos: sitting, peeking, sleeping, walking, doing something typical, one funny.
+5. Draw **4 cubs/young** and **2 extra-cute adults** with a rounder head, bigger eyes, shorter limbs.
+6. Fix after viewing:
+   - No hard-to-read expressions: remove slanted eyebrows or big smiles if the face looks angry; remove round "surprised" mouths.
+   - Keep the face friendly: small smile, soft eyes, optional blush.
+   - Improve any head that looks wrong (shape, eye placement, muzzle, ears).
+
+### Stage 2 · Turn tiles into catalogue cards
+1. Each card is a self-contained SVG, `viewBox 0 0 360 640`, `preserveAspectRatio="xMidYMid slice"`, inline `<style>` with CSS animations, no text inside the art.
+2. Write one exporter script (`export-{animal}-cards.js`) that loads the rig files, builds each scene, and writes `cards/NNN.svg`. Card numbers are never reused (use the next free numbers).
+3. Cover **all four times of day**: forest/meadow (day), winter (snow), autumn (warm), night (moon). Use 4 cards per time of day. Reuse the animal rigs in different poses and props.
+4. For every card also add: an entry in `cards.json` (number, subject, name, phrases in **en, hu, it**), regenerate `cards.js`, and add the number to the right group in `SECTIONS` in `catalogue.html`.
+5. Phrases: witty, light on puns, some romantic or dreamy, one phrase per card. `{n}` is the count, `[one|many]` follows it. Day cards count days; night cards count nights. Check that no lone word stands on a line after the first, for counts 0–30 in all three languages.
+6. Blush rule: decide per card group whether the cheeks blush (e.g. only winter, or all embarrassed cards). Wrap the blush helper in a flag so it is one switch.
+
+### Stage 3 · Fix drawing mistakes (anatomy and layering)
+Inspect every card at zoom and fix:
+- limbs attached wrongly, arms hidden behind the head so paws look detached;
+- body parts that float or detach (legs missing, tail not joined);
+- wrong overlap order (props behind the body, scarf under the chin, snow caps floating);
+- props or items that do not touch the ground or the hands holding them;
+- clothing that does not follow the body: **scarves wrap the neck** as a curved band under the chin, drawn before the head so the chin overlaps it, with a knot and a hanging end; hats sit on the head and cover the ears naturally;
+- scene objects sitting in the wrong place (e.g. a sun that looks like an ear behind the head).
+
+### Stage 4 · Light consistency
+- One light direction on every card: sun or moon in the upper right, soft ground shadows offset to the opposite side.
+- Shadow colour per scene (green-tinted forest, blue snow, brown autumn, black-blue night), low opacity.
+- Check that no bright object sits directly behind the face.
+
+### Stage 5 · Add secondary elements (1–2 per card)
+Add other life and objects that fit each scene without covering the face or the number area:
+- **Other animals:** ladybug, snail, frog, butterfly, hedgehog, mouse, robin, owl, bat, bird flocks.
+- **Objects:** balloon, pumpkins, mushrooms, snowman, acorn.
+- **Sky:** clouds, flocks, shooting stars, aurora, moths around a lantern.
+- Place them at the sides or in the sky. Keep the subject in the middle band, leave the top and bottom quiet.
+- Give animals a perch (owls on a branch stub, birds on a rim); nothing floats.
+
+### Stage 6 · Moving elements, realistic and calm
+Add natural motion, then make it realistic:
+- falling leaves and snow drift **straight down** with a gentle sway and slow turn, not sideways streaks;
+- clouds drift slowly in **one direction** and wrap, they do not rock back and forth;
+- small birds hop in short bursts; butterflies flutter on an irregular path; moths circle a light with a wobbling radius;
+- pollen, dust motes, seeds, petals, fireflies, embers rising from a lantern, maple "helicopter" seeds spinning down;
+- sleeping and resting animals breathe slowly.
+
+**Wind rule:** visible wind (streaks, sideways-blown snow or petals, faster tail sway) on **only one card per time of day**. All other cards are calm.
+
+### Stage 7 · Animate the animal itself (subtle)
+- **Eyes:** occasional glance sideways (small translate), blink if the eye kit supports it.
+- **Ears:** twitch now and then, each ear on its own delay.
+- **Nose:** short sniff bursts (small scale pulse).
+- **Head:** slow small nod or tilt; optional "follow" tilt toward a creature.
+- **Body:** breathing: chest scale about `1.03 × 1.07` on a 4–5 s cycle, plus the head lifting about 1.5 px in time with it. Sleepers breathe slower.
+- **Tail:** sway from its base; faster on the windy card.
+- **Arms and props:** waving as a quick shake (not a steady swing), flower swaying in the paw, a lantern swinging from its handle while its glow stays put, steam or breath puffs in the cold.
+- **Interactions:** a butterfly flies in, lands near the flower and flies off; a snail crawls; the animal ducks in and out of a bin; creatures react in the same scene.
+- Put all keyframes in one CSS block shared by all cards. Keep `@media (prefers-reduced-motion:reduce){*{animation:none!important}}` as the **last** rule.
+
+### Stage 8 · A second, more creative set (non-habitat scenes)
+Invent 8 scenes outside the animal's natural habitat, each with a story the animal acts out. Example theme: the animal steals food, chews on something, hides because it stole something, or looks embarrassed.
+- Settings: kitchen at night with an open fridge, alley with a pizza box, under a gingham tablecloth, picnic, campsite, birthday party, cornfield, costume porch.
+- Reusable acting kit: blush on, a sweat drop that runs down, chewing cheeks (scale pulse), stuffed cheeks, food smears on the face, a party hat, a costume that hides the body but not the face.
+- Each background is its own SVG layer (walls, floor, light glow, patterns defined in `<defs>`), built from a "plain" scene so the shared scene presets are not touched.
+- Add distinct animation per scene: flickering light, stretching cheese, shivering while hiding, candle flames and smoke, bats.
+- Same catalogue steps as stage 2 (cards, phrases, `cards.js`, `SECTIONS`).
+
+### Stage 9 · Verify and ship
+1. Regenerate, then check XML validity (`xmllint --noout cards/NNN.svg`).
+2. Look at a contact sheet (all cards, 4 columns) and zoomed views for faces, hands, props and overlaps.
+3. `node --test` must pass.
+4. Browsers cache SVG and JS: add `?v=N` to the preview URL or fetch with `cache:'reload'`.
+5. Commit with a clear message per stage. Delete throwaway preview pages and stop any local server you started. Push only when I ask.
+6. End with a short web-performance note if relevant (SVG sizes, inline CSS, no new libraries).
+
+---
+
+## Technical notes (keep for any animal)
+
+- Rigs are JS functions returning SVG strings. Compose: scene back → `behind` layer → deco (particles) → subject → over → scene front → top.
+- The exporter evaluates the rig files in one `vm` context. Code that lives inside a JS template literal must not use backticks or `${}`; put helpers that need them in their own file.
+- Pick head, body and prop as separate pieces so one rig can be reused across scenes (props swapped, accessories added).
+- Draw order for a clothed animal: tail → body → scarf → head → hat → arms → prop → paws.
+- Check for these classic mistakes before showing results: low contrast, text on art, floating elements, cropped limbs, mixed shadow blur between similar elements, tap or phrase area covered by art.
+- Tall and wide screens crop the art: keep the subject in the centre band and all text in HTML.
+- Hungarian nouns stay singular after numbers; English and Italian need singular and plural forms.
+
+## Short checklist to paste at the end of any request
+
+- [ ] animal designed in poses + cubs, gallery page section added
+- [ ] 4 times of day × 4 cards exported, catalogue entries and phrases in en/hu/it
+- [ ] anatomy, overlaps, scarves/hats and light fixed
+- [ ] 1–2 secondary elements per card (animals, objects, sky)
+- [ ] realistic moving elements; wind on one card per time of day only
+- [ ] subtle idle animation on the animal (eyes, ears, nose, head, breathing, tail, props, interactions)
+- [ ] 8 creative off-habitat scenes with a story and acting kit
+- [ ] XML valid, tests pass, reduced-motion rule last, committed, not pushed
