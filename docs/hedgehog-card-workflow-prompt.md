@@ -88,6 +88,7 @@ Add other life and objects that fit each scene without covering the face or the 
 - **Objects:** balloon, pumpkins, mushrooms, snowman, acorn.
 - **Sky:** clouds, flocks, shooting stars, aurora, moths around a lantern.
 - Place them at the sides or in the sky. Keep the subject in the middle band, leave the top and bottom quiet.
+- Bottom fifth (y > 512 of 640): the number and phrase cover it, so no key subject or story there. Partial overlay is accepted. Only less important elements, preferably darker, and only if they fit the scene's mood and colours.
 - Give animals a perch (owls on a branch stub, birds on a rim); nothing floats.
 
 ### Stage 6 · Moving elements, realistic and calm
@@ -147,7 +148,7 @@ Run this loop whenever I say "check them", "improve them" or after any batch of 
 - Layering: scarf under the chin, hat over the ears, props in front of the body, creatures on a perch or the ground.
 - Light: same direction on every card, shadows offset the same way, no bright object behind the face.
 - Faces: friendly or intended (embarrassed, sleepy), never angry; blush rule respected.
-- Composition: subject in the centre band, top and bottom quiet for the number and phrase, nothing important near the edges (tall and wide screens crop).
+- Composition: subject in the centre band, key elements above the bottom fifth (partial overlay accepted), only minor, fitting, darker things below, nothing important near the edges (tall and wide screens crop).
 - Also check the MISTAKE list in `~/.claude/CLAUDE.md` and flag any hit plainly.
 
 **B. Motion review**
