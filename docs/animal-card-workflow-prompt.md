@@ -1,7 +1,7 @@
 # Reusable prompt: from a new animal to finished, animated catalogue cards
 
 Fill in the `{placeholders}`, then paste everything below the line into a new session.
-Work in the order of the stages. Finish and check one stage before the next. Report changed values as before → after.
+Work in the order of the stages, following "How to run this" below. Finish and check one stage with me before the next. Report changed values as before → after.
 
 ---
 
@@ -10,6 +10,44 @@ Work in the order of the stages. Finish and check one stage before the next. Rep
 I want to add **{ANIMAL}** to the countdown site as new cards. Follow `AGENTS.md` and `docs/master-card-style.md` (flat storybook style: no outlines, layered tones, round-capped strokes, shared eye kit). Put exploration in `prototypes/{animal-folder}/` (git-ignored) and small one-question tries in `showcase/tries/`. Commit each finished stage. Do not push until I say so.
 
 Reference photos (if any): `{path-to-photos}`. Mood and personality: `{e.g. cheeky, cute, sleepy, clumsy}`.
+
+### How to run this: step by step, with the user in the loop
+This is **not** a one-shot job. Go one stage at a time and never start the next stage before I have seen the result of the current one.
+
+**At the start of every stage, in this order:**
+1. **State an explicit plan** in a short numbered list: what you will build or change, which files, what "done" looks like. Do not start working before the plan is written.
+2. **Ask questions only if the answer changes the plan.** Skip questions that have a sensible default; say the default you chose instead. Ask at most 4 questions at once.
+3. Ask them as **checkbox choices** so I can answer by ticking. Use the question tool if one is available (multiple choice, an "Other" option always possible); otherwise print them like this and wait:
+
+   ```
+   Which head shape for the adults?
+   - [ ] A · round and soft (recommended)
+   - [ ] B · pointed muzzle
+   - [ ] C · show me both side by side first
+   ```
+   Put your recommendation first and mark it "(recommended)". Give each option one line of consequence.
+4. **Then work.** Do the stage, check it yourself first (zoomed views, tests), and fix obvious mistakes before showing it.
+
+**At the end of every stage:**
+1. Show the result (contact sheet, preview page or screenshot of the one thing that changed) and say what changed as before → after.
+2. Say what you are **not sure about** or could not verify (for example "animations not watched, only still frames").
+3. Ask for my check, again as checkboxes: *approve and go to the next stage* / *change something (tell me what)* / *redo with another option*. If I tick changes, apply them, show again, and ask again.
+4. Commit after I approve. Never push until I say so.
+
+**Decisions that always need my input (never decide these alone):**
+- which animal designs or poses to keep or drop (show them side by side, numbered, and ask which numbers to use);
+- how many cards per time of day and which poses go with which scene;
+- the mood and tone of the phrases (show 2–3 sample phrases first);
+- which secondary animals, objects and particles to add;
+- which cards get the wind (one per time of day);
+- anything that changes existing published cards;
+- when to push.
+
+**Do not ask about:** file names, internal helper names, routine fixes of mistakes that are clearly wrong (limbs, overlaps, floating parts), or tests. Just do them and report.
+
+**If I answer "you choose":** pick the recommended option, say which one you picked and why in one line, and carry on.
+
+**Interruptions:** if I send a correction in the middle of a stage, adjust the plan in one line and continue; do not restart the stage.
 
 ### Stage 1 · Design the animal in a gallery page
 1. Study the reference photos: silhouette, markings, colours, proportions, typical poses.
@@ -149,6 +187,7 @@ Run this loop whenever I say "check them", "improve them" or after any batch of 
 
 ## Short checklist to paste at the end of any request
 
+- [ ] every stage started with an explicit plan, optional checkbox questions, and ended with my approval
 - [ ] animal designed in poses + cubs, gallery page section added
 - [ ] 4 times of day × 4 cards exported, catalogue entries and phrases in en/hu/it
 - [ ] anatomy, overlaps, scarves/hats and light fixed
