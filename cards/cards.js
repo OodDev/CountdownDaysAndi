@@ -428,11 +428,11 @@ window.CARDS = [
   {
     "n": 348,
     "subject": "Hedgehog",
-    "name": "Scarf and acorn",
+    "name": "Nightcap in the snow",
     "phrases": {
-      "en": "[{n} day|{n} days].\nScarf on, acorn warm.\nOnly you are missing.",
-      "hu": "Még {n} nap.\nSál fent, makk meleg.\nCsak te hiányzol.",
-      "it": "[Un giorno|{n} giorni].\nSciarpa su, ghianda calda.\nManchi solo tu."
+      "en": "[{n} day|{n} days].\nSnow outside.\nUnder my nightcap it is spring.",
+      "hu": "Még {n} nap.\nKint hó.\nA hálósapkám alatt tavasz van.",
+      "it": "[Un giorno|{n} giorni].\nFuori la neve.\nSotto il berretto è primavera."
     }
   },
   {
@@ -558,11 +558,11 @@ window.CARDS = [
   {
     "n": 361,
     "subject": "Hedgehog",
-    "name": "Curled up in the snow",
+    "name": "White cub asleep in the snow",
     "phrases": {
-      "en": "[{n} day|{n} days].\nA prickly snowball.\nAwake, and watching you.",
-      "hu": "Még {n} nap.\nTüskés hógolyó.\nÉber, és téged néz.",
-      "it": "[Un giorno|{n} giorni].\nUna palla di neve spinosa.\nSveglia, e ti guarda."
+      "en": "[{n} day|{n} days].\nA snowball with spikes.\nPlease do not wake it.",
+      "hu": "Még {n} nap.\nTüskés hógolyó.\nKérlek, ne ébreszd fel.",
+      "it": "[Un giorno|{n} giorni].\nUna palla di neve con le spine.\nNon svegliarla."
     }
   },
   {
