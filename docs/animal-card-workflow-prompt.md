@@ -82,7 +82,7 @@ First fix the animals, then put them in the environment. Work on the chosen rigs
 - limbs or parts that are detached or float (a floating ear, a tail not joined, legs missing);
 - wrong overlap order on the animal (arms hidden behind the head so paws look detached, accessories under the chin or head);
 - things the animal holds that do not touch its paws;
-- clothing that does not follow the body: **scarves wrap the neck** as a curved band under the chin, drawn before the head so the chin overlaps it, with a knot and a hanging end; hats sit on the head and cover the ears naturally.
+- **clothing and accessories in general** that do not follow the body: every garment must fit the anatomy, sit on the right body part, overlap in the right order and move with the pose. Check each piece: scarves, hats, caps, glasses, sunglasses, bows, ties, collars, capes, coats, vests, sweaters, boots, gloves, backpacks, bags, jewellery. For example, **scarves wrap the neck** as a curved band under the chin, drawn before the head so the chin overlaps it, with a knot and a hanging end; hats sit on the head and cover the ears naturally; sleeves and gloves meet the arms and paws; straps and bags rest on the body, not floating beside it; nothing is cut off, doubled or sticking out of the silhouette.
 
 ### Stage 3 · Turn the fixed animals into catalogue cards
 1. Each card is a self-contained SVG, `viewBox 0 0 360 640`, `preserveAspectRatio="xMidYMid slice"`, inline `<style>` with CSS animations, no text inside the art.
