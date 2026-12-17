@@ -364,5 +364,245 @@
       "hu": "Még {n} éjszaka.\nCsokit vagy csalunk.\nInkább csokit. Az enyémet.",
       "it": "[Una notte|{n} notti].\nDolcetto o scherzetto.\nPiù dolcetto. Tutto mio."
     }
+  },
+  {
+    "n": 342,
+    "subject": "Hedgehog",
+    "name": "Peeking over the mound",
+    "phrases": {
+      "en": "[{n} day|{n} days].\nI'm peeking.\nYou're late.",
+      "hu": "Még {n} nap.\nKilesek.\nTe késel.",
+      "it": "[Un giorno|{n} giorni].\nSpio da qui.\nTu sei in ritardo."
+    }
+  },
+  {
+    "n": 343,
+    "subject": "Hedgehog",
+    "name": "Cub on the lookout",
+    "phrases": {
+      "en": "[{n} day|{n} days].\nIs it time yet?\nI will check again.",
+      "hu": "Még {n} nap.\nMár lehet?\nMég egyszer megnézem.",
+      "it": "[Un giorno|{n} giorni].\nÈ già ora?\nControllo ancora."
+    }
+  },
+  {
+    "n": 344,
+    "subject": "Hedgehog",
+    "name": "An acorn in the sun",
+    "phrases": {
+      "en": "[{n} day|{n} days].\nI saved you an acorn.\nIt's damp from hugging.",
+      "hu": "Még {n} nap.\nŐriztem neked egy makkot.\nNyirkos az ölelgetéstől.",
+      "it": "[Un giorno|{n} giorni].\nTi ho tenuto una ghianda.\nÈ umida di abbracci."
+    }
+  },
+  {
+    "n": 345,
+    "subject": "Hedgehog",
+    "name": "Golden hug in the meadow",
+    "phrases": {
+      "en": "[{n} day|{n} days].\nSunny, soft and spiky.\nMostly soft.",
+      "hu": "Még {n} nap.\nNapos, puha, tüskés.\nInkább puha.",
+      "it": "[Un giorno|{n} giorni].\nSolare, morbido, spinoso.\nPiù morbido."
+    }
+  },
+  {
+    "n": 346,
+    "subject": "Hedgehog",
+    "name": "Snowball with a hat",
+    "phrases": {
+      "en": "[{n} day|{n} days].\nI'm a snowball in a hat.\nPlease don't roll me.",
+      "hu": "Még {n} nap.\nHógolyó vagyok sapkában.\nKérlek, ne told el.",
+      "it": "[Un giorno|{n} giorni].\nSono una palla di neve col cappello.\nNon rotolarmi."
+    }
+  },
+  {
+    "n": 347,
+    "subject": "Hedgehog",
+    "name": "Peeking out of the snow",
+    "phrases": {
+      "en": "[{n} day|{n} days].\nIs it spring yet?\nNo? I stay in.",
+      "hu": "Még {n} nap.\nTavasz van már?\nNincs? Bent maradok.",
+      "it": "[Un giorno|{n} giorni].\nÈ già primavera?\nNo? Resto qui."
+    }
+  },
+  {
+    "n": 348,
+    "subject": "Hedgehog",
+    "name": "Scarf and acorn",
+    "phrases": {
+      "en": "[{n} day|{n} days].\nScarf on, acorn warm.\nOnly you are missing.",
+      "hu": "Még {n} nap.\nSál fent, makk meleg.\nCsak te hiányzol.",
+      "it": "[Un giorno|{n} giorni].\nSciarpa su, ghianda calda.\nManchi solo tu."
+    }
+  },
+  {
+    "n": 349,
+    "subject": "Hedgehog",
+    "name": "Icicle nose",
+    "phrases": {
+      "en": "[{n} day|{n} days].\nMy nose is an icicle.\nKiss it warm.",
+      "hu": "Még {n} nap.\nAz orrom jégcsap.\nPuszild fel.",
+      "it": "[Un giorno|{n} giorni].\nIl mio naso è un ghiacciolo.\nScaldalo tu."
+    }
+  },
+  {
+    "n": 350,
+    "subject": "Hedgehog",
+    "name": "Leaf pile plan",
+    "phrases": {
+      "en": "[{n} day|{n} days].\nThis leaf pile is my whole plan.",
+      "hu": "Még {n} nap.\nEz a levélkupac az egész tervem.",
+      "it": "[Un giorno|{n} giorni].\nQuesto mucchio di foglie è tutto il mio piano."
+    }
+  },
+  {
+    "n": 351,
+    "subject": "Hedgehog",
+    "name": "Tucked in with the leaves",
+    "phrases": {
+      "en": "[{n} day|{n} days].\nTucked in with the leaves.\nWake me at zero.",
+      "hu": "Még {n} nap.\nLevelek közé bújtam.\nNullánál ébressz.",
+      "it": "[Un giorno|{n} giorni].\nSotto le foglie.\nSvegliami a zero."
+    }
+  },
+  {
+    "n": 352,
+    "subject": "Hedgehog",
+    "name": "The best acorn",
+    "phrases": {
+      "en": "[{n} day|{n} days].\nFound the best acorn.\nNot sharing.\nOkay, maybe with you.",
+      "hu": "Még {n} nap.\nMegtaláltam a legjobb makkot.\nNem osztom meg.\nVeled talán.",
+      "it": "[Un giorno|{n} giorni].\nTrovata la ghianda migliore.\nNon la divido.\nCon te, forse."
+    }
+  },
+  {
+    "n": 353,
+    "subject": "Hedgehog",
+    "name": "Gold on gold",
+    "phrases": {
+      "en": "[{n} day|{n} days].\nGold on gold.\nThe leaves think I am one of them.",
+      "hu": "Még {n} nap.\nArany az aranyban.\nA levelek szerint közéjük tartozom.",
+      "it": "[Un giorno|{n} giorni].\nOro su oro.\nLe foglie mi credono una di loro."
+    }
+  },
+  {
+    "n": 354,
+    "subject": "Hedgehog",
+    "name": "Cub curled up",
+    "phrases": {
+      "en": "[{n} night|{n} nights].\nShh.\nCurled up, still counting.",
+      "hu": "Még {n} éjszaka.\nSh.\nGombóccá gömbölyödve is számolok.",
+      "it": "[Una notte|{n} notti].\nShh.\nRannicchiato, conto ancora."
+    }
+  },
+  {
+    "n": 355,
+    "subject": "Hedgehog",
+    "name": "White as the moon",
+    "phrases": {
+      "en": "[{n} night|{n} nights].\nPale as the moon.\nSleeping in its glow.",
+      "hu": "Még {n} éjszaka.\nSápadt, mint a hold.\nA fényében alszom.",
+      "it": "[Una notte|{n} notti].\nPallido come la luna.\nDormo nel suo bagliore."
+    }
+  },
+  {
+    "n": 356,
+    "subject": "Hedgehog",
+    "name": "Nightcap dreams",
+    "phrases": {
+      "en": "[{n} night|{n} nights].\nNightcap on.\nDreaming in your direction.",
+      "hu": "Még {n} éjszaka.\nHálósapka fent.\nFeléd álmodom.",
+      "it": "[Una notte|{n} notti].\nBerretto da notte.\nSogno nella tua direzione."
+    }
+  },
+  {
+    "n": 357,
+    "subject": "Hedgehog",
+    "name": "Waiting with the fireflies",
+    "phrases": {
+      "en": "[{n} night|{n} nights].\nThe fireflies and I are waiting.\nThey're brighter. I'm cuter.",
+      "hu": "Még {n} éjszaka.\nA szentjánosbogarak és én várunk.\nŐk fényesebbek. Én cukibb.",
+      "it": "[Una notte|{n} notti].\nLe lucciole e io aspettiamo.\nLoro più luminose. Io più carino."
+    }
+  },
+  {
+    "n": 358,
+    "subject": "Hedgehog",
+    "name": "Smiling in the sun",
+    "phrases": {
+      "en": "[{n} day|{n} days].\nEyes closed, face up.\nThe sun is doing its best.",
+      "hu": "Még {n} nap.\nCsukott szem, felfelé fordított arc.\nA nap igyekszik.",
+      "it": "[Un giorno|{n} giorni].\nOcchi chiusi, muso al sole.\nIl sole fa del suo meglio."
+    }
+  },
+  {
+    "n": 359,
+    "subject": "Hedgehog",
+    "name": "Awake in the garden",
+    "phrases": {
+      "en": "[{n} day|{n} days].\nWide awake.\nThe petals are the reason.",
+      "hu": "Még {n} nap.\nTeljesen éber.\nA szirmok az okai.",
+      "it": "[Un giorno|{n} giorni].\nSveglio del tutto.\nColpa dei petali."
+    }
+  },
+  {
+    "n": 360,
+    "subject": "Hedgehog",
+    "name": "Blue beanie, big smile",
+    "phrases": {
+      "en": "[{n} day|{n} days].\nCold nose, warm head.\nThat is the whole plan.",
+      "hu": "Még {n} nap.\nHideg orr, meleg fej.\nEz az egész terv.",
+      "it": "[Un giorno|{n} giorni].\nNaso freddo, testa calda.\nÈ tutto il piano."
+    }
+  },
+  {
+    "n": 361,
+    "subject": "Hedgehog",
+    "name": "Curled up in the snow",
+    "phrases": {
+      "en": "[{n} day|{n} days].\nA prickly snowball.\nAwake, and watching you.",
+      "hu": "Még {n} nap.\nTüskés hógolyó.\nÉber, és téged néz.",
+      "it": "[Un giorno|{n} giorni].\nUna palla di neve spinosa.\nSveglia, e ti guarda."
+    }
+  },
+  {
+    "n": 362,
+    "subject": "Hedgehog",
+    "name": "Wide awake in the leaves",
+    "phrases": {
+      "en": "[{n} day|{n} days].\nThe leaves rustled.\nIt was me. I was practising.",
+      "hu": "Még {n} nap.\nA levelek zörögtek.\nÉn voltam. Gyakoroltam.",
+      "it": "[Un giorno|{n} giorni].\nLe foglie frusciano.\nSono io. Mi esercito."
+    }
+  },
+  {
+    "n": 363,
+    "subject": "Hedgehog",
+    "name": "Orange scarf, big smile",
+    "phrases": {
+      "en": "[{n} day|{n} days].\nOrange scarf, autumn smile.\nWe match the leaves.",
+      "hu": "Még {n} nap.\nNarancs sál, őszi mosoly.\nIlleszkedünk a levelekhez.",
+      "it": "[Un giorno|{n} giorni].\nSciarpa arancione, sorriso d'autunno.\nSiamo come le foglie."
+    }
+  },
+  {
+    "n": 364,
+    "subject": "Hedgehog",
+    "name": "Cub awake at the pond",
+    "phrases": {
+      "en": "[{n} night|{n} nights].\nI cannot sleep.\nI am counting fireflies instead.",
+      "hu": "Még {n} éjszaka.\nNem tudok aludni.\nSzentjánosbogarakat számolok.",
+      "it": "[Una notte|{n} notti].\nNon riesco a dormire.\nConto le lucciole."
+    }
+  },
+  {
+    "n": 365,
+    "subject": "Hedgehog",
+    "name": "White cub and the moon",
+    "phrases": {
+      "en": "[{n} night|{n} nights].\nThe moon and I are both up.\nWe are both round.",
+      "hu": "Még {n} éjszaka.\nA hold és én is fent vagyunk.\nMindketten gömbölydedek.",
+      "it": "[Una notte|{n} notti].\nIo e la luna siamo svegli.\nSiamo tutti e due tondi."
+    }
   }
 ]
