@@ -20,3 +20,4 @@ One-off pages made to answer a single question. Safe to delete once decided; mov
 - Layout and text: `compare` (CSS before and after), `spacing-examples`, `wrap-compare` (phrase line breaks), `gold-compare`
 - Days at a glance: `day19-preview`, `days-preview`
 - `rap-compare`: empty file
+- `raccoon-cards-sheet`: contact sheet of cards 318–333 (new raccoons: forest, winter, autumn, night)
