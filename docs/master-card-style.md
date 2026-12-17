@@ -70,7 +70,7 @@ A handy technique from the woodpecker cards: one keyframe serves many pieces whe
 
 **Composition.** The art is cropped on every screen (`slice`), so the subject stays near the centre. In the squirrel cards it sits around x 130–300 and y 270–420, with the sky above it left fairly quiet. Supporting characters go to the sides of the ledge (around x 76 and x 318), smaller and simpler than the subject.
 
-**Bottom fifth (y > 512 of 640).** The number and the phrase cover it, so never put the most interesting or important elements of the scene there: the writings would hide the best part. Partial overlay is accepted. Less important elements may sit there, preferably darker ones, but only if they fit the overall scene, its mood and its colours.
+**Bottom fifth (y > 512 of 640).** The number and the phrase cover it, so never put the most interesting or important elements of the scene there: the writings would hide the best part. Partial overlay is accepted. Secondary elements may sit there, but simple ones, fitting the mood, the composition and the topic of the scene. Darker ones are a good fit, as long as they match the scene's colours.
 
 **Supporting cast.** Small round birds (an ellipse body, a circle head, a triangle beak and a dot eye), snails, an owl, fireflies and moths. Built from even fewer shapes than the subject, they add a second story to the scene, often a joke the phrase picks up.
 

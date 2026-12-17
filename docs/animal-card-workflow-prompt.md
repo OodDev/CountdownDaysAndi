@@ -93,7 +93,7 @@ First fix the animals, then put them in the environment. Work on the chosen rigs
 6. Phrases: witty, light on puns, some romantic or dreamy, one phrase per card. `{n}` is the count, `[one|many]` follows it. Day cards count days; night cards count nights. Show 2–3 sample phrases for the tone before writing all of them. Check that no lone word stands on a line after the first, for counts 0–30 in all three languages.
 7. After export, check the scene-level mistakes: props, snow caps and leaves that float off their support or do not touch the ground; scene objects in the wrong place (a sun that looks like an ear behind the head); the number covering the face.
 
-**General rule when you build the cards:** do not put the most interesting and important elements of the scene in the bottom part of the card. The WRITINGS (the number and the phrase) cover it, and they would hide the best part of the scene. Partial overlay is accepted. You can put less important elements in that bottom fifth (y > 512 of 640). Darker elements are a good fit there, but only if they fit the overall scene, its mood and its colours.
+**General rule when you build the cards:** do not put the most interesting and important elements of the scene in the bottom part of the card. The WRITINGS (the number and the phrase) cover it, and they would hide the best part of the scene. Partial overlay is accepted. You can put secondary elements in that bottom fifth (y > 512 of 640), but simple ones, fitting the mood, the composition and the topic of the scene. Darker elements are a good fit there, but only if they fit the overall scene and its colours.
 
 ### Stage 4 · Light, saturation and one epic card
 - One light direction on every card: sun or moon in the upper right (move the orb if it sits behind the face), soft ground shadows offset to the opposite side.
@@ -264,7 +264,7 @@ Run this loop whenever I say "check them", "improve them" or after any batch of 
 - [ ] subtle idle animation on the animal (eyes, ears, nose, head, little visible breathing, props, interactions)
 - [ ] 8 improvised off-habitat scenes from the animal's own traits, using my selected designs in varied models
 - [ ] repetitive animations made random and varied (stage 9), calm ones left alone
-- [ ] key elements above the bottom fifth (partial overlay accepted), only minor, fitting, darker things below
+- [ ] key elements above the bottom fifth (partial overlay accepted), only simple secondary elements below, fitting the mood, composition and topic (darker is a good fit)
 - [ ] varied models across neighbouring cards
 - [ ] review loop (stage 11) run: visual (partial overlay accepted), motion, content, automated checks, improvement round
 - [ ] XML valid, tests pass, reduced-motion rule last, only changed cards rewritten, committed, not pushed
