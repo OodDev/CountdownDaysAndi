@@ -443,12 +443,14 @@ const load = path => fetch(path, {cache: 'no-store'}).then(r => { if (!r.ok) thr
     else if (!e.target.closest('button')) shut();   // anywhere else: the card or the empty space
   };
   full.oncancel = e => { e.preventDefault(); shut(); };
-  full.onkeydown = e => {
+  // on the document, not the dialog: when focus is lost (a rebuilt button, a click on the picture) keys go to <body>
+  document.addEventListener('keydown', e => {
+    if (!full.open) return;
     const step = {ArrowLeft: -1, ArrowRight: 1}[e.key];
     if (!step || e.altKey || e.ctrlKey || e.metaKey) return;
     e.preventDefault();
     turn(step);
-  };
+  });
   // scroll or swipe sideways: next or previous time of day; up or down: close, as in the catalogue
   let spent = 0, from, done;
   full.onwheel = e => {
