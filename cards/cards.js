@@ -684,5 +684,15 @@ window.CARDS = [
       "hu": "Még {n} éjszaka.\nNe ébressz fel.\nTűpárna vagyok, dolgom van.",
       "it": "[Una notte|{n} notti].\nNon svegliarmi.\nSono impegnato a fare il puntaspilli."
     }
+  },
+  {
+    "n": 374,
+    "subject": "Raccoon",
+    "name": "Midnight snack thief, winter",
+    "phrases": {
+      "en": "You stole my heart, I stole the cheese.",
+      "hu": "Elloptad a szívem, én meg a sajtot.",
+      "it": "Tu rubi cuori, io il formaggio."
+    }
   }
 ];
