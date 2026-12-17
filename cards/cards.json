@@ -604,5 +604,85 @@
       "hu": "Még {n} éjszaka.\nA hold és én is fent vagyunk.\nMindketten gömbölydedek.",
       "it": "[Una notte|{n} notti].\nIo e la luna siamo svegli.\nSiamo tutti e due tondi."
     }
+  },
+  {
+    "n": 366,
+    "subject": "Hedgehog",
+    "name": "Candles on the spikes",
+    "phrases": {
+      "en": "[{n} night|{n} nights].\nIt's not my birthday.\nThe candles insisted.",
+      "hu": "Még {n} éjszaka.\nNem az én szülinapom.\nA gyertyák erősködtek.",
+      "it": "[Una notte|{n} notti].\nNon è il mio compleanno.\nLe candeline hanno insistito."
+    }
+  },
+  {
+    "n": 367,
+    "subject": "Hedgehog",
+    "name": "Balloons on the spikes",
+    "phrases": {
+      "en": "[{n} day|{n} days].\nI only wanted one balloon.\nThe others came along.",
+      "hu": "Még {n} nap.\nCsak egy lufit akartam.\nA többi csak jött.",
+      "it": "[Un giorno|{n} giorni].\nVolevo solo un palloncino.\nGli altri si sono uniti."
+    }
+  },
+  {
+    "n": 368,
+    "subject": "Hedgehog",
+    "name": "Apple porter in the pantry",
+    "phrases": {
+      "en": "[{n} night|{n} nights].\nNot stealing.\nJust carrying, very slowly.",
+      "hu": "Még {n} éjszaka.\nNem lopok.\nCsak nagyon lassan viszem.",
+      "it": "[Una notte|{n} notti].\nNon rubo.\nPorto, molto lentamente."
+    }
+  },
+  {
+    "n": 369,
+    "subject": "Hedgehog",
+    "name": "Sock collector",
+    "phrases": {
+      "en": "[{n} day|{n} days].\nFound your missing socks.\nThe other halves are a secret.",
+      "hu": "Még {n} nap.\nMegvannak az elveszett zoknik.\nA párjuk titok.",
+      "it": "[Un giorno|{n} giorni].\nHo trovato i calzini spaiati.\nLe metà restano un segreto."
+    }
+  },
+  {
+    "n": 370,
+    "subject": "Hedgehog",
+    "name": "Tangled in yarn",
+    "phrases": {
+      "en": "[{n} day|{n} days].\nKnitting is easy.\nFinishing is the problem.",
+      "hu": "Még {n} nap.\nA kötés könnyű.\nA befejezés a baj.",
+      "it": "[Un giorno|{n} giorni].\nLavorare a maglia è facile.\nTerminare è il problema."
+    }
+  },
+  {
+    "n": 371,
+    "subject": "Hedgehog",
+    "name": "Pretending to be a cactus",
+    "phrases": {
+      "en": "[{n} night|{n} nights].\nI'm a cactus.\nA very soft one.",
+      "hu": "Még {n} éjszaka.\nKaktusz vagyok.\nNagyon puha.",
+      "it": "[Una notte|{n} notti].\nSono un cactus.\nMorbidissimo."
+    }
+  },
+  {
+    "n": 372,
+    "subject": "Hedgehog",
+    "name": "Bubble bath",
+    "phrases": {
+      "en": "[{n} day|{n} days].\nBath time.\nThe duck stays, I decide.",
+      "hu": "Még {n} nap.\nFürdőidő.\nA kacsa marad, én döntök.",
+      "it": "[Un giorno|{n} giorni].\nOra del bagnetto.\nLa paperella resta, decido io."
+    }
+  },
+  {
+    "n": 373,
+    "subject": "Hedgehog",
+    "name": "Pincushion nap",
+    "phrases": {
+      "en": "[{n} night|{n} nights].\nDon't wake me.\nI'm busy being a pincushion.",
+      "hu": "Még {n} éjszaka.\nNe ébressz fel.\nTűpárna vagyok, dolgom van.",
+      "it": "[Una notte|{n} notti].\nNon svegliarmi.\nSono impegnato a fare il puntaspilli."
+    }
   }
 ]

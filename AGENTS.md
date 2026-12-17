@@ -47,3 +47,4 @@ Scripts are classic (not modules) and load in order: `countdown.js`, `fallback-s
   - `prototypes/`: bigger explorations with many rounds or their own scripts, one subfolder each. Local, git-ignored. Do not ship it or change older work in it.
   Pages there are two folders down: load site files with `../../` (for example `../../cards/104.svg`). Note each new page in that folder's README.
 - Commit each major change. Push only when asked explicitly.
+- Bottom fifth of a card (y > 512 of 640) is covered by the number and phrase: no key subject or story there. Only minor elements, darker, fitting the scene's mood and colours.
