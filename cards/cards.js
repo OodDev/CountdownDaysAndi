@@ -694,5 +694,15 @@ window.CARDS = [
       "hu": "Elloptad a szívem, én meg a sajtot.",
       "it": "Tu rubi cuori, io il formaggio."
     }
+  },
+  {
+    "n": 375,
+    "subject": "Raccoon",
+    "name": "Snack thief, bright winter day",
+    "phrases": {
+      "en": "You stole my heart, I stole the cheese.",
+      "hu": "Elloptad a szívem, én meg a sajtot.",
+      "it": "Tu rubi cuori, io il formaggio."
+    }
   }
 ];
