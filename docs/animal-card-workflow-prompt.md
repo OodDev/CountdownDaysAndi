@@ -55,8 +55,6 @@ This is **not** a one-shot job. Go one stage at a time and never start the next 
 
 ### House rules for every card (from `AGENTS.md`, repeated because they shape every stage)
 - **The writings cover the lower part of the card.** The number and phrase sit over the bottom fifth (y > 512 of 640), and the big number word starts much higher, at roughly 62–65% of the height. Keep the face, the main subject and the story above y 512, and keep faces above the big number. Only minor, darker elements that fit the scene's mood and colours go in the bottom fifth.
-- **Continue the ground below the subject.** Never leave a flat strip at the bottom. Carry on the scene's own floor, soil, lines and perspective, and add a few small props (fallen items, crumbs, pebbles, tools) that belong to the scene.
-- **No gradients.** Do not add fades, vignettes or shading gradients. Use flat fills and flat shapes. If something has low contrast against the number, recolour or darken the scene's own object (floor, tub, plate, wall) instead. The shared sky and glow gradients of the scene presets stay.
 - **Vary the models.** Cards of one set must not all use the same model. Mix the designs I selected, colours, ages and poses, so neighbours differ.
 - **Text stays in HTML**, never inside the SVG. All motion uses only `transform`, `translate`, `scale`, `rotate`, `opacity` (and `visibility` for hiding a wrapping particle).
 
@@ -147,7 +145,7 @@ Add natural motion, then make it realistic:
 - **Ears:** twitch now and then, each ear on its own delay.
 - **Nose:** short sniff bursts (small scale pulse).
 - **Head:** slow small nod or tilt (about 1°).
-- **Body:** breathing that is **just barely visible**, a scale change of about 1% on a 4–6 s cycle; sleepers breathe slower.
+- **Body:** breathing that is **little visible**, a scale change of about 2% on a 4–6 s cycle; sleepers breathe slower.
 - **Tail:** sway from its base, if the animal has one; faster on windy cards.
 - **Props and breath:** held objects sway slightly; breath puffs rise in the cold on winter cards.
 - **Interactions:** a creature flies in, lands near the animal and leaves; another crawls past; creatures react in the same scene.
@@ -160,14 +158,14 @@ Invent 8 scenes outside the animal's natural habitat, each with a story that com
 - Reusable acting kit: a few expression helpers (sweat drop, chewing or puffed cheeks, extra blush, props carried on the animal's own features) built once and reused.
 - Each background is its own SVG layer (walls, floor, light glow, patterns defined in `<defs>`), built from a "plain" scene so the shared scene presets are not touched.
 - Add distinct animation per scene (flickering flames, floating balloons, shivering objects, rising bubbles, swaying yarn) with different delays and durations, so identical items never move in step.
-- Obey the house rules: subject above the bottom fifth and above the big number, the floor continued below with a few scene props, flat colours only, enough contrast for the white number (recolour pale objects behind it).
+- Obey the house rules: subject above the bottom fifth and above the big number, enough contrast for the white number (recolour pale objects behind it).
 - Same catalogue steps as stage 2 (cards, phrases, `cards.js`, `SECTIONS`).
 
 ### Stage 9 · Verify and ship
 Verify and fix only; do not regenerate the whole set.
 1. Check XML validity (`xmllint --noout cards/NNN.svg`) for every new card.
-2. Look at a contact sheet and zoomed views for faces, hands, props and overlaps. Build the sheet with the **real number, phrase and circles overlaid** on each card (a test page in `showcase/tries/` using the catalogue's styles and a count such as 12, so the long word "twelve" shows), because the number covers more than the bottom fifth. List which faces and subjects are fully, partly or not covered.
-3. Fix **only the fully covered** ones (lift the whole scene, continue the floor, keep the scene intact). Leave partly covered ones as they are, and tell me which they are.
+2. Look at a contact sheet and zoomed views for faces, hands, props and overlaps. **PARTIAL overlay is accepted.** List which faces and subjects are fully, partly or not covered by the number and phrase.
+3. Fix **only the fully covered** ones (lift the whole scene, keep the scene intact). Leave partly covered ones as they are, and tell me which they are.
 4. `node --test` must pass.
 5. Check the phrases in a test page that measures word positions for counts 0–30 in en, hu and it at several widths (300–460 px): no lone word on a line after the first. (Count by word positions, not `getClientRects` of the whole phrase.)
 6. Fetch fresh versions (`?v=N`) so what we see is the latest. Local servers may keep running. Delete throwaway test pages.
@@ -178,19 +176,19 @@ Verify and fix only; do not regenerate the whole set.
 Run this loop whenever I say "check them", "improve them" or after any batch of edits. Fix what you find, then re-run the checks. Do not regenerate approved cards that did not change (use `--only`).
 
 **A. Visual review (look, do not assume)**
-- Contact sheet of all cards with the real writings overlaid, then a zoomed view of every face, hand, prop and overlap.
+- Contact sheet of all cards, then a zoomed view of every face, hand, prop and overlap.
 - Anatomy: limbs joined, paws on props, tail attached, nothing floating or cut off.
 - Layering: neck wear under the chin, headwear over the ears, props in front of the body, creatures on a perch or the ground.
 - Light: same direction on every card, shadows offset the same way, no bright object behind the face.
 - Faces: friendly or as intended (embarrassed, sleepy, sly); never hostile unless asked.
-- Composition: subject in the centre band, key elements above the bottom fifth, floor or soil continued at the bottom, nothing important near the edges (tall and wide screens crop).
-- Contrast: white number and phrase on pale snow, sky, tiles or plates is a MISTAKE; recolour the scene object (no gradients).
+- Composition: subject in the centre band, key elements above the bottom fifth, nothing important near the edges (tall and wide screens crop).
+- Contrast: white number and phrase on pale snow, sky, tiles or plates is a MISTAKE; recolour the scene object.
 - Variety: neighbouring cards do not repeat the same model.
 - Also check the MISTAKE list in `~/.claude/CLAUDE.md` and flag any hit plainly.
 
 **B. Motion review**
 - Wind only on the agreed cards; other cards calm; the wind itself is never drawn.
-- Motion looks physical: falling things fall, clouds drift one way, birds hop, breathing is slow and barely visible.
+- Motion looks physical: falling things fall, clouds drift one way, birds hop, breathing is slow and little visible.
 - No two things moving in lockstep (same class, same duration, same delay); fix repeated flames, glows and wobbles.
 - Windy cards: no backward flashes, the loop closes, whirls stop within 3 s after a gust.
 - Animation uses only `transform`, `translate`, `scale`, `rotate`, `opacity`, `visibility`; no layout or filter animation; the reduced-motion rule is the last rule in the `<style>`.
@@ -203,13 +201,13 @@ Run this loop whenever I say "check them", "improve them" or after any batch of 
 **D. Automated checks**
 - `xmllint --noout cards/NNN.svg` for every new card.
 - `node --test` passes.
-- Script the checks: no `<text>`, no external `href`/`url(http`/`@import`, correct `viewBox`, only allowed animated properties, reduced-motion rule last, no gradient defs that you added. Shared ids repeated across cards are fine because the cards load through `<img>`.
+- Script the checks: no `<text>`, no external `href`/`url(http`/`@import`, correct `viewBox`, only allowed animated properties, reduced-motion rule last. Shared ids repeated across cards are fine because the cards load through `<img>`.
 - Size check: list the biggest cards and say why (a card is ideally under about 40 KB; baked wind loops are the usual exception).
 - Open the catalogue and `preview.html?day=N` at 375×812 and at a desktop width; read the console for errors.
 
 **E. Improvement round**
 - List every problem found as before → after values, fix it in the generator, regenerate only the affected cards, re-run A–D.
-- Then propose 3 optional improvements (for example a pale-card contrast fix with flat colours, lighter wind files, a small extra interaction) and wait for my choice.
+- Then propose 3 optional improvements (for example a pale-card contrast fix, lighter wind files, a small extra interaction) and wait for my choice.
 - Commit each round with a message that names the cards and the fix. Do not push until I ask.
 
 ---
@@ -234,9 +232,9 @@ Run this loop whenever I say "check them", "improve them" or after any batch of 
 - [ ] only obvious anatomy, overlap and layering mistakes fixed; light consistent
 - [ ] secondary elements per card, plus one odd, non-cliché extra
 - [ ] realistic moving elements; wind only on the agreed cards, baked as a seamless gust loop, wind never drawn
-- [ ] subtle idle animation on the animal (eyes, ears, nose, head, barely visible breathing, props, interactions)
+- [ ] subtle idle animation on the animal (eyes, ears, nose, head, little visible breathing, props, interactions)
 - [ ] 8 creative off-habitat scenes from the animal's own traits, using my selected designs in varied models
-- [ ] subject above the bottom fifth and above the big number, floor continued below, flat colours only, no gradients added
+- [ ] subject above the bottom fifth and above the big number
 - [ ] varied models across neighbouring cards
-- [ ] review loop (stage 10) run: visual with real writings overlaid, motion, content, automated checks, improvement round
+- [ ] review loop (stage 10) run: visual (partial overlay accepted), motion, content, automated checks, improvement round
 - [ ] XML valid, tests pass, reduced-motion rule last, only changed cards rewritten, committed, not pushed
