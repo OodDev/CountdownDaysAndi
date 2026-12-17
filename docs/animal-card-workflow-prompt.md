@@ -161,11 +161,11 @@ Fix in the generator, regenerate only the windy cards, re-test.
 
 ### Stage 8 · A second set: off-habitat cards with improvised scenes
 Make new cards outside the animal's natural habitat: **new, improvised scenes**, 8 of them, each with a story that comes from **this animal's own traits** (what makes it special: its coat, spikes, shell, size, habits). Do not copy the scenes or instructions of any earlier animal's set; invent them fresh for this animal.
-- Show me a numbered list of 8 ideas, one line each (place and story), and ask which to build. Include indoor, urban, rural, festive and night settings.
+- Show me a numbered list of 8 ideas, one line each (place and story), and ask which to build. Aim for a wide mix of places and moods. Any examples I or this prompt give (indoor, urban, rural, festive, night, or a kitchen, a bath, a workshop) are only to spark ideas, never a list to pick from. **The list is not restrictive:** invent new, improvised, surprising settings and stories, and prefer your own ideas over the examples.
 - **Use the different models I selected in stage 1b** for the actors, in varied colours, ages and poses. Never use just one model for all eight.
-- Reusable acting kit: a few expression helpers (sweat drop, extra blush, puffed cheeks, wide eyes, props that use the animal's own features) built once and reused.
+- Reusable acting kit: a few expression helpers (for example sweat drop, extra blush, puffed cheeks, wide eyes, props that use the animal's own features; add any others the stories need) built once and reused.
 - Each background is its own SVG layer (walls, floor, light glow, patterns defined in `<defs>`), built from a "plain" scene so the shared scene presets are not touched.
-- Add distinct animation per scene (for example a flickering light, something swaying, bubbles or dust rising) with different delays and durations, so identical items never move in step.
+- Add distinct animation per scene (examples only: a flickering light, something swaying, bubbles or dust rising; invent others that suit the story) with different delays and durations, so identical items never move in step.
 - Obey the house rules: subject above the bottom fifth and above the big number, enough contrast for the white number (recolour pale objects behind it).
 - Same catalogue steps as stage 3 (cards, phrases, `cards.js`, `SECTIONS`).
 
