@@ -60,6 +60,17 @@ Add natural motion, then make it realistic:
 - pollen, dust motes, seeds, petals, fireflies, embers rising from a lantern, maple "helicopter" seeds spinning down;
 - sleeping and resting animals breathe slowly.
 
+**Particle ideas** (pick 2–4 per card that fit the scene; vary size, speed, delay and opacity so nothing moves in lockstep):
+- *Forest and meadow:* pollen, dandelion seeds floating up, petals, light dust in sunbeams, fireflies at dusk, a few green leaves, spores near mushrooms, dew sparkles.
+- *Winter:* big and small snowflakes at different speeds, blown snow powder from the ground, ice glitter, breath puffs, falling snow from a branch, frost sparkles.
+- *Autumn:* leaves in three colours, spinning maple seeds, acorns dropping, smoke from a chimney, drifting cobwebs, dust in low golden light.
+- *Night:* fireflies, shooting stars, twinkling stars, embers rising from a fire or lantern, moths, drifting mist, aurora ribbons, glowing spores, sleepy "z" letters.
+- *Rain and water:* raindrops with small splashes, ripples on a pond, bubbles rising, mist, puddle shimmer, falling droplets from leaves.
+- *Indoor and party:* confetti, balloons slowly rising, candle smoke wisps, steam from a hot drink, crumbs, flour dust, sparkles on a cake, floating hearts, soap bubbles.
+- *Warm and dry (desert, beach):* heat shimmer, sand blown low, tumbleweed, sea spray, sun glints on water, drifting feathers.
+- *Emotion particles (for the animal itself):* sweat drop, small hearts, sparkles around something precious, sweat puffs when running, dust cloud when landing, tiny stars when startled.
+- *Rules:* particles stay small and soft, never cross the face or the number area for long, use `transform`/`translate`/`opacity` only, fall or rise in the direction physics suggests, and stop under `prefers-reduced-motion`.
+
 **Wind rule:** visible wind (streaks, sideways-blown snow or petals, faster tail sway) on **only one card per time of day**. All other cards are calm.
 
 ### Stage 7 · Animate the animal itself (subtle)
