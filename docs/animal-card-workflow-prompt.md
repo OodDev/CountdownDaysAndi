@@ -9,7 +9,7 @@ Work in the order of the stages, following "How to run this" below. Finish and c
 
 I want to add **{ANIMAL}** to the countdown site as new cards. Follow `AGENTS.md` and `docs/master-card-style.md` (flat storybook style: no outlines, layered tones, round-capped strokes, shared eye kit). Put exploration in `prototypes/{animal-folder}/` (git-ignored) and small one-question tries in `showcase/tries/`. Commit each finished stage. Do not push until I say so.
 
-Reference photos (if any): `{path-to-photos}`. Mood and personality: `{e.g. cheeky, cute, sleepy, clumsy}`.
+Reference photos (if any): `{path-to-photos}`. Give a variety of moods and personalities: `{e.g. cheeky, cute, sleepy, clumsy, sexy, cub, adult}`.
 
 ### How to run this: step by step, with the user in the loop
 This is **not** a one-shot job. Go one stage at a time and never start the next stage before I have seen the result of the current one.
@@ -59,6 +59,15 @@ This is **not** a one-shot job. Go one stage at a time and never start the next 
    - No hard-to-read expressions: remove slanted eyebrows or big smiles if the face looks angry; remove round "surprised" mouths.
    - Keep the face friendly: small smile, soft eyes, optional blush.
    - Improve any head that looks wrong (shape, eye placement, muzzle, ears).
+
+### Stage 1b · Moods and ages showcase, then choose what goes into the real cards
+Before any catalogue card is made, build a **showcase page** of the animal in various moods and ages, so I can pick.
+1. **Ages:** adult, cub (young), and an extra-cute adult.
+2. **Moods** (each shown on the same base pose so they compare fairly): cute, sleepy, cheeky, curious, shy or embarrassed, proud, dreamy or romantic, playful, grumpy-but-funny. Add or drop moods that suit the animal. Keep every face friendly (no angry-looking expressions).
+3. Mood is carried by: eyes (open, closed, half-closed, sideways glance), mouth (small smile, relaxed, tongue out), blush, ears (up, back, drooping), posture (upright, curled, leaning), tail, and a small prop or particle (heart, "z", sweat drop, sparkle).
+4. Number every tile and label it with age and mood. One page, a grid of tiles, no scrolling puzzles.
+5. **Then ask me, as checkboxes, which numbers to implement in the real cards** (multi-select), and which scene or time of day each should go in. Wait for my answer. Build only the chosen ones.
+6. Keep the unchosen tiles in the showcase page (do not delete them); they may be used later.
 
 ### Stage 2 · Turn tiles into catalogue cards
 1. Each card is a self-contained SVG, `viewBox 0 0 360 640`, `preserveAspectRatio="xMidYMid slice"`, inline `<style>` with CSS animations, no text inside the art.
@@ -188,6 +197,7 @@ Run this loop whenever I say "check them", "improve them" or after any batch of 
 ## Short checklist to paste at the end of any request
 
 - [ ] every stage started with an explicit plan, optional checkbox questions, and ended with my approval
+- [ ] moods and ages showcase built; I chose which tiles become cards
 - [ ] animal designed in poses + cubs, gallery page section added
 - [ ] 4 times of day × 4 cards exported, catalogue entries and phrases in en/hu/it
 - [ ] anatomy, overlaps, scarves/hats and light fixed
