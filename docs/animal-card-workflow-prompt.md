@@ -212,6 +212,27 @@ Run this loop whenever I say "check them", "improve them" or after any batch of 
 - Contrast: white number and phrase on pale snow, sky, tiles or plates is a MISTAKE; recolour the scene object.
 - Variety: neighbouring cards do not repeat the same model.
 - Also check the MISTAKE list in `~/.claude/CLAUDE.md` and flag any hit plainly.
+- Then run the scene consistency test below (A2) on the card, or on the cards that changed.
+
+**A2. Scene consistency test (any card, any time)**
+Run it when I say "test the consistency of the elements of the scene" or "check the scene", after adding or moving elements in a card, and before a refined card goes into the catalogue. It is a **test and a report**: change nothing until I approve the fixes.
+
+*Prompt to paste:*
+> Test the consistency of the elements of card NNN (if I do not name one, use the card we last worked on and say which you tested). Check, as in A2 of `docs/animal-card-workflow-prompt.md`: light, ground contact, perspective, scale, layering, style, cropping on phone and desktop, covering by the number and phrase, and motion. Measure, do not guess: load the raw SVG (`cards/NNN.svg?v=N`) and use `getBoundingClientRect` at 375×812 and at a desktop width. Report passes and problems with one proposed fix each (before → after). Change nothing yet. Reset the viewport to desktop when done.
+
+*What to check:*
+1. **Light.** One light source, one direction. Every object, small creatures and props included, has a soft shadow on the side away from the light and a small highlight on the side facing it. Shadows are tinted, flat, never pure black, and drawn behind their object. No object lacks a shadow that its neighbours have.
+2. **Ground contact.** The base of every resting object lies inside the surface at that depth (compute the surface edges at the object's y). The shadow touches the base (gap 0–2 px). Perched creatures have their feet on the perch. Tilted objects rest on their lowest point. Nothing floats.
+3. **Perspective.** Patterned surfaces converge toward the back and their rows get thinner; no flat, screen-aligned pattern on a receding plane. Objects further back sit higher and are smaller. All surfaces share one horizon.
+4. **Scale.** List each element's real-world size and its size on the card next to the main animal. Flag anything that reads as a different object because of its size. Cute exaggeration is fine, but keep one consistent size ladder for the whole scene.
+5. **Layering.** Back to front: sky, far scenery, ground, surface, shadows, objects, creatures, subject, items the subject holds, foreground. Nothing hidden by mistake behind the subject, the number or the circles.
+6. **Style.** Flat fills, no added gradients, the same level of detail and edge treatment everywhere, colours taken from the scene palette, no mixed corner radii or line weights. New elements look drawn by the same hand as the original.
+7. **Cropping.** The card is cropped (`slice`): compute the visible band for the tested size (`scale = max(W/360, H/640)`; on a tall phone only about x 32–328 of 360 shows). List every element cut by an edge and every element within about 12 px of one. Nothing key, small or detailed near the side edges.
+8. **Covering.** Bottom fifth (y > 512) holds only simple, preferably darker, secondary elements. List what the number, phrase, circles and labels cover, and whether each face and subject is fully, partly or not covered (partly is accepted). Small details must not sit exactly under a circle or label edge.
+9. **Motion.** Amplitude matches size (small things move less). Parts stay attached while moving (a perched creature pivots on its feet, a held item follows the hands). Nothing moves in lockstep. Falling things fall, clouds drift one way. Cycles are long and uneven (stage 9). The reduced-motion rule is last. Step the animation clocks to several moments of each cycle and measure; a still frame is not enough.
+10. **Mistakes list.** Check `~/.claude/CLAUDE.md` and call every hit a MISTAKE.
+
+*Report format:* a short table (check · pass or problem · what you measured), then the problems as a numbered list with one proposed fix each (before → after), most visible first. Say what you could not verify. End by asking, as checkboxes, which fixes to apply. After the fixes, re-run only the failed checks.
 
 **B. Motion review**
 - Wind on 1 card per time of day only; other cards calm; the wind itself is never drawn.
