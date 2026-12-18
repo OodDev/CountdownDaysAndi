@@ -290,9 +290,9 @@ window.CARDS = [
     "subject": "Raccoon",
     "name": "Fridge raid",
     "phrases": {
-      "en": "[{n} night|{n} nights].\nI only came for the light.\nThe cheese was on the way.",
-      "hu": "Még {n} éjszaka.\nCsak a fényért jöttem.\nA sajt útba esett.",
-      "it": "[Una notte|{n} notti].\nSono venuto solo per la luce.\nIl formaggio era di strada."
+      "en": "I only came for the light.\nThe cheese was on the way.",
+      "hu": "Csak a fényért jöttem.\nA sajt útba esett.",
+      "it": "Sono venuto solo per la luce.\nIl formaggio era di strada."
     }
   },
   {
