@@ -724,5 +724,15 @@
       "hu": "Még {n} nap. Málnagyon várlak.",
       "it": "Ancora [un giorno|{n} giorni].\nIl picnic aspetta, io un po' meno."
     }
+  },
+  {
+    "n": 378,
+    "subject": "Raccoon",
+    "name": "Berry picnic, animated, refined: even berries, cut cloth with loose threads",
+    "phrases": {
+      "en": "[{n} day|{n} days]. I like you berry much. Hurry.",
+      "hu": "Még {n} nap. Málnagyon várlak.",
+      "it": "Ancora [un giorno|{n} giorni].\nIl picnic aspetta, io un po' meno."
+    }
   }
 ]
