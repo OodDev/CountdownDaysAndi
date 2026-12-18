@@ -734,5 +734,15 @@ window.CARDS = [
       "hu": "Még {n} nap. Málnagyon várlak.",
       "it": "Ancora [un giorno|{n} giorni].\nIl picnic aspetta, io un po' meno."
     }
+  },
+  {
+    "n": 379,
+    "subject": "Raccoon",
+    "name": "Corn cob in the cornfield, animated: owl, mist, moths, chewing raccoon",
+    "phrases": {
+      "en": "[{n} night|{n} nights].\nThis cob? Never seen it.\nPlease keep walking.",
+      "hu": "Még {n} éjszaka.\nEz a kukorica? Nem láttam.\nMenj csak tovább.",
+      "it": "[Una notte|{n} notti].\nQuesta pannocchia? Mai vista.\nContinua a camminare."
+    }
   }
 ];
