@@ -86,9 +86,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 const SLOTS = ['forest', 'winter', 'autumn', 'night'];
 const HOURS = ['05–13', '13–17', '17–21', '21–05'];
 const TEXT = {
-  en: {ask: 'Which day?', go: 'Preview', bad: max => `Enter a number from 0 to ${max}`, times: 'Time of day', card: 'Card', names: ['Forest', 'Winter', 'Autumn', 'Night']},
-  hu: {ask: 'Melyik nap?', go: 'Megnézem', bad: max => `Írj be egy számot 0 és ${max} között`, times: 'Napszak', card: 'Kártya', names: ['Erdő', 'Tél', 'Ősz', 'Éjszaka']},
-  it: {ask: 'Quale giorno?', go: 'Vedi', bad: max => `Inserisci un numero da 0 a ${max}`, times: 'Momento del giorno', card: 'Carta', names: ['Foresta', 'Inverno', 'Autunno', 'Notte']}
+  en: {ask: 'Which day?', go: 'Preview', bad: max => `Enter a number from 0 to ${max}`, times: 'Time of day', card: 'Card', missing: 'missing', names: ['Forest', 'Winter', 'Autumn', 'Night']},
+  hu: {ask: 'Melyik nap?', go: 'Megnézem', bad: max => `Írj be egy számot 0 és ${max} között`, times: 'Napszak', card: 'Kártya', missing: 'hiányzik', names: ['Erdő', 'Tél', 'Ősz', 'Éjszaka']},
+  it: {ask: 'Quale giorno?', go: 'Vedi', bad: max => `Inserisci un numero da 0 a ${max}`, times: 'Momento del giorno', card: 'Carta', missing: 'mancante', names: ['Foresta', 'Inverno', 'Autunno', 'Notte']}
 };
 const keep = (key, value) => { try { return value === undefined ? localStorage.getItem(key) : localStorage.setItem(key, value); } catch { return null; } };
 let lang = keep('lang') in TEXT ? keep('lang') : 'en';
@@ -147,6 +147,7 @@ const cardInner = (n, c) => {
     <span class="circles"><span><b>${n}</b>${ui.days(n)}</span><span><b>${n * 24}</b>${ui.hours(n * 24)}</span><span><b>1</b>${ui.wish}</span></span></span>`;
 };
 const live = n => Object.assign(new Image(), {src: `cards/${String(n).padStart(3, '0')}.svg`, alt: ''});
+const hideBroken = img => { img.onerror = () => { img.style.visibility = 'hidden'; }; return img; };
 const fitWord = () => {
   const big = fullCard.querySelector('.big');
   if (!big || !full.open) return;
@@ -159,17 +160,21 @@ const timesBox = full.querySelector('.times');
 timesBox.innerHTML = SLOTS.map((_, i) => `<button data-slot="${i}" aria-pressed="false"><span></span><small>${HOURS[i]}</small></button>`).join('');
 const showView = (n, slot) => {
   viewDay = n; viewSlot = slot;
-  const num = grid[n][slot], c = byNumber[num], t = TEXT[lang];
+  const t = TEXT[lang];
+  // a card that is scheduled but missing: show the slot's original scene instead, and say so
+  const wanted = (grid[n] || [])[slot];
+  const num = byNumber[wanted] ? wanted : byNumber[133 + slot] ? 133 + slot : window.CARDS[0].n;
+  const c = byNumber[num], gone = num !== wanted;
   // keep the old picture until the new one has loaded, so there is no black flash
   const old = fullCard.querySelector('img');
   fullCard.innerHTML = cardInner(n, c) + `<div class="lang" role="group" aria-label="Language">${['en', 'hu', 'it'].map(l => `<button data-lang="${l}" aria-pressed="${l === lang}">${l.toUpperCase()}</button>`).join('')}</div>`;
-  const next = live(num);
+  const next = hideBroken(live(num));
   if (!old) fullCard.prepend(next);
   else {
     fullCard.prepend(old);
     next.decode().catch(() => {}).then(() => { if (viewDay === n && viewSlot === slot) old.replaceWith(next); });
   }
-  fullText.textContent = `${t.names[slot]} · ${t.card} ${num}`;
+  fullText.textContent = `${t.names[slot]} · ${t.card} ${num}` + (gone ? ` (${t.card} ${wanted ?? '?'} ${t.missing})` : '');
   timesBox.setAttribute('aria-label', t.times);
   TextFade.start(fullCard.querySelector('.count'), c.textFade);
   fitWord();
