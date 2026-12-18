@@ -68,3 +68,24 @@ test('the real schedule.json survives a round trip through the grid', () => {
   const back = C.gridToSchedule(grid, real.default);
   assert.deepStrictEqual(C.dayGrid(back, 99), grid);
 });
+
+test('every card the published schedule names exists: entry, picture and cards.js copy', () => {
+  const sched = JSON.parse(fs.readFileSync(__dirname + '/../schedule.json', 'utf8'));
+  const list = JSON.parse(fs.readFileSync(__dirname + '/../cards/cards.json', 'utf8'));
+  const known = new Set(list.map(c => c.n));
+  const copy = fs.readFileSync(__dirname + '/../cards/cards.js', 'utf8');
+  assert.deepStrictEqual(JSON.parse(copy.replace(/^window\.CARDS = /, '').replace(/;\s*$/, '')), list, 'cards.js is out of date: regenerate it');
+  for (const [day, nums] of Object.entries(sched)) for (const n of nums) {
+    assert.ok(known.has(n), `day ${day}: card ${n} is not in cards.json`);
+    assert.ok(fs.existsSync(`${__dirname}/../cards/${String(n).padStart(3, '0')}.svg`), `day ${day}: cards/${n}.svg is missing`);
+  }
+});
+
+test('every card in cards.json is placed in a catalogue section', () => {
+  const list = JSON.parse(fs.readFileSync(__dirname + '/../cards/cards.json', 'utf8'));
+  const html = fs.readFileSync(__dirname + '/../catalogue.html', 'utf8');
+  const block = html.slice(html.indexOf('const SECTIONS = ['), html.indexOf('];', html.indexOf('const SECTIONS = [')));
+  const placed = new Set((block.match(/\[[\d,\s]+\]/g) || []).flatMap(a => JSON.parse(a)));
+  const loose = list.map(c => c.n).filter(n => !placed.has(n));
+  assert.deepStrictEqual(loose, [], 'cards missing from SECTIONS in catalogue.html');
+});
