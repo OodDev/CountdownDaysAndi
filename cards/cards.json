@@ -740,9 +740,9 @@
     "subject": "Raccoon",
     "name": "Corn cob in the cornfield, animated: owl, mist, moths, chewing raccoon",
     "phrases": {
-      "en": "[{n} night|{n} nights].\nThis cob? Never seen it.\nPlease keep walking.",
-      "hu": "Még {n} éjszaka.\nEz a kukorica? Nem láttam.\nMenj csak tovább.",
-      "it": "[Una notte|{n} notti].\nQuesta pannocchia? Mai vista.\nContinua a camminare."
+      "en": "[{n} night|{n} nights].\nMunch munch.",
+      "hu": "Még {n} éjszaka.\nRopp-ropp.",
+      "it": "[Una notte|{n} notti].\nGnam gnam."
     }
   },
   {
