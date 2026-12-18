@@ -302,7 +302,7 @@ window.CARDS = [
     "phrases": {
       "en": "[{n} night|{n} nights].\nHad to stop this pizza from following me around looking at me funnnyyyy.",
       "hu": "Még {n} éjszaka.\nMeg kellett állítanom ezt a pizzát mert végig követett és olyan viccesen nézett rám.",
-      "it": "[Una notte|{n} notti].\nHo dovuto fermare questa pizza: mi seguiva ovunque guardandomi in modo stranooo."
+      "it": "[Una notte|{n} notti].\nHo dovuto fermare questa pizza: mi seguiva ovunque guardandomi in modo losco."
     }
   },
   {
