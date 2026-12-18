@@ -156,7 +156,7 @@ const hideBroken = (img, slot) => {
   img.dataset.num = (img.src.match(/(\d+)\.svg/) || [])[1];
   return img;
 };
-const showGone = () => { const t = TEXT[lang]; if (fullText.dataset.gone && !fullText.textContent.includes(t.missing)) fullText.textContent += ` (${t.card} ${+fullText.dataset.gone} ${t.missing})`; };
+const showGone = () => { const t = TEXT[lang]; if (fullText.dataset.gone) fullText.textContent = `${t.names[viewSlot]} · ${t.card} ${+fullText.dataset.gone} ${t.missing}`; };
 const fitWord = () => {
   const big = fullCard.querySelector('.big');
   if (!big || !full.open) return;
