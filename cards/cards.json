@@ -744,5 +744,15 @@
       "hu": "Még {n} éjszaka.\nEz a kukorica? Nem láttam.\nMenj csak tovább.",
       "it": "[Una notte|{n} notti].\nQuesta pannocchia? Mai vista.\nContinua a camminare."
     }
+  },
+  {
+    "n": 380,
+    "subject": "Raccoon",
+    "name": "Baguette on the run, animated: perspective blanket, sparrow, ants, blinking raccoon",
+    "phrases": {
+      "en": "[{n} day|{n} days].\nI borrowed a baguette.\nI'll return it. Eventually.",
+      "hu": "Még {n} nap.\nKölcsönvettem egy bagettet.\nVisszaadom. Valamikor.",
+      "it": "[Un giorno|{n} giorni].\nHo preso in prestito una baguette.\nLa restituirò. Prima o poi."
+    }
   }
 ]
