@@ -754,5 +754,15 @@ window.CARDS = [
       "hu": "Még {n} nap.\nKölcsönvettem egy bagettet.\nVisszaadom.",
       "it": "[Un giorno|{n} giorni].\nHo preso in prestito una baguette.\nLa restituirò."
     }
+  },
+  {
+    "n": 381,
+    "subject": "Raccoon",
+    "name": "Pizza in the spotlight, animated: scene lifted, lamp over the raccoon, hopping pigeon",
+    "phrases": {
+      "en": "Had to stop this pizza from following me around looking at me funnnyyyy.",
+      "hu": "Meg kellett állítanom ezt a pizzát: mindenhová követett és gyanúsan nézett rám.",
+      "it": "Ho dovuto fermare questa pizza: mi seguiva ovunque guardandomi in modo losco."
+    }
   }
 ];
