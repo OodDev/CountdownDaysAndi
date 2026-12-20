@@ -470,9 +470,9 @@ window.CARDS = [
     "subject": "Hedgehog",
     "name": "The best acorn",
     "phrases": {
-      "en": "[{n} day|{n} days].\nFound the best acorn.\nNot sharing.\nOkay, maybe with you.",
-      "hu": "Még {n} nap.\nMegtaláltam a legjobb makkot.\nNem osztom meg.\nVeled talán.",
-      "it": "[Un giorno|{n} giorni].\nTrovata la ghianda migliore.\nNon la divido.\nCon te, forse."
+      "en": "Found the best acorn.\nNot sharing.\nOkay, maybe with you.",
+      "hu": "Megtaláltam a legjobb makkot.\nNem osztom meg.\nVeled talán.",
+      "it": "Trovata la ghianda migliore.\nNon la divido.\nCon te, forse."
     }
   },
   {
