@@ -780,9 +780,9 @@
     "subject": "Squirrel",
     "name": "Where did the acorn go",
     "phrases": {
-      "en": "[{n} day|{n} days].\nI lost my acorn.\nMaybe it turns up by then.\nOr at least you do.",
-      "hu": "Még {n} nap.\nElvesztettem a makkomat.\nTalán addigra előkerül.\nVagy legalább te.",
-      "it": "Ancora [un giorno|{n} giorni].\nHo perso la mia ghianda.\nForse si ritrova.\nO almeno ritrovo te."
+      "en": "[{n} day|{n} days].\n!!!",
+      "hu": "Még {n} nap.\n!!!",
+      "it": "Ancora [un giorno|{n} giorni].\n!!!"
     }
   }
 ]
