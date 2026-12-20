@@ -774,5 +774,15 @@ window.CARDS = [
       "hu": "Még {n} nap.\nCsak a héja maradt.\nLekéstem.",
       "it": "[Un giorno|{n} giorni].\nÈ rimasto solo il guscio.\nSono arrivato tardi."
     }
+  },
+  {
+    "n": 383,
+    "subject": "Squirrel",
+    "name": "Where did the acorn go",
+    "phrases": {
+      "en": "[{n} day|{n} days].\nI lost my acorn.\nMaybe it turns up by then.\nOr at least you do.",
+      "hu": "Még {n} nap.\nElvesztettem a makkomat.\nTalán addigra előkerül.\nVagy legalább te.",
+      "it": "Ancora [un giorno|{n} giorni].\nHo perso la mia ghianda.\nForse si ritrova.\nO almeno ritrovo te."
+    }
   }
 ];
