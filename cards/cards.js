@@ -780,9 +780,9 @@ window.CARDS = [
     "subject": "Squirrel",
     "name": "Where did the acorn go",
     "phrases": {
-      "en": "[{n} day|{n} days].\n!!!",
-      "hu": "Még {n} nap.\n!!!",
-      "it": "Ancora [un giorno|{n} giorni].\n!!!"
+      "en": "!!!",
+      "hu": "!!!",
+      "it": "!!!"
     }
   }
 ];
