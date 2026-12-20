@@ -770,9 +770,9 @@ window.CARDS = [
     "subject": "Raccoon",
     "name": "Late for the acorn, autumn branch",
     "phrases": {
-      "en": "Only the shell is left.\nI arrived too late.",
-      "hu": "Csak a héja maradt.\nLekéstem.",
-      "it": "È rimasto solo il guscio.\nSono arrivato tardi."
+      "en": "I arrived too late.",
+      "hu": "Lekéstem.",
+      "it": "Sono arrivato tardi."
     }
   },
   {
