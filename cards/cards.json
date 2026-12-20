@@ -764,5 +764,15 @@
       "hu": "Meg kellett állítanom ezt a pizzát: mindenhová követett és gyanúsan nézett rám.",
       "it": "Ho dovuto fermare questa pizza: mi seguiva ovunque guardandomi in modo losco."
     }
+  },
+  {
+    "n": 382,
+    "subject": "Raccoon",
+    "name": "Late for the acorn, autumn branch",
+    "phrases": {
+      "en": "[{n} day|{n} days].\nOnly the shell is left.\nI arrived too late.",
+      "hu": "Még {n} nap.\nCsak a héja maradt.\nLekéstem.",
+      "it": "[Un giorno|{n} giorni].\nÈ rimasto solo il guscio.\nSono arrivato tardi."
+    }
   }
 ]
