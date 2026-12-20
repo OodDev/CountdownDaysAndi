@@ -771,7 +771,7 @@ window.CARDS = [
     "name": "Late for the acorn, autumn branch",
     "phrases": {
       "en": "I arrived too late.",
-      "hu": "Lekéstem.",
+      "hu": "Későn érkeztem.",
       "it": "Sono arrivato tardi."
     }
   },
