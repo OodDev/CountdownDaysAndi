@@ -532,7 +532,7 @@
     "phrases": {
       "en": "[{n} day|{n} days].\nOh wow, that's a sexy cloud.",
       "hu": "Még {n} nap.\nHűha, de dögös felhő!",
-      "it": "[Un giorno|{n} giorni].\nOh wow, che nuvola sexy!"
+      "it": "[Un giorno|{n} giorni].\nOh wow,\nquesta sì che è una nuvola sexy!"
     }
   },
   {
