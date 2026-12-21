@@ -242,6 +242,7 @@ Spec: a list of `[kind, count, colours, big]`. Kinds: `leaf`, `petal`, `snow`, `
 **Sizes learned.**
 - The `big` flag makes leaves scale 1.5–2.3 on screen: too big. After baking, cap autumn leaves at about 1.2 (scale of the 18 × 12 leaf shape) and keep green leaves at 0.5–0.8, so they read as small flecks.
 - Edit the `scale(...)` on the baked leaf paths, not the keyframes.
+- Dust specks: the baker makes them radius 1.5–2.1, which looks like blobs. Reset them after baking to a mix of radii from 0.35 to 1.25 (one size per piece, all its vertical copies the same). Card 382 uses 0.35, 0.45, 0.5, 0.65, 0.8, 1.0, 1.25.
 
 **Rules.**
 - One windy card per time of day (forest, winter, autumn, night). The other cards stay calm. 382 is the autumn one for now, together with 313.
