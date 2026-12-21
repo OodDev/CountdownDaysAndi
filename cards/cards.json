@@ -450,9 +450,9 @@
     "subject": "Hedgehog",
     "name": "Leaf pile plan",
     "phrases": {
-      "en": "[{n} day|{n} days].\nThis leaf pile is my whole plan.",
-      "hu": "Még {n} nap.\nEz a levélkupac az egész tervem.",
-      "it": "[Un giorno|{n} giorni].\nQuesto mucchio di foglie è tutto il mio piano."
+      "en": "[{n} day|{n} days].\nThis pile is big enough for two,\nI know, I measured it,\nOH YEYY.",
+      "hu": "Még {n} nap.\nEz a kupac elég nagy kettőnknek,\ntudom, lemértem,\nHURRÁ!",
+      "it": "[Un giorno|{n} giorni].\nQuesto mucchio basta per due,\nlo so, l'ho misurato,\nEVVAI!"
     }
   },
   {
