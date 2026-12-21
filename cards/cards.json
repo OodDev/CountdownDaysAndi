@@ -530,9 +530,9 @@
     "subject": "Hedgehog",
     "name": "Smiling in the sun",
     "phrases": {
-      "en": "[{n} day|{n} days].\nEyes closed, face up.\nThe sun is doing its best.",
-      "hu": "Még {n} nap.\nCsukott szem, felfelé fordított arc.\nA nap igyekszik.",
-      "it": "[Un giorno|{n} giorni].\nOcchi chiusi, muso al sole.\nIl sole fa del suo meglio."
+      "en": "[{n} day|{n} days].\nOh wow, that's a cool cloud.",
+      "hu": "Még {n} nap.\nÚjjé, de menő felhő!",
+      "it": "[Un giorno|{n} giorni].\nOh wow, che nuvola fantastica!"
     }
   },
   {
