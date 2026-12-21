@@ -242,7 +242,7 @@ Spec: a list of `[kind, count, colours, big]`. Kinds: `leaf`, `petal`, `snow`, `
 **Sizes learned.**
 - The `big` flag makes leaves scale 1.5–2.3 on screen: too big. After baking, cap autumn leaves at about 1.2 (scale of the 18 × 12 leaf shape) and keep green leaves at 0.5–0.8, so they read as small flecks.
 - Edit the `scale(...)` on the baked leaf paths, not the keyframes. Card 382 ends with autumn leaves at 0.45–0.83 (raw sizes above 0.7 are squeezed into 0.7–0.83) and green at 0.17–0.8.
-- Calm breeze: leaves fall almost straight down. Bake with `bakeWindLayer(spec, seed, prefix, {vertical: true})`: sideways speed is about 3 px/s in calm and rises with the gusts, and the sink speed is 24–38 px/s. Without the option the older drifting-sideways behaviour stays.
+- Calm breeze: leaves fall steeply (about 20–35° from vertical). Bake with `bakeWindLayer(spec, seed, prefix, {vertical: true})`: the sideways drift never stops: about 14 px/s (times the piece's depth) in calm, rising to over 200 px/s in gusts, and the sink speed is 24–38 px/s. Without the option the older drifting-sideways behaviour stays.
 - Dust specks: the baker makes them radius 1.5–2.1, which looks like blobs. Reset them after baking to a mix of tiny radii from 0.18 to 0.63 (one size per piece, all its vertical copies the same). Card 382 uses 0.18, 0.23, 0.25, 0.33, 0.4, 0.5, 0.63; radii of 0.35–1.25 were still too big.
 
 **Rules.**
