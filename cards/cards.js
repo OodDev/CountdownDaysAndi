@@ -530,9 +530,9 @@ window.CARDS = [
     "subject": "Hedgehog",
     "name": "Smiling in the sun",
     "phrases": {
-      "en": "[{n} day|{n} days].\nOh wow, that's a cool cloud.",
-      "hu": "Még {n} nap.\nÚjjé, de menő felhő!",
-      "it": "[Un giorno|{n} giorni].\nOh wow, che nuvola fantastica!"
+      "en": "[{n} day|{n} days].\nOh wow, that's a sexy cloud.",
+      "hu": "Még {n} nap.\nHűha, de dögös felhő!",
+      "it": "[Un giorno|{n} giorni].\nOh wow, che nuvola sexy!"
     }
   },
   {
