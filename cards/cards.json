@@ -560,9 +560,9 @@
     "subject": "Hedgehog",
     "name": "White cub asleep in the snow",
     "phrases": {
-      "en": "[{n} day|{n} days].\nNot a snowball. Do not throw.\nIt has feelings. And spikes.",
-      "hu": "Még {n} nap.\nNem hógolyó. Ne dobáld!\nVannak érzései. És tüskéi.",
-      "it": "[Un giorno|{n} giorni].\nNon è una palla di neve. Non lanciarla.\nHa dei sentimenti. E le spine."
+      "en": "Not a snowball. Do not throw.\nIt has feelings. And spikes.",
+      "hu": "Nem hógolyó. Ne dobáld!\nVannak érzései. És tüskéi.",
+      "it": "Non è una palla di neve. Non lanciarla.\nHa dei sentimenti. E le spine."
     }
   },
   {
