@@ -562,7 +562,7 @@ window.CARDS = [
     "phrases": {
       "en": "Not a snowball. Do not throw.\nIt has feelings. And spikes.",
       "hu": "Nem hógolyó. Ne dobáld!\nVannak érzései. És tüskéi.",
-      "it": "Non è una palla di neve. Non lanciarla.\nHa dei sentimenti. E le spine."
+      "it": "Non è una palla di neve. Non lanciarla.\nHa dei sentimenti. E spine."
     }
   },
   {
