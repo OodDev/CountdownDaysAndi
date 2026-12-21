@@ -600,9 +600,9 @@ window.CARDS = [
     "subject": "Hedgehog",
     "name": "White cub and the moon",
     "phrases": {
-      "en": "[{n} night|{n} nights].\nThe moon and I are both up.\nWe are both round.",
-      "hu": "Még {n} éjszaka.\nA hold és én is fent vagyunk.\nMindketten gömbölydedek.",
-      "it": "[Una notte|{n} notti].\nIo e la luna siamo svegli.\nSiamo tutti e due tondi."
+      "en": "(ok thiiis is quite cheesy)\nI told the moon about you.\nIt glowed a little brighter.",
+      "hu": "(oké, ez eléég nyálas)\nElmeséltem a holdnak rólad.\nKicsit fényesebben ragyogott.",
+      "it": "(ok, quesssta è un po' sdolcinata)\nHo parlato di te alla luna.\nHa brillato un po' di più."
     }
   },
   {
