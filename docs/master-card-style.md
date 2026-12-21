@@ -223,3 +223,32 @@ A sideways flake is the same with `class="storm"`, `--dy` and `translate(0 Y)`.
 | Opacity | .7–1 | .6–.95 |
 
 Give every flake a random negative delay so the storm is already running when the card opens.
+
+## Saved effect: Gusting wind
+
+Reference: `cards/382.svg` (autumn branch, leaves and dust), earlier `cards/313.svg`. Ask for it by name ("add the full wind to card N"). First draft, to be refined.
+
+**What it looks like.** Wind blows left to right, the same way as scarves and the snowstorm. A calm breeze runs all the time and three gusts rise and fade in a seamless 24 s loop. In a gust the pieces are dragged fast, some circle a little, and they sink again when the wind softens. Nothing is drawn for the wind itself, only what it carries.
+
+**How it is built.** Cards load as images, so no script can run. The wind is *baked*: `bakeWindLayer(spec, seed, prefix)` in `prototypes/hedgehog/wind.js` (Node, local and git-ignored: copy it before the prototypes folder is ever cleaned) simulates each piece for one loop and writes CSS `@keyframes` for it. It returns `{back, front, css}`:
+- `back`: SVG for the pieces behind the subject. Insert it after the branch and before the subject.
+- `front`: the pieces in front. Insert it before the foreground leaves, so the dark foliage still covers them.
+- `css`: put it inside the card's `<style>`, before the reduced-motion rule. Remove the card's own drifting leaves first.
+
+Spec: a list of `[kind, count, colours, big]`. Kinds: `leaf`, `petal`, `snow`, `dust`, `spark`, `fly`. The seed picks the random scatter. Pieces alternate between back and front.
+
+**Starting mix (card 382).** 11 autumn leaves (reds, gold, orange), 10 green leaves, 3 more autumn leaves, 7 cream dust specks: 31 pieces, 211 KB. About 25 pieces give the same feel at a smaller size.
+
+**Sizes learned.**
+- The `big` flag makes leaves scale 1.5–2.3 on screen: too big. After baking, cap autumn leaves at about 1.2 (scale of the 18 × 12 leaf shape) and keep green leaves at 0.5–0.8, so they read as small flecks.
+- Edit the `scale(...)` on the baked leaf paths, not the keyframes.
+
+**Rules.**
+- One windy card per time of day (forest, winter, autumn, night). The other cards stay calm. 382 is the autumn one for now, together with 313.
+- Colours come from the scene's own palette. Add green leaves only on autumn and forest cards, a few and small.
+- Pieces never cover the subject's face or prop, and nothing important sits in the bottom fifth.
+- Keep the file under about 250 KB. Each piece is copied vertically so the loop wraps, which is where the weight comes from. Fewer pieces is the first fix.
+- Everything stops under `prefers-reduced-motion` (the card's last CSS rule does it).
+- Check a gust (around 3, 12 and 18 s) and a calm moment, on a phone-size and a desktop-size screen.
+
+**To refine.** Gust strength and timing, how far leaves circle, the vertical wrap copies (weight), whether the subject's tail, ears or scarf sway with the same wind (`gw` keyframes exist in the baker for ears), and a lighter way to bake fewer pieces.
