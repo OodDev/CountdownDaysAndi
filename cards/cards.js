@@ -650,9 +650,9 @@ window.CARDS = [
     "subject": "Hedgehog",
     "name": "Tangled in yarn",
     "phrases": {
-      "en": "[{n} day|{n} days].\nKnitting is easy.\nFinishing is the problem.",
-      "hu": "Még {n} nap.\nA kötés könnyű.\nA befejezés a baj.",
-      "it": "[Un giorno|{n} giorni].\nLavorare a maglia è facile.\nTerminare è il problema."
+      "en": "[{n} day|{n} days].\nKnitting you a hug.",
+      "hu": "Még {n} nap.\nÖlelést kötök neked.",
+      "it": "[Un giorno|{n} giorni].\nTi sto facendo un abbraccio a maglia."
     }
   },
   {
