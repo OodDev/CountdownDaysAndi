@@ -560,9 +560,9 @@ window.CARDS = [
     "subject": "Hedgehog",
     "name": "White cub asleep in the snow",
     "phrases": {
-      "en": "Not a snowball. Do not throw.\nIt has feelings. And spikes.",
-      "hu": "Nem hógolyó. Ne dobáld!\nVannak érzései. És tüskéi.",
-      "it": "Non è una palla di neve. Non lanciarla.\nHa dei sentimenti. E spine."
+      "en": "I'm not a snowball.\nDo not throw me.\nI have feelings. And spikes.",
+      "hu": "Nem vagyok hógolyó.\nNe dobálj!\nVannak érzéseim. És tüskéim.",
+      "it": "Non sono una palla di neve.\nNon lanciarmi.\nHo dei sentimenti. E spine."
     }
   },
   {
