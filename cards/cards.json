@@ -670,9 +670,9 @@
     "subject": "Hedgehog",
     "name": "Bubble bath",
     "phrases": {
-      "en": "[{n} day|{n} days].\nBath time.\nThe duck stays, I decide.",
-      "hu": "Még {n} nap.\nFürdőidő.\nA kacsa marad, én döntök.",
-      "it": "[Un giorno|{n} giorni].\nOra del bagnetto.\nLa paperella resta, decido io."
+      "en": "Cozy.",
+      "hu": "Cozy.",
+      "it": "Cozy."
     }
   },
   {
