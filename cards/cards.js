@@ -784,5 +784,6 @@ window.CARDS = [
       "hu": "!!!",
       "it": "!!!"
     }
-  }
+  },
+  {"n": 384, "subject": "Peacock", "name": "Beach sunglasses (copy)", "phrases": {"en": "Too cool for the crab.", "hu": "Túl menő a ráknak.", "it": "Troppo figo per il granchio."}}
 ];
