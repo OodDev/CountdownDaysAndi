@@ -1,14 +1,43 @@
-# Wave motion (card 268)
+# Wave motion: prompt
 
-How the shore on `cards/268.svg` moves, how the editor works, and how edited values get into the card. Reusable for any beach card.
+Paste everything under **The prompt** to build a wave motion on a beach card, replacing NNN with the card number. **Reference** below it holds the result on card 268, with exact values.
 
-## Aim
+## The prompt
 
-Build a wave motion on a beach card. Usable as the brief for the next one:
+Card NNN. Build a wave motion on the shore: the water washes up the sand and back towards the sea, with bubbly foam and a line of wet sand behind it.
 
-> The shore should behave like real water. Bubbly foam washes up the sand and back towards the sea, with a little sideways drift, slow and smooth, never a sudden jerk. A line of wet sand appears behind the bubbles as they retreat and is gone when they are furthest down. The top sand, the wet sand and the bubbles each move on their own, set keyframe by keyframe in an editor. Ease in and out at the highest and lowest points, and linger longest at the top, towards the sea. Flat fills only, no gradients.
+**How we work**
+- Show the card in the side panel, with the writings on top, as on the site.
+- One step at a time. After each, say what changed (before → after) and wait for my reaction.
+- Commit each change. Push only when I ask.
+- If I say "revert" or "it was better before", undo exactly that step.
+- Flat fills only, no new gradients. Turn everything off for reduced motion.
+- When I describe a movement and you miss it twice, stop guessing: build the editor (step 7).
 
-## Parts
+**Steps**
+1. **Refine the sea.** Four flat bands, darkest far away, lightest by the shore. A thin light horizon line. Rolling wave edges and small white dashes drifting at different speeds. A few glints under the sun. The water must reach the sand, with no strip of sky in between.
+2. **Make the foam bubbly.** A band of small white bubbles of mixed sizes along the shore, plus hollow ones that swell and pop just above it.
+3. **Move it back and forth, not sideways:** up the beach and back.
+4. **Draw the foam in front of the sand.**
+5. **Add a little sideways drift.** Slow and smooth, the whole band together, never a sudden jerk. Start very small; I may ask for wider.
+6. **Add a line of wet sand** that follows the bubbles as they retreat. None when the bubbles are furthest down. Always fully opaque. Layered in front of the sea, behind the bubbles.
+7. **Give me an editor** to set the movement myself:
+   - the card's shore, large, with moments of the loop as buttons (start with 8, evenly spaced);
+   - drag on the picture, or use sliders, to set the bubbles, both edges of the wet sand and the top sand (the palest layer) at each moment;
+   - all layers in one editor, on the same moments, each with its own values;
+   - Play, and Pause that freezes where it is, without resetting;
+   - a change made between two moments adds a moment right there; a moment can be deleted;
+   - "Copy values", which I paste back to you.
+8. **Put my values into the card** exactly as sent.
+9. **Ease in and out** where each layer is at its highest and lowest.
+10. **Linger at the top,** towards the sea. Leave the bottom as it is.
+11. **Save** the motion, the keyframes and the editor in this file.
+
+## Reference: card 268
+
+How the shore on `cards/268.svg` moves, how the editor works, and how edited values get into the card.
+
+### Parts
 
 All values are card units (viewBox 360 × 640). For `translate` y, positive is down (towards the viewer), negative is up (towards the sea). For x, positive is right.
 
@@ -25,7 +54,7 @@ Sand curve: `M-10 452C80 420 280 416 370 448`. The bubbles are scattered along `
 
 Layer order, back to front: sea, top sand, lower sands, wet sand, bubbles, grass, umbrella, peacock, crab, leaves.
 
-## How each layer moves
+### How each layer moves
 
 Each layer has its own `@keyframes` and can be changed without touching the others. The three wave layers share the 6 s length, so they stay in step. The others run on their own lengths, so the whole picture rarely repeats exactly.
 
@@ -34,7 +63,21 @@ Each layer has its own `@keyframes` and can be changed without touching the othe
 - **Top sand (`tsand`):** rises to 8 at about 1.1 s, sinks back, rests level for the middle of the loop, then rises again towards the end. It does not follow the bubbles.
 - **Water:** each band and dash group slides left and right on its own, `ease-in-out infinite alternate`. Nearer waves are faster (9, 7, 5.5 s).
 
-### Sideways drift
+#### The sea, still layers and water
+
+| Layer, far to near | Fill | Drift, one way |
+|---|---|---|
+| Deep water, from y 330 | `#3590b4` | still |
+| Horizon line | `#bfe4ec` | still |
+| Far wave, y 354 | `#3aa4c4` | 9 s |
+| Middle wave, y 382 | `#4cb6cf` | 7 s |
+| Near wave, y 406 | `#6fcbd9` | 5.5 s |
+| White dashes, three groups | white, 45 to 60 % | 11, 8, 6 s |
+| Five sun glints | `#fffbe6` | twinkle in place |
+
+Wet sand colour: `#cfb073`.
+
+#### Sideways drift
 
 The whole foam band slides together, on top of its up and down movement. 13 s does not divide into the 6 s wave, so the bubbles never retrace the same path.
 
@@ -49,7 +92,7 @@ The whole foam band slides together, on top of its up and down movement. 13 s do
 
 It is nested inside `surf`, so the two `translate`s add up.
 
-## Keyframes, as set in the editor
+### Keyframes, as set in the editor
 
 `foam` = bubbles y. `top` / `bot` = the two edges of the wet sand, relative to the sand curve (equal values = no line). `sand` = top sand y.
 
@@ -73,7 +116,7 @@ The easing below changes *when* each moment happens, not its values: the second 
 
 Wet sand is drawn as a stroke: centre = `(top+bot)/2`, width = `|top−bot|`.
 
-## Ease in and out
+### Ease in and out
 
 Applied to all three parts, so they stay in step. The card holds the result as 61 evenly spaced keyframes per part, played `linear`.
 
@@ -82,7 +125,7 @@ Applied to all three parts, so they stay in step. The card holds the result as 6
 
 The card holds the warped result, so the raw keyframes can only be recovered from this file.
 
-## Tried and dropped
+### Tried and dropped
 
 - Two solid foam lines: replaced by bubbles.
 - Stretches of foam swaying separately at uneven times: looked jerky.
@@ -90,7 +133,7 @@ The card holds the warped result, so the raw keyframes can only be recovered fro
 - The foam moving in an oval: reverted.
 - A wet line that faded in and out by opacity: replaced by a width that grows and shrinks, always opaque.
 
-## The editor
+### The editor
 
 `showcase/keep/wave-editor.html`. Serve the project (`python3 -m http.server 4180`) and open `/showcase/keep/wave-editor.html`.
 
@@ -112,7 +155,7 @@ It opens with the keyframes above, unless your browser has saved edits of its ow
 
 The editor plays at an even speed between moments; it does not show the easing. Check that on the card.
 
-## Putting values into the card
+### Putting values into the card
 
 Bake the copied JSON with the two steps above into `@keyframes surf`, `wetm` and `tsand` in the SVG:
 
