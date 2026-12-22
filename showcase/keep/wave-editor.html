@@ -1,4 +1,4 @@
-<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wave editor (card 268)</title>
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wave editor (card 384)</title>
 <style>
 body{margin:0;padding:16px;background:#1b1b1b;color:#eee;font:16px system-ui;display:flex;gap:16px;flex-wrap:wrap;justify-content:center;align-items:flex-start}
 #stage{width:min(420px,100%);aspect-ratio:360/300;overflow:hidden;border-radius:12px;cursor:move;touch-action:none}
@@ -47,7 +47,7 @@ function edit(change){stop();let i=hit();if(i<0){const v=at_(at),m={t:Math.round
 function stop(){playing=false;$('play').textContent='Play'}
 function tick(now){if(!playing)return;t0??=now;at=(now-t0+from0)%DUR;draw(at_(at));seek(at);requestAnimationFrame(tick)}
 (async()=>{
- $('stage').innerHTML=await(await fetch('../../cards/268.svg',{cache:'reload'})).text();
+ $('stage').innerHTML=await(await fetch('../../cards/384.svg',{cache:'reload'})).text();
  const old=document.querySelector('#stage .wet');old.classList.remove('wet');old.innerHTML='<path fill="#cfb073"/>';band=old.firstChild;
  foam=document.querySelector('#stage .surf');foam.classList.remove('surf');
  sand=document.querySelector('#stage path[fill="#f2dca8"]');sand.classList.remove('tsand');

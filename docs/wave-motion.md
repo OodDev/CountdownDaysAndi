@@ -1,6 +1,6 @@
 # Wave motion: prompt
 
-Paste everything under **The prompt** to build a wave motion on a beach card, replacing NNN with the card number. **Reference** below it holds the result on card 268, with exact values.
+Paste everything under **The prompt** to build a wave motion on a beach card, replacing NNN with the card number. **Reference** below it holds the result on card 384, with exact values.
 
 ## The prompt
 
@@ -33,9 +33,9 @@ Card NNN. Build a wave motion on the shore: the water washes up the sand and bac
 10. **Linger at the top,** towards the sea. Leave the bottom as it is.
 11. **Save** the motion, the keyframes and the editor in this file.
 
-## Reference: card 268
+## Reference: card 384
 
-How the shore on `cards/268.svg` moves, how the editor works, and how edited values get into the card.
+How the shore on `cards/384.svg` moves, how the editor works, and how edited values get into the card.
 
 ### Parts
 
@@ -141,7 +141,7 @@ It opens with the keyframes above, unless your browser has saved edits of its ow
 
 **How it is built**
 
-- One static page, no libraries. It fetches `cards/268.svg` and puts it inline, cropped to the shore.
+- One static page, no libraries. It fetches `cards/384.svg` and puts it inline, cropped to the shore.
 - It takes over the three moving parts: removes the classes `surf`, `wet` and `tsand` so the card's own animation stops, then sets `transform` on the bubbles and sand, and redraws the wet sand as a filled band between `top` and `bot`.
 - Every other animation is paused and set to the same `currentTime`, so the picture matches the moment shown.
 - Keyframes are a sorted list `{t, foam, top, bot, sand}`, `t` in ms, saved in `localStorage` (`wave268all`).
