@@ -1,0 +1,76 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wave editor (card 268)</title>
+<style>
+body{margin:0;padding:16px;background:#1b1b1b;color:#eee;font:16px system-ui;display:flex;gap:16px;flex-wrap:wrap;justify-content:center;align-items:flex-start}
+#stage{width:min(420px,100%);aspect-ratio:360/300;overflow:hidden;border-radius:12px;cursor:move;touch-action:none}
+#stage svg{width:100%;height:auto;margin-top:-77.8%;display:block;aspect-ratio:360/640}
+#panel{width:320px;display:grid;gap:12px}
+button{min-height:44px;border:1px solid #777;background:#333;color:#fff;border-radius:8px;font:inherit;cursor:pointer}
+#keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#keys button.on{background:#e8b04b;color:#111;border-color:#e8b04b}
+label{display:grid;gap:4px}input{width:100%}textarea{width:100%;height:110px;box-sizing:border-box}
+</style>
+<div id="stage"></div>
+<div id="panel">
+<div>Play, then Pause anywhere. Change a slider or drag the picture: that adds a moment right there. Press a moment to edit it. Then Copy values and paste to Claude.</div>
+<div id="keys"></div>
+<div id="info"></div>
+<div id="layers" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px"></div>
+<label>Bubbles up / down <span id="vfoam"></span><input id="foam" type="range" min="-30" max="30"></label>
+<label>Wet sand top edge <span id="vtop"></span><input id="top" type="range" min="-30" max="50"></label>
+<label>Wet sand bottom edge <span id="vbot"></span><input id="bot" type="range" min="-30" max="50"></label>
+<label>Top sand up / down <span id="vsand"></span><input id="sand" type="range" min="-40" max="40"></label>
+<button id="play">Play</button>
+<button id="del">Delete this moment</button>
+<button id="copy">Copy values</button>
+<textarea id="out" readonly></textarea>
+</div>
+<script>
+const DUR=6000,F=['foam','top','bot','sand'],$=id=>document.getElementById(id);
+let K;try{K=JSON.parse(localStorage.wave268all)}catch(e){}
+if(!K){let old;try{old=JSON.parse(localStorage.none268)}catch(e){}
+ K=(()=>{let s,w;try{s=JSON.parse(localStorage.sand268c)}catch(e){}try{w=JSON.parse(localStorage.wet268c)}catch(e){}
+ const T8=[0,750,1500,2250,3000,3750,4500,5250],W=[[-4,-12],[-7,-9],[-6,-6],[-2,-2],[0,0],[0,-2],[-1,-5],[-2,-9]];
+ s=s||[[0,-4],[750,-8],[1183,-7],[1500,-4],[2250,0],[3000,0],[3750,0],[4500,0],[5250,-2]].map(([t,y])=>({t,y}));
+ w=w||W.map(([top,bot],i)=>({t:T8[i],top,bot}));
+ const lerp=(A,k,t)=>{let i=A.length-1;while(i>0&&A[i].t>t)i--;const a=A[i],b=A[(i+1)%A.length],span=((b.t-a.t+6000)%6000)||6000;return Math.round(a[k]+(b[k]-a[k])*((t-a.t+6000)%6000)/span)};
+ return [...new Set([...s,...w].map(m=>m.t))].sort((a,b)=>a-b).map(t=>({t,foam:Math.round(-7*Math.cos(t/6000*2*Math.PI)),top:lerp(w,'top',t),bot:lerp(w,'bot',t),sand:lerp(s,'y',t)}))})()}
+let at=0,from0=0,playing=false,band,t0,drag;
+const at_=ms=>{let i=K.length-1;while(i>0&&K[i].t>ms)i--;const a=K[i],b=K[(i+1)%K.length],span=((b.t-a.t+DUR)%DUR)||DUR,f=((ms-a.t+DUR)%DUR)/span;
+ return Object.fromEntries(F.map(k=>[k,a[k]+(b[k]-a[k])*f]))};
+const hit=()=>K.findIndex(v=>Math.abs(v.t-at)<40);
+let foam,sand,layer='foam';const curve=d=>`M-10 ${452+d}C80 ${420+d} 280 ${416+d} 370 ${448+d}`;
+function draw(v){const a=Math.min(v.top,v.bot),b=Math.max(v.top,v.bot);band.setAttribute('d',curve(a)+`L370 ${448+b}C280 ${416+b} 80 ${420+b} -10 ${452+b}Z`);
+ foam.setAttribute('transform',`translate(0 ${v.foam})`);sand.setAttribute('transform',`translate(0 ${v.sand})`)}
+function seek(ms){document.getAnimations().forEach(a=>{a.pause();a.currentTime=ms})}
+function show(){const i=hit(),v=i<0?at_(at):K[i];draw(v);seek(at);
+ for(const k of F){$(k).value=Math.round(v[k]);$('v'+k).textContent=Math.round(v[k])}
+ $('keys').replaceChildren(...K.map((m,n)=>{const b=document.createElement('button');b.textContent=(m.t/1000).toFixed(2)+'s';b.className=n==i?'on':'';b.onclick=()=>{stop();at=m.t;show()};return b}));
+ $('info').textContent=(at/1000).toFixed(2)+' s · '+(i<0?'between moments (a change adds one here)':'moment '+(i+1)+' of '+K.length);
+ $('del').disabled=i<0||K.length<3;
+ $('out').value=JSON.stringify(K.map(m=>({...m,t:+(m.t/1000).toFixed(2)})));localStorage.wave268all=JSON.stringify(K)}
+function edit(change){stop();let i=hit();if(i<0){const v=at_(at),m={t:Math.round(at)};for(const k of F)m[k]=Math.round(v[k]);K.push(m);K.sort((a,b)=>a.t-b.t);i=K.indexOf(m)}
+ Object.assign(K[i],change);at=K[i].t;show()}
+function stop(){playing=false;$('play').textContent='Play'}
+function tick(now){if(!playing)return;t0??=now;at=(now-t0+from0)%DUR;draw(at_(at));seek(at);requestAnimationFrame(tick)}
+(async()=>{
+ $('stage').innerHTML=await(await fetch('../../cards/268.svg',{cache:'reload'})).text();
+ const old=document.querySelector('#stage .wet');old.classList.remove('wet');old.innerHTML='<path fill="#cfb073"/>';band=old.firstChild;
+ foam=document.querySelector('#stage .surf');foam.classList.remove('surf');
+ sand=document.querySelector('#stage path[fill="#f2dca8"]');sand.classList.remove('tsand');
+ for(const k of F)$(k).oninput=e=>edit({[k]:+e.target.value});
+ const names={foam:'Bubbles',wet:'Wet sand',sand:'Top sand'};
+ for(const [k,n] of Object.entries(names)){const b=document.createElement('button');b.textContent=n;b.style.cssText=k==layer?'background:#e8b04b;color:#111':'';
+  b.onclick=()=>{layer=k;[...$('layers').children].forEach(c=>c.style.cssText=c==b?'background:#e8b04b;color:#111':'')};$('layers').append(b)}
+ const now=()=>hit()<0?at_(at):K[hit()],sc=()=>document.querySelector('#stage svg').getBoundingClientRect().width/360,c=n=>Math.round(Math.max(-30,Math.min(40,n)));
+ $('stage').onpointerdown=e=>{stop();const v=now(),s=sc();let key=layer;
+  if(layer=='wet'){const r=document.querySelector('#stage svg').getBoundingClientRect(),t=Math.min(1,Math.max(0,((e.clientX-r.left)/s+10)/380)),u=1-t,
+    d=(e.clientY-r.top)/s-(452*u**3+3*420*u*u*t+3*416*u*t*t+448*t**3);key=Math.abs(d-v.top)<Math.abs(d-v.bot)?'top':'bot'}
+  drag={key,py:e.clientY,from:v[key],s};$('stage').setPointerCapture(e.pointerId)};
+ $('stage').onpointermove=e=>{if(drag)edit({[drag.key]:c(drag.from+(e.clientY-drag.py)/drag.s)})};
+ $('stage').onpointerup=()=>drag=null;
+ $('play').onclick=()=>{if(playing){stop();show()}else{playing=true;t0=undefined;from0=at;$('play').textContent='Pause';requestAnimationFrame(tick)}};
+ $('del').onclick=()=>{const i=hit();if(i>=0){K.splice(i,1);show()}};
+ $('copy').onclick=()=>{$('out').select();navigator.clipboard?.writeText($('out').value);$('copy').textContent='Copied'};
+ show();
+})();
+</script>
