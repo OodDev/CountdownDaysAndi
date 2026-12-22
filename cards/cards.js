@@ -788,5 +788,6 @@ window.CARDS = [
   {"n": 384, "subject": "Peacock", "name": "Beach sunglasses (copy)", "phrases": {"en": "Aloha from Hawaii!", "hu": "Aloha Hawaiiról!", "it": "Aloha dalle Hawaii!"}},
   {"n": 385, "subject": "Peacock", "name": "Carnival beach", "phrases": {"en": "Olá from Brazil!", "hu": "Olá Brazíliából!", "it": "Olá dal Brasile!"}},
   {"n": 386, "subject": "Peacock", "name": "Dragon river", "phrases": {"en": "Nǐ hǎo from China!", "hu": "Ni hao Kínából!", "it": "Ni hao dalla Cina!"}},
-  {"n": 387, "subject": "Peacock", "name": "Palace courtyard, lotus pond", "phrases": {"en": "Welcome to Arabia!", "hu": "Üdv Arábiában!", "it": "Benvenuti in Arabia!"}}
+  {"n": 387, "subject": "Peacock", "name": "Palace courtyard, lotus pond", "phrases": {"en": "Welcome to Arabia!", "hu": "Üdv Arábiában!", "it": "Benvenuti in Arabia!"}},
+  {"n": 388, "subject": "Peacock", "name": "Beach sunglasses, redrawn", "phrases": {"en": "[{n} day|{n} days].\nShades on, fan open.\nThe crab has seen better.", "hu": "Még {n} nap.\nNapszemüveg fel, tollak szét.\nA rák látott már szebbet.", "it": "[Un giorno|{n} giorni].\nOcchiali su, coda aperta.\nIl granchio ha visto di meglio."}}
 ];
