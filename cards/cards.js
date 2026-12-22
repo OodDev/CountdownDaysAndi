@@ -652,7 +652,7 @@ window.CARDS = [
     "phrases": {
       "en": "[{n} day|{n} days].\nKnitting you a hug.",
       "hu": "Még {n} nap.\nÖlelést kötök neked.",
-      "it": "[Un giorno|{n} giorni].\nSto tessendo un abbraccio."
+      "it": "[Un giorno|{n} giorni].\nCi sto tessendo un abbraccio."
     }
   },
   {
