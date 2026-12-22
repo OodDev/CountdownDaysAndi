@@ -680,9 +680,9 @@ window.CARDS = [
     "subject": "Hedgehog",
     "name": "Pincushion nap",
     "phrases": {
-      "en": "[{n} night|{n} nights].\nDon't wake me.\nI'm busy being a pincushion.",
-      "hu": "Még {n} éjszaka.\nNe ébressz fel.\nTűpárna vagyok, dolgom van.",
-      "it": "[Una notte|{n} notti].\nNon svegliarmi.\nSono impegnato a fare il puntaspilli."
+      "en": "Napping.\nBorrow a pin, leave a kiss.",
+      "hu": "Szunyálok.\nVegyél egy tűt, hagyj egy puszit.",
+      "it": "Faccio un pisolino.\nPrendi uno spillo, lascia un bacio."
     }
   },
   {
