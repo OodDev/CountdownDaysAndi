@@ -28,13 +28,13 @@
 .inch{animation:inch 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:0% 100%}@keyframes inch{50%{scale:1.06 .96}}
 .wave{animation:wave 5s ease-in-out infinite}@keyframes wave{50%{rotate:4deg}}
 .cross{animation:cross linear infinite}@keyframes cross{from{translate:var(--a) 0}to{translate:var(--b) 0}}
-.dragon{animation:dragon 30s linear infinite}@keyframes dragon{0%{translate:340px 30px;opacity:1}20%{translate:0 0;opacity:1}30%{translate:-10px -6px;opacity:1}33%,99.9%{translate:-16px -10px;opacity:0}100%{translate:340px 30px;opacity:0}}
+.dragon{animation:dragon 30s linear infinite}@keyframes dragon{0%{translate:340px 30px;opacity:1}20%{translate:0 0;opacity:1}23%{translate:-10px -3px;opacity:1;animation-timing-function:ease-in}33.3%{translate:-420px -40px;opacity:1}33.4%,99.9%{translate:-420px -40px;opacity:0}100%{translate:340px 30px;opacity:0}}
 .wig{animation:wig 1.2s ease-in-out infinite alternate}@keyframes wig{from{translate:0 calc(-1 * var(--a))}to{translate:0 var(--a)}}
 .lid{animation:lid 3s linear infinite;transform-box:fill-box;transform-origin:center}@keyframes lid{0%,38%,46%,52%,60%,100%{scale:1 1}42%,56%{scale:1 .08}}
 .look{animation:look 5s ease-in-out infinite}@keyframes look{0%,25%{translate:0 0}35%,55%{translate:2.6px -1px}65%,85%{translate:-.4px 1.6px}95%,100%{translate:0 0}}
 .jaw{animation:jaw 2s ease-in-out infinite;transform-box:view-box;transform-origin:0 0}@keyframes jaw{50%{rotate:-13deg}}
 .whisk{animation:whisk 1.6s ease-in-out infinite;transform-origin:-26px 6px}@keyframes whisk{50%{rotate:9deg}}
-.boom{animation:boom 30s ease-out infinite}@keyframes boom{0%,30%{scale:.1;opacity:0}31%{opacity:1}37%{scale:1;opacity:1}46%,100%{scale:1.2;translate:0 14px;opacity:0}}
+.boom{animation:boom 30s ease-out infinite}@keyframes boom{0%,32%{scale:.1;opacity:0}33%{opacity:1}39%{scale:1;opacity:1}48%,100%{scale:1.2;translate:0 14px;opacity:0}}
 .show{animation-duration:30s;animation-timing-function:linear;animation-iteration-count:infinite}@keyframes sh0{0%,16.67%{opacity:0}19.33%,97%{opacity:1}100%{opacity:0}}@keyframes sh1{0%,18.67%{opacity:0}21.33%,97%{opacity:1}100%{opacity:0}}@keyframes sh2{0%,20.67%{opacity:0}23.33%,97%{opacity:1}100%{opacity:0}}@keyframes sh3{0%,22.67%{opacity:0}25.33%,97%{opacity:1}100%{opacity:0}}@keyframes sh4{0%,24.67%{opacity:0}27.33%,97%{opacity:1}100%{opacity:0}}@keyframes sh5{0%,26.67%{opacity:0}29.33%,97%{opacity:1}100%{opacity:0}}@keyframes sh6{0%,28.67%{opacity:0}31.33%,97%{opacity:1}100%{opacity:0}}@keyframes sh7{0%,30.67%{opacity:0}33.33%,97%{opacity:1}100%{opacity:0}}
 .paused svg *{animation-play-state:paused!important}
 @media (prefers-reduced-motion:reduce){svg *{animation:none!important}}
