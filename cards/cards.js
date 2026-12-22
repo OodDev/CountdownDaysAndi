@@ -785,5 +785,5 @@ window.CARDS = [
       "it": "!!!"
     }
   },
-  {"n": 384, "subject": "Peacock", "name": "Beach sunglasses (copy)", "phrases": {"en": "Aloha from Hawaii!\nToo cool for the crab.", "hu": "Aloha Hawaiiról!\nTúl menő a ráknak.", "it": "Aloha dalle Hawaii!\nTroppo figo per il granchio."}}
+  {"n": 384, "subject": "Peacock", "name": "Beach sunglasses (copy)", "phrases": {"en": "Aloha from Hawaii!", "hu": "Aloha Hawaiiról!", "it": "Aloha dalle Hawaii!"}}
 ];
