@@ -44,3 +44,7 @@ Keep `shim` on its own inner group: on the group that has the `transform` attrib
 ## Goes well with: the eye
 
 The bigger eye that looks around and blinks: classes `plid` (4 s, blinks at 48% and 55%) and `plook` (6 s, looks left and right) in the same card.
+
+## Subtler version
+
+On every peacock card except 386: sway ±1.3°, cycle 3.8 s, delay between feathers 0.25 s, eyespot scale 1.08 and brightness 1.12.
