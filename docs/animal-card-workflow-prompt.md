@@ -95,12 +95,12 @@ First fix the animals, then put them in the environment. Work on the chosen rigs
 
 **General rule when you build the cards:** do not put the most interesting and important elements of the scene in the bottom part of the card. The WRITINGS (the number and the phrase) cover it, and they would hide the best part of the scene. Partial overlay is accepted. You can put secondary elements in that bottom fifth (y > 512 of 640), but simple ones, fitting the mood, the composition and the topic of the scene. Darker elements are a good fit there, but only if they fit the overall scene and its colours.
 
-### Stage 4 · Light, saturation and one epic card
+### Stage 4 · Light, saturation and four epic cards
 - One light direction on every card: sun or moon in the upper right (move the orb if it sits behind the face), soft ground shadows offset to the opposite side.
 - Shadow colour per scene (green-tinted forest, blue snow, brown autumn, black-blue night), low opacity.
 - Check that no bright object sits directly behind the face.
 - **A bit more saturation:** raise the colour saturation of the scenes a little on all cards, report the change as before → after, and re-check that the white number still reads.
-- **Build one extra card with an EPIC sun or moon:** a huge, dramatic orb with a glow and a halo, maybe clouds or hills crossing it, still in the upper right and never behind the face. Choose sun or moon, say which and why in one line. Same catalogue steps as stage 3 (next free number, phrases in en, hu and it, `cards.js`, `SECTIONS`) and the general rule about the bottom fifth.
+- **Build 4 extra cards with an EPIC sun or moon, one per time of day** (forest, winter, autumn, night): a huge, dramatic orb with a glow and a halo, maybe clouds or hills crossing it, still in the upper right and never behind the face. Use a sun for forest, winter and autumn and a moon for night, unless another choice suits the scene better (say why in one line). Make the four differ: orb colour and size, what crosses it, and the animal's model and pose. Same catalogue steps as stage 3 (next free numbers, phrases in en, hu and it, `cards.js`, `SECTIONS`) and the general rule about the bottom fifth.
 
 ### Stage 5 · Add secondary elements
 **Do not ask me what to add.** All of these are good ideas: use them all, and put each one on the card where it fits best (by scene, time of day and mood).
@@ -279,7 +279,7 @@ Run it when I say "test the consistency of the elements of the scene" or "check 
 - [ ] animal designed in poses + cubs; moods, ages and colour forms showcased; I chose which tiles become cards
 - [ ] 4 times of day × my number of cards exported, catalogue entries and phrases in en/hu/it
 - [ ] only obvious anatomy, overlap and layering mistakes fixed on the animals first (stage 2), then the animals put into the scenes
-- [ ] light consistent, a bit more saturation, one extra card with an epic sun or moon
+- [ ] light consistent, a bit more saturation, 4 extra cards with an epic sun or moon, one per time of day
 - [ ] secondary elements used everywhere they fit (no questions), no repeats, no obvious clichés, same-kind items built differently (up to 4), plus one odd extra per card
 - [ ] realistic moving elements; wind on 1 card per time of day, baked as a seamless gust loop with a soft breeze always, wind never drawn; backward, loop and whirl tests run
 - [ ] subtle idle animation on the animal (eyes, ears, nose, head, little visible breathing, props, interactions)
