@@ -20,6 +20,15 @@ test('scene by hour, start included, end excluded', () => {
   assert.strictEqual(C.sceneFor(at(5, 12, 59)), 'forest');
   assert.strictEqual(C.sceneFor(at(5, 16, 59)), 'winter');
 });
+test('cardDays keeps the evening\'s day until 05:00, so the night card stays past midnight', () => {
+  assert.strictEqual(C.cardDays(at(24, 23, 59)), 3);
+  assert.strictEqual(C.cardDays(at(25, 0)), 3);
+  assert.strictEqual(C.cardDays(at(25, 4, 59)), 3);
+  assert.strictEqual(C.cardDays(at(25, 5)), 2);
+  assert.strictEqual(C.remaining(at(25, 0)).days, 2); // the count itself still drops at midnight
+  assert.strictEqual(C.cardDays(at(27, 2)), 1);
+  assert.strictEqual(C.cardDays(at(28, 2)), 0);
+});
 test('number words', () => {
   const w = (l, n) => C.word(l, n);
   assert.deepStrictEqual([0, 1, 13, 20, 24, 31].map(n => w('en', n)), ['zero', 'one', 'thirteen', 'twenty', 'twenty-four', 'thirty-one']);

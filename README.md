@@ -48,7 +48,7 @@ node --test
 ## Cards
 Each scene is a numbered card: one self-contained SVG in `cards/` (`cards/NNN.svg`) with its subject, name and phrases in `cards/cards.json`. Phrases exist in English, Magyar and Italiano; `{n}` is the day word and `[one|many]` follows the count. Card numbers are never reused.
 
-`schedule.json` says which card fills each slot (forest, winter, autumn, night) as the days left go down, for example `{"10": [61, 62, 63, 64]}`. The `default` entry is where every slot starts, and a listed card stays in its slot until a later entry changes it.
+`schedule.json` says which card fills each slot (forest, winter, autumn, night) as the days left go down, for example `{"10": [61, 62, 63, 64]}`. The `default` entry is where every slot starts, and a listed card stays in its slot until a later entry changes it. A night card stays past midnight until 05:00, when the new day's forest card appears; the day count still drops at midnight.
 
 `catalogue.html` lists every card. Open it by double-click; it reads `cards/cards.js`. After editing `cards.json`, regenerate that file:
 

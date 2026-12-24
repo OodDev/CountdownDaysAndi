@@ -18,6 +18,12 @@
     return {days: Math.max(0, (day(target) - day(now)) / 864e5), hours: Math.floor(ms / 36e5)};
   }
 
+  // days left for picking the card: the night card stays until 05:00, so the small hours belong to the evening before
+  function cardDays(now, target = TARGET) {
+    const evening = now.getHours() < 5 ? new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1) : now;
+    return remaining(evening, target).days;
+  }
+
   function sceneFor(date) {
     const h = date.getHours();
     return h >= 13 && h < 17 ? 'winter' : h >= 5 && h < 13 ? 'forest' : h >= 17 && h < 21 ? 'autumn' : 'night';
@@ -143,7 +149,7 @@
     it: {title: 'Conto alla rovescia', days: n => n === 1 ? 'GIORNO' : 'GIORNI', hours: n => n === 1 ? 'ORA' : 'ORE', wish: 'IO VOGLIO'}
   };
 
-  const api = {TARGET, parseTarget, remaining, sceneFor, cardFor, dayGrid, lastDayOf, parseDay, turnSlot, setCard, gridToSchedule, scheduleText, changes, fillLine, units, word, line, UI};
+  const api = {TARGET, parseTarget, remaining, cardDays, sceneFor, cardFor, dayGrid, lastDayOf, parseDay, turnSlot, setCard, gridToSchedule, scheduleText, changes, fillLine, units, word, line, UI};
   if (typeof module !== 'undefined') module.exports = api;
   else root.Countdown = api;
 })(this);

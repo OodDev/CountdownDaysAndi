@@ -38,7 +38,7 @@
 
   function render() {
     const date = now(), {days, hours} = C.remaining(date, target), name = C.sceneFor(date);
-    const number = C.cardFor(schedule, days, name);
+    const number = C.cardFor(schedule, C.cardDays(date, target), name);
     const card = failed.has(number) ? null : cards[number];
     const picture = card ? `card ${card.n}` : name;
     if (picture !== scene) {
