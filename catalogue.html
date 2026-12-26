@@ -60,7 +60,7 @@ nav a::after,.lang button::after,.swatches button::after{content:'';position:abs
 :focus-visible{outline:2px solid var(--fg);outline-offset:3px}
 main{padding:8px 24px 64px}
 .hint{margin:-4px 0 16px;color:var(--soft)}
-h2{font-weight:300;font-size:24px;margin:36px 0 14px}
+h2{font-weight:300;font-size:24px;margin:36px 0 14px;text-wrap:balance}
 h2 small{font-size:14px;color:var(--soft);margin-left:8px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(var(--w),100%),1fr));gap:16px}
 .card{touch-action:manipulation;user-select:none;color:#fff;display:block;width:100%;position:relative;aspect-ratio:9/16;overflow:hidden;border-radius:14px;container-type:size;text-align:center;box-shadow:0 0 6px #0003;transition:translate .2s}
@@ -194,9 +194,9 @@ const SECTIONS = [
   ['Goat', 'Winter', [397, 398, 399, 400, 410, 415]],
   ['Goat', 'Autumn', [401, 402, 403, 404, 411, 416]],
   ['Goat', 'Night', [405, 406, 407, 408, 412, 414]],
-  ['Snow lynx', 'Agent A', [453, 454, 455, 456, 457, 458, 459, 460]],
-  ['Snow lynx', 'Agent B', [421, 422, 423, 424, 425, 426, 427, 428, 429, 430, 431, 432, 433, 434, 435, 436, 437, 438, 439, 440, 441, 442, 443, 444, 445, 446, 447, 448, 449, 450, 451, 452]],
-  ['Snow lynx', 'Agent C', [481, 482, 483, 484, 485, 486, 487, 488, 489, 490, 491, 492, 493, 494, 495, 496, 497, 498, 499, 500, 501, 502, 503, 504, 505, 506, 507, 508]],
+  ['Snow lynx', 'Agent A: Opus 5.6 high NO instructions', [453, 454, 455, 456, 457, 458, 459, 460]],
+  ['Snow lynx', 'Agent B: Opus 5.6 high + instructions', [421, 422, 423, 424, 425, 426, 427, 428, 429, 430, 431, 432, 433, 434, 435, 436, 437, 438, 439, 440, 441, 442, 443, 444, 445, 446, 447, 448, 449, 450, 451, 452]],
+  ['Snow lynx', 'Agent C: Sonnet 5.6 + instructions, at LOW EFFORT', [481, 482, 483, 484, 485, 486, 487, 488, 489, 490, 491, 492, 493, 494, 495, 496, 497, 498, 499, 500, 501, 502, 503, 504, 505, 506, 507, 508]],
   ['Deer', '', [56]],
   ['People', '', [53, 55]],
   ['Night garden', '', [57]]
