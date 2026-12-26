@@ -158,9 +158,10 @@ Fix in the generator, regenerate only the windy cards, re-test.
 - **Tail:** sway from its base, if the animal has one; faster on windy cards.
 - **Props and breath:** held objects sway slightly; breath puffs rise in the cold on winter cards.
 - **Interactions:** a creature flies in, lands near the animal and leaves; another crawls past; creatures react in the same scene.
-- **Move the whole part, not a piece of it.** When the head moves, the ears, eyes, whiskers, cheeks, hat and glasses move with it. When a paw moves, so do its toes, its pads and whatever it holds. If only one piece should move (a bear's feet, not its den), animate that piece alone.
 - **A moving part must not cover what it should not.** A raised paw must not hide the face, and a tilting head must not hide the paws or the prop. If it does, make the movement smaller, move its pivot or change the drawing order.
 - Put all keyframes in one CSS block shared by all cards, with different delays and durations. Keep `@media (prefers-reduced-motion:reduce){*{animation:none!important}}` as the **last** rule.
+
+**When you build an animation, double-check the result.** Zoom in and look at several moments of the movement, not just one still frame. The layers must overlap correctly, the parts of the body or of the objects must not detach, the pupils must not leave the eyes, and so on. Fix what is wrong before showing me the card.
 
 ### Stage 8 · A second set: off-habitat cards with improvised scenes
 Make new cards outside the animal's natural habitat: **new, improvised scenes**, 8 of them, each with a story that comes from **this animal's own traits** (what makes it special: its coat, spikes, shell, size, habits). Do not copy the scenes or instructions of any earlier animal's set; invent them fresh for this animal.
