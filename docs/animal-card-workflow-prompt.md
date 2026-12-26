@@ -103,7 +103,7 @@ First fix the animals, then put them in the environment. Work on the chosen rigs
 - **Build 4 extra cards with an EPIC sun or moon, one per time of day** (forest, winter, autumn, night): a huge, dramatic orb with a glow and a halo, maybe clouds or hills crossing it, still in the upper right and never behind the face. Use a sun for forest, winter and autumn and a moon for night, unless another choice suits the scene better (say why in one line). Make the four differ: orb colour and size, what crosses it, and the animal's model and pose. Same catalogue steps as stage 3 (next free numbers, phrases in en, hu and it, `cards.js`, `SECTIONS`) and the general rule about the bottom fifth.
 
 ### Stage 5 · Add secondary elements
-**Do not ask me what to add.** All of these are good ideas: use them all, and put each one on the card where it fits best (by scene, time of day and mood).
+**Do not ask me what to add, and add little.** Each card gets at most two additions: **one secondary element** (an animal, an object or something in the sky) and **one extra** that is crazy, cute and nice. This holds for every card, stage 8 included. Scenery and particles do not count. If the scene already works, leave it alone.
 - **Other animals:** small creatures that fit the scene (insects, small mammals, birds).
 - **Objects:** seasonal items, plants, mushrooms, things the animal might hold or hide behind.
 - **Sky:** clouds, flocks, shooting stars, insects circling a light.
