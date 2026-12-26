@@ -52,7 +52,7 @@ This is **not** a one-shot job. Go one stage at a time and never start the next 
 **Always look at the latest version:** the browser caches SVG and JS. Add `?v=N` (a fresh number or timestamp) to every preview URL you open, and reload before judging a change. Local servers can stay running; just make sure what we both look at is the newest file.
 
 ### House rules for every card (from `AGENTS.md`, repeated because they shape every stage)
-- **The writings cover the lower part of the card.** The number and phrase sit over the bottom fifth (y > 512 of 640), and the big number word starts much higher, at roughly 62–65% of the height. Partial overlay is accepted, but keep faces above the big number and the key subject above y 512 (see the general rule in stage 3).
+- **The writings cover the lower part of the card.** The number and phrase sit over the bottom fifth (y > 512 of 640), and the big number word starts much higher, at roughly 62–65% of the height. Partial overlay is accepted, but keep faces above the big number and the key subject above y 512 (see the general rule in stage 3). Long day names ("twenty-three", "huszonkilenc", "ventiquattro") may cover part of the secondary creatures. That is OK and needs no fix. They must not cover the main animal's face or hide a creature completely. Check the longest word in each language on phone and desktop, because on desktop the number sits higher.
 - **Vary the models.** Cards of one set must not all use the same model. Mix the designs I selected, colours, ages and poses, so neighbours differ.
 - **Text stays in HTML**, never inside the SVG. All motion uses only `transform`, `translate`, `scale`, `rotate`, `opacity` (and `visibility` for hiding a wrapping particle).
 
@@ -89,9 +89,10 @@ First fix the animals, then put them in the environment. Work on the chosen rigs
 2. Write one exporter script (`export-{animal}-cards.js`) that loads the rig files, builds each scene, and writes `cards/NNN.svg`. Card numbers are never reused (use the next free numbers).
 3. Cover **all four times of day**: forest/meadow (day), winter (snow), autumn (warm), night (moon). Use the number of cards per time of day I choose (default 4), made from the designs I selected in stage 1b. Spread the models: do not give every card of a time of day the same one.
 4. Offer extra cards from the best designs, for example an awake or smiling version of a sleeping design. Ask which to add.
-5. For every card also add: an entry in `cards.json` (number, subject, name, phrases in **en, hu, it**), regenerate `cards.js`, and add the number to the right group in `SECTIONS` in `catalogue.html`.
-6. Phrases: witty, light on puns, some romantic or dreamy, one phrase per card. `{n}` is the count, `[one|many]` follows it. Day cards count days; night cards count nights. Show 2–3 sample phrases for the tone before writing all of them. Check that no lone word stands on a line after the first, for counts 0–30 in all three languages.
-7. After export, check the scene-level mistakes: props, snow caps and leaves that float off their support or do not touch the ground; scene objects in the wrong place (a sun that looks like an ear behind the head); the number covering the face.
+5. Then build 4 more cards in different environments. Use one design I name; if I name none, propose the one that worked best and ask. Keep the animal the same and change everything around it: the background, the stage (what it sits or stands on), the light and the setting. They must look like four different places, not one scene recoloured. Change the background, the stage, the light, the setting.
+6. For every card also add: an entry in `cards.json` (number, subject, name, phrases in **en, hu, it**), regenerate `cards.js`, and add the number to the right group in `SECTIONS` in `catalogue.html`.
+7. Phrases: witty, light on puns, some romantic or dreamy, one phrase per card. `{n}` is the count, `[one|many]` follows it. Day cards count days; night cards count nights. Show 2–3 sample phrases for the tone before writing all of them. Check that no lone word stands on a line after the first, for counts 0–30 in all three languages.
+8. After export, check the scene-level mistakes: props, snow caps and leaves that float off their support or do not touch the ground; scene objects in the wrong place (a sun that looks like an ear behind the head); the number covering the face.
 
 **General rule when you build the cards:** do not put the most interesting and important elements of the scene in the bottom part of the card. The WRITINGS (the number and the phrase) cover it, and they would hide the best part of the scene. Partial overlay is accepted. You can put secondary elements in that bottom fifth (y > 512 of 640), but simple ones, fitting the mood, the composition and the topic of the scene. Darker elements are a good fit there, but only if they fit the overall scene and its colours.
 
@@ -103,7 +104,7 @@ First fix the animals, then put them in the environment. Work on the chosen rigs
 - **Build 4 extra cards with an EPIC sun or moon, one per time of day** (forest, winter, autumn, night): a huge, dramatic orb with a glow and a halo, maybe clouds or hills crossing it, still in the upper right and never behind the face. Use a sun for forest, winter and autumn and a moon for night, unless another choice suits the scene better (say why in one line). Make the four differ: orb colour and size, what crosses it, and the animal's model and pose. Same catalogue steps as stage 3 (next free numbers, phrases in en, hu and it, `cards.js`, `SECTIONS`) and the general rule about the bottom fifth.
 
 ### Stage 5 · Add secondary elements
-**Do not ask me what to add.** All of these are good ideas: use them all, and put each one on the card where it fits best (by scene, time of day and mood).
+**Do not ask me what to add, and add little.** Each card gets at most two additions: **one secondary element** (an animal, an object or something in the sky) and **one extra** that is crazy, cute and nice. This holds for every card, stage 8 included. Scenery and particles do not count. If the scene already works, leave it alone.
 - **Other animals:** small creatures that fit the scene (insects, small mammals, birds).
 - **Objects:** seasonal items, plants, mushrooms, things the animal might hold or hide behind.
 - **Sky:** clouds, flocks, shooting stars, insects circling a light.
@@ -157,7 +158,10 @@ Fix in the generator, regenerate only the windy cards, re-test.
 - **Tail:** sway from its base, if the animal has one; faster on windy cards.
 - **Props and breath:** held objects sway slightly; breath puffs rise in the cold on winter cards.
 - **Interactions:** a creature flies in, lands near the animal and leaves; another crawls past; creatures react in the same scene.
+- **A moving part must not cover what it should not.** A raised paw must not hide the face, and a tilting head must not hide the paws or the prop. If it does, make the movement smaller, move its pivot or change the drawing order.
 - Put all keyframes in one CSS block shared by all cards, with different delays and durations. Keep `@media (prefers-reduced-motion:reduce){*{animation:none!important}}` as the **last** rule.
+
+**When you build an animation, double-check the result.** Zoom in and look at several moments of the movement, not just one still frame. The layers must overlap correctly, the parts of the body or of the objects must not detach, the pupils must not leave the eyes, and so on. Fix what is wrong before showing me the card.
 
 ### Stage 8 · A second set: off-habitat cards with improvised scenes
 Make new cards outside the animal's natural habitat: **new, improvised scenes**, 8 of them, each with a story that comes from **this animal's own traits** (what makes it special: its coat, spikes, shell, size, habits). Do not copy the scenes or instructions of any earlier animal's set; invent them fresh for this animal.
