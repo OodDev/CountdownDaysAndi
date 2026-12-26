@@ -52,7 +52,7 @@ This is **not** a one-shot job. Go one stage at a time and never start the next 
 **Always look at the latest version:** the browser caches SVG and JS. Add `?v=N` (a fresh number or timestamp) to every preview URL you open, and reload before judging a change. Local servers can stay running; just make sure what we both look at is the newest file.
 
 ### House rules for every card (from `AGENTS.md`, repeated because they shape every stage)
-- **The writings cover the lower part of the card.** The number and phrase sit over the bottom fifth (y > 512 of 640), and the big number word starts much higher, at roughly 62–65% of the height. Partial overlay is accepted, but keep faces above the big number and the key subject above y 512 (see the general rule in stage 3).
+- **The writings cover the lower part of the card.** The number and phrase sit over the bottom fifth (y > 512 of 640), and the big number word starts much higher, at roughly 62–65% of the height. Partial overlay is accepted, but keep faces above the big number and the key subject above y 512 (see the general rule in stage 3). Long day names ("twenty-three", "huszonkilenc", "ventiquattro") may cover part of the secondary creatures. That is OK and needs no fix. They must not cover the main animal's face or hide a creature completely. Check the longest word in each language on phone and desktop, because on desktop the number sits higher.
 - **Vary the models.** Cards of one set must not all use the same model. Mix the designs I selected, colours, ages and poses, so neighbours differ.
 - **Text stays in HTML**, never inside the SVG. All motion uses only `transform`, `translate`, `scale`, `rotate`, `opacity` (and `visibility` for hiding a wrapping particle).
 
@@ -157,6 +157,8 @@ Fix in the generator, regenerate only the windy cards, re-test.
 - **Tail:** sway from its base, if the animal has one; faster on windy cards.
 - **Props and breath:** held objects sway slightly; breath puffs rise in the cold on winter cards.
 - **Interactions:** a creature flies in, lands near the animal and leaves; another crawls past; creatures react in the same scene.
+- **Move the whole part, not a piece of it.** When the head moves, the ears, eyes, whiskers, cheeks, hat and glasses move with it. When a paw moves, so do its toes, its pads and whatever it holds. If only one piece should move (a bear's feet, not its den), animate that piece alone.
+- **A moving part must not cover what it should not.** A raised paw must not hide the face, and a tilting head must not hide the paws or the prop. If it does, make the movement smaller, move its pivot or change the drawing order.
 - Put all keyframes in one CSS block shared by all cards, with different delays and durations. Keep `@media (prefers-reduced-motion:reduce){*{animation:none!important}}` as the **last** rule.
 
 ### Stage 8 · A second set: off-habitat cards with improvised scenes
