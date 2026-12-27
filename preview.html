@@ -146,14 +146,18 @@ const cardInner = (n, c) => {
   return `<span class="count"><span class="big${/[gjpqy]/i.test(word) ? ' tail' : ''}">${word}.</span><span class="phrase">${Countdown.units(Countdown.fillLine(lang, c.phrases[lang], n), c.breaks)}</span>
     <span class="circles"><span><b>${n}</b>${ui.days(n)}</span><span><b>${n * 24}</b>${ui.hours(n * 24)}</span><span><b>1</b>${ui.wish}</span></span></span>`;
 };
-const live = n => Object.assign(new Image(), {src: `cards/${String(n).padStart(3, '0')}.svg`, alt: ''});
+const live = n => {
+  const path = `cards/${String(n).padStart(3, '0')}.svg`;
+  const img = Object.assign(new Image(), {src: window.TextFade?.picture(n, path, byNumber[n].textFade) ?? path, alt: ''});
+  img.dataset.num = n;
+  return img;
+};
 // a card whose picture will not load shows the slot's original scene instead, and the caption says so
 const hideBroken = (img, slot) => {
   img.onerror = () => {
     img.onerror = () => { img.style.visibility = 'hidden'; };   // the stand-in is missing too: show nothing
     if (!/cards\/13[3-6]\.svg$/.test(img.src)) { img.src = `cards/${133 + slot}.svg`; fullText.dataset.gone = img.dataset.num; showGone(); }
   };
-  img.dataset.num = (img.src.match(/(\d+)\.svg/) || [])[1];
   return img;
 };
 const showGone = () => { const t = TEXT[lang]; if (fullText.dataset.gone) fullText.textContent = `${t.names[viewSlot]} · ${t.card} ${+fullText.dataset.gone} ${t.missing}`; };
@@ -186,7 +190,7 @@ const showView = (n, slot) => {
   }
   fullText.textContent = `${t.names[slot]} · ${t.card} ${num}` + (gone ? ` (${t.card} ${wanted ?? '?'} ${t.missing})` : '');
   timesBox.setAttribute('aria-label', t.times);
-  TextFade.start(fullCard.querySelector('.count'), c.textFade);
+  TextFade.start(fullCard.querySelector('.count'), next.src.startsWith('blob:') ? null : c.textFade);
   fitWord();
   timesBox.querySelectorAll('button').forEach((b, i) => { b.firstChild.textContent = t.names[i]; b.setAttribute('aria-pressed', i === slot); });
 };

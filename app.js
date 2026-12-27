@@ -15,9 +15,10 @@
   const file = n => `cards/${String(n).padStart(3, '0')}.svg`;
 
   function paint(name, card) {
+    const src = card && (window.TextFade?.picture(card.n, file(card.n), card.textFade) ?? file(card.n));
     const art = $('art'), old = [...art.children];
     art.insertAdjacentHTML('beforeend', card
-      ? `<img src="${file(card.n)}" alt="">`
+      ? `<img src="${src}" alt="">`
       : `<svg viewBox="0 0 360 640" preserveAspectRatio="xMidYMid slice">${window.SCENES[name]()}</svg>`);
     const next = art.lastElementChild;
     if (old.length) {
@@ -44,9 +45,10 @@
     if (picture !== scene) {
       scene = picture;
       paint(name, card);
+      const finished = $('art').lastElementChild.src?.startsWith('blob:');
       if (card) $('art').lastElementChild.onerror = e => { failed.add(card.n); e.target.remove(); scene = null; shown = ''; render(); };
       document.body.dataset.scene = name;
-      window.TextFade?.start(document.querySelector('.count'), card?.textFade);
+      window.TextFade?.start(document.querySelector('.count'), finished ? null : card?.textFade);
     }
     const key = [lang, picture, days, hours].join();
     if (key === shown) return;

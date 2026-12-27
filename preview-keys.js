@@ -23,7 +23,7 @@ style.textContent = `@property --a0{syntax:"<angle>";inherits:false;initial-valu
 document.head.append(style);
 const cards = () => window.CARDS || [];
 let shown = null;
-const current = () => { if (!card.querySelector('img') && shown) return shown; const m = /cards\/(\d+)\.svg/.exec((card.querySelector('img') || {}).src || ''); return m && cards().find(c => c.n === +m[1]); };
+const current = () => { if (!card.querySelector('img') && shown) return shown; const n = +card.querySelector('img')?.dataset.num; return cards().find(c => c.n === n); };
 const anims = () => { const s = card.querySelector('svg'); return s ? s.getAnimations({subtree: true}) : []; };
 const seek = t => anims().forEach(a => { a.currentTime = t * 1000; });
 const build = c => {
@@ -59,7 +59,7 @@ const build = c => {
 const inline = async () => {
   const img = card.querySelector('img'), c = current(), mine = ++token;
   if (!img || !c) return;
-  const text = await fetch(img.src, {cache: 'no-store'}).then(r => r.text()).catch(() => null);
+  const text = await fetch(`cards/${String(c.n).padStart(3, '0')}.svg`, {cache: 'no-store'}).then(r => r.text()).catch(() => null);
   if (!text || mine !== token || !on || card.querySelector('img') !== img) return;
   const box = document.createElement('div');
   box.innerHTML = text.replace(/<\?xml[^>]*>/, '');
@@ -75,7 +75,7 @@ new MutationObserver(() => { if (on && full.open && card.querySelector('img')) i
 full.addEventListener('close', off);
 document.addEventListener('keydown', e => {
   if (e.key.toLowerCase() !== 'k' || !full.open || e.altKey || e.ctrlKey || e.metaKey) return;
-  if (on) { const c = current(), svg = card.querySelector('svg'); off(); if (svg && c) svg.replaceWith(Object.assign(new Image(), {src: `cards/${String(c.n).padStart(3, '0')}.svg`, alt: ''})); return; }
+  if (on) { const c = current(), svg = card.querySelector('svg'); off(); if (svg && c) { const img = Object.assign(new Image(), {src: `cards/${String(c.n).padStart(3, '0')}.svg`, alt: ''}); img.dataset.num = c.n; svg.replaceWith(img); } return; }
   on = true; inline();
 });
 })();
