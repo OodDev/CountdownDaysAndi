@@ -244,7 +244,7 @@ const load = path => fetch(path, {cache: 'no-store'}).then(r => { if (!r.ok) thr
   try { [schedule, config] = await Promise.all([load('schedule.json'), load('config.json')]); }
   catch { return list.textContent = 'schedule.json did not load.'; }
   const defaults = schedule.default;
-  const lastDay = Math.max(99, ...Object.keys(schedule).filter(k => k !== 'default').map(Number));
+  const lastDay = Math.max(99, ...Object.keys(schedule).filter(k => /^\d+$/.test(k)).map(Number));
   const target = Countdown.parseTarget(config.target);
   const today = target ? Countdown.remaining(new Date(), target).days : -1;
   dayNo.max = lastDay; dayNo.value = Math.max(0, today);
@@ -330,7 +330,7 @@ const load = path => fetch(path, {cache: 'no-store'}).then(r => { if (!r.ok) thr
     discard.disabled = pushBtn.disabled = !n;
   };
   // the working copy saves itself after every change
-  const keep = () => { store('draft', changed().length ? Countdown.gridToSchedule(work, defaults) : null); bar(); };
+  const keep = () => { store('draft', changed().length ? Countdown.gridToSchedule(work, defaults, schedule.after) : null); bar(); };
 
   list.onchange = e => {
     const input = e.target.closest('.num'), pick = e.target.closest('.scope');
@@ -475,7 +475,7 @@ const load = path => fetch(path, {cache: 'no-store'}).then(r => { if (!r.ok) thr
   const addVersion = (name, sched) => store('versions', [...versions(), {name, at: stamp(), schedule: sched}]);
   saveBtn.onclick = () => {
     const name = prompt('Name this version', 'Version ' + (versions().length + 1));
-    if (name?.trim()) { addVersion(name.trim(), Countdown.gridToSchedule(work, defaults)); say(`Saved "${name.trim()}" in this browser.`); }
+    if (name?.trim()) { addVersion(name.trim(), Countdown.gridToSchedule(work, defaults, schedule.after)); say(`Saved "${name.trim()}" in this browser.`); }
   };
   const drawVersions = () => {
     const all = versions();
@@ -496,7 +496,7 @@ const load = path => fetch(path, {cache: 'no-store'}).then(r => { if (!r.ok) thr
   discard.onclick = () => { if (confirm('Throw away all changes and go back to what is on the site?')) { work = base; draw(); keep(); } };
 
   // ---- download ----
-  const fileText = () => Countdown.scheduleText(Countdown.gridToSchedule(work, defaults));
+  const fileText = () => Countdown.scheduleText(Countdown.gridToSchedule(work, defaults, schedule.after));
   downloadBtn.onclick = () => {
     const a = Object.assign(document.createElement('a'), {href: URL.createObjectURL(new Blob([fileText()], {type: 'application/json'})), download: 'schedule.json'});
     a.click();

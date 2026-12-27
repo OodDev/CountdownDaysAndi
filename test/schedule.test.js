@@ -65,7 +65,7 @@ test('changes lists every card that differs, by day then slot', () => {
 test('the real schedule.json survives a round trip through the grid', () => {
   const real = JSON.parse(fs.readFileSync(__dirname + '/../schedule.json', 'utf8'));
   const grid = C.dayGrid(real, 99);
-  const back = C.gridToSchedule(grid, real.default);
+  const back = C.gridToSchedule(grid, real.default, real.after);
   assert.deepStrictEqual(C.dayGrid(back, 99), grid);
 });
 
@@ -88,4 +88,21 @@ test('every card in cards.json is placed in a catalogue section', () => {
   const placed = new Set((block.match(/\[[\d,\s]+\]/g) || []).flatMap(a => JSON.parse(a)));
   const loose = list.map(c => c.n).filter(n => !placed.has(n));
   assert.deepStrictEqual(loose, [], 'cards missing from SECTIONS in catalogue.html');
+});
+
+test('cardAt uses the "after" entry from 05:00 on the day after the target', () => {
+  const s = {default: [1, 2, 3, 4], 0: [5, 6, 7, 8], after: [9, 10, 11, 12]}, target = new Date(2026, 11, 27, 18);
+  const card = (d, h, x = s) => C.cardAt(x, new Date(2026, 11, d, h), target);
+  assert.deepStrictEqual([card(27, 9), card(27, 18), card(27, 22), card(28, 2)], [5, 7, 8, 8]);
+  assert.deepStrictEqual([card(28, 5), card(28, 14), card(28, 18), card(29, 2), card(31, 9)], [9, 10, 11, 12, 9]);
+  assert.strictEqual(C.cardAt(s, new Date(2027, 0, 3, 14), target), 10);
+  assert.strictEqual(card(28, 9, {default: [1, 2, 3, 4], 0: [5]}), 5); // no "after": day 0 goes on
+});
+test('the "after" entry does not disturb the days and survives saving', () => {
+  const s = {default: [1, 2, 3, 4], 400: [5, 6, 7, 8], after: [9, 9, 9, 9]};
+  assert.strictEqual(C.lastDayOf(s), 400);
+  assert.strictEqual(C.cardFor(s, 0, 'forest'), 5);
+  const out = C.gridToSchedule(C.dayGrid(s, 400), s.default, s.after);
+  assert.deepStrictEqual(out, s);
+  assert.deepStrictEqual(JSON.parse(C.scheduleText(out)), s);
 });

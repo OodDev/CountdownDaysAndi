@@ -85,10 +85,17 @@
     return Number.isInteger(card) && card > 0 ? card : null;
   }
 
+  // the card for a moment: from 05:00 on the day after the target, the optional "after" entry takes over
+  function cardAt(schedule, date, target = TARGET) {
+    const over = date >= new Date(target.getFullYear(), target.getMonth(), target.getDate() + 1, 5);
+    return cardFor(over && schedule?.after ? {default: schedule.after} : schedule, cardDays(date, target), sceneFor(date));
+  }
+
+  const dayKeys = schedule => Object.keys(schedule || {}).filter(k => /^\d+$/.test(k));   // not "default" or "after"
   // schedule editor: the four cards of every day, day 0 first
   const dayGrid = (schedule, lastDay) => Array.from({length: lastDay + 1}, (_, day) => SLOTS.map(slot => cardFor(schedule, day, slot)));
   // preview page: the last day to ask for is 365, or the highest day in the schedule if that is more
-  const lastDayOf = schedule => Math.max(365, ...Object.keys(schedule || {}).filter(k => k !== 'default').map(Number));
+  const lastDayOf = schedule => Math.max(365, ...dayKeys(schedule).map(Number));
   // the number typed there: a whole number from 0 to the last day, or null
   const parseDay = (text, lastDay) => {
     const t = typeof text === 'string' ? text.trim() : '';
@@ -103,17 +110,18 @@
     return next;
   }
   // only the days where a card changes are written; a listed card stays until the next entry
-  function gridToSchedule(grid, defaults) {
+  function gridToSchedule(grid, defaults, after) {
     const schedule = {default: [...defaults]};
     let previous = defaults;
     for (let day = grid.length - 1; day >= 0; day--) {
       if (grid[day].some((n, i) => n !== previous[i])) schedule[day] = [...grid[day]];
       previous = grid[day];
     }
+    if (after) schedule.after = [...after];
     return schedule;
   }
   const scheduleText = schedule => {
-    const days = Object.keys(schedule).filter(k => k !== 'default').sort((a, b) => b - a).map(k => `  "${k}": [${schedule[k].join(', ')}]`);
+    const days = [...dayKeys(schedule).sort((a, b) => b - a), ...(schedule.after ? ['after'] : [])].map(k => `  "${k}": [${schedule[k].join(', ')}]`);
     return `{\n  "default": [${schedule.default.join(', ')}]${days.length ? ',\n\n' + days.join(',\n') : ''}\n}\n`;
   };
   const changes = (before, after) => after.flatMap((row, day) => row.flatMap((to, i) => to === before[day][i] ? [] : [{day, slot: SLOTS[i], from: before[day][i], to}]));
@@ -149,7 +157,7 @@
     it: {title: 'Conto alla rovescia', days: n => n === 1 ? 'GIORNO' : 'GIORNI', hours: n => n === 1 ? 'ORA' : 'ORE', wish: 'IO VOGLIO'}
   };
 
-  const api = {TARGET, parseTarget, remaining, cardDays, sceneFor, cardFor, dayGrid, lastDayOf, parseDay, turnSlot, setCard, gridToSchedule, scheduleText, changes, fillLine, units, word, line, UI};
+  const api = {TARGET, parseTarget, remaining, cardDays, sceneFor, cardFor, cardAt, dayGrid, lastDayOf, parseDay, turnSlot, setCard, gridToSchedule, scheduleText, changes, fillLine, units, word, line, UI};
   if (typeof module !== 'undefined') module.exports = api;
   else root.Countdown = api;
 })(this);
